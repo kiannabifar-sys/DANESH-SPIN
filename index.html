@@ -1,229 +1,209 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101512">
-<title>DANESH SPIN — Table Tennis Performance Academy</title>
+<title>DANESH SPIN PRO — Table Tennis Performance Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#101512;
-  --panel:#171f1a;
-  --panel2:#1d2821;
-  --line:#2a362e;
-  --text:#f1f5ef;
-  --muted:#89968c;
-  --accent:#c4f16b;
-  --accent2:#a8d94e;
-  --danger:#f17c71;
-  --blue:#8ab7f4;
-  --gold:#e8c77a;
-  --radius:17px;
-  --shadow:0 15px 45px rgba(0,0,0,.18);
+  --bg:#0d1210;--panel:#151d18;--panel2:#1b2620;--line:#28352d;
+  --text:#eef4ec;--muted:#8a978d;--accent:#c4f16b;--accent2:#a8d94e;
+  --danger:#f17c71;--blue:#8ab7f4;--gold:#e8c77a;--purple:#b79cff;
+  --radius:16px;--shadow:0 15px 45px rgba(0,0,0,.22);
+  --font:'DM Sans',sans-serif;--font-head:'Manrope',sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:'DM Sans',sans-serif;font-size:14px;
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
 a{color:inherit;text-decoration:none}
 .app{min-height:100vh}
-.sidebar{
-  width:250px;position:fixed;inset:0 auto 0 0;
-  background:#131a15;border-right:1px solid var(--line);
-  padding:25px 17px;display:flex;flex-direction:column;
-  z-index:20;transition:.25s;
-}
-.brand{display:flex;align-items:center;gap:12px;padding:0 9px 28px}
-.brand-mark{
-  width:42px;height:42px;border-radius:13px;background:var(--accent);
-  color:#11180f;display:grid;place-items:center;font-weight:900;
-  font-size:21px;letter-spacing:-2px;
-}
-.brand-name{font-family:Manrope,sans-serif;font-size:17px;font-weight:800;letter-spacing:1.5px}
+
+/* SIDEBAR */
+.sidebar{width:250px;position:fixed;inset:0 auto 0 0;background:#101713;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;z-index:20;transition:transform .25s ease;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 26px}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#11180f;display:grid;place-items:center;font-weight:900;font-size:19px;letter-spacing:-1px}
+.brand-name{font-family:var(--font-head);font-size:16px;font-weight:800;letter-spacing:1.2px}
 .brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px}
-.nav-label{font-size:10px;color:#67756b;letter-spacing:1.7px;font-weight:800;padding:18px 12px 9px}
-.nav{
-  width:100%;border:0;background:transparent;color:#9aa79d;
-  display:flex;align-items:center;gap:12px;text-align:left;
-  padding:11px 12px;border-radius:10px;margin:2px 0;
-  transition:.2s;font-size:13px;font-weight:600;
-}
-.nav:hover,.nav.active{background:#253128;color:var(--accent)}
-.nav .ico{width:19px;text-align:center;font-size:16px}
+.nav-label{font-size:10px;color:#5f6d63;letter-spacing:1.7px;font-weight:800;padding:16px 12px 8px;text-transform:uppercase}
+.nav{width:100%;color:#9aa79d;display:flex;align-items:center;gap:11px;text-align:left;padding:10px 12px;border-radius:10px;margin:2px 0;transition:.15s;font-size:13px;font-weight:600}
+.nav:hover,.nav.active{background:#223026;color:var(--accent)}
+.nav .ico{width:19px;text-align:center;font-size:15px}
 .nav.active{box-shadow:inset 3px 0 var(--accent)}
-.sidebar-bottom{margin-top:auto}
-.profile-mini{border-top:1px solid var(--line);padding:17px 5px 0;display:flex;align-items:center;gap:10px}
-.avatar{width:36px;height:36px;border-radius:50%;background:#344538;color:var(--accent);display:grid;place-items:center;font-weight:800}
+.sidebar-bottom{margin-top:auto;padding-top:16px}
+.profile-mini{border-top:1px solid var(--line);padding:15px 4px 0;display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#344538;color:var(--accent);display:grid;place-items:center;font-weight:800;flex-shrink:0}
 .profile-name{font-size:12px;font-weight:700}
-.profile-role{font-size:10px;color:var(--muted);margin-top:3px}
+.profile-role{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* MAIN */
 .main{margin-left:250px;min-height:100vh}
-.topbar{
-  height:74px;border-bottom:1px solid var(--line);display:flex;
-  align-items:center;justify-content:space-between;padding:0 36px;
-  background:rgba(16,21,18,.88);position:sticky;top:0;z-index:10;
-  backdrop-filter:blur(16px);
-}
+.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(13,18,16,.85);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
 .breadcrumb{font-size:12px;color:var(--muted)}
 .breadcrumb strong{color:var(--text);font-weight:700}
-.top-actions{display:flex;align-items:center;gap:10px}
-.icon-btn{
-  border:1px solid var(--line);background:var(--panel);color:var(--text);
-  border-radius:10px;width:37px;height:37px;display:grid;place-items:center;
-}
+.top-actions{display:flex;align-items:center;gap:9px}
+.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;width:37px;height:37px;display:grid;place-items:center;transition:.15s}
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
 .search-wrap{position:relative}
-.search-wrap input{
-  width:205px;background:var(--panel);border:1px solid var(--line);
-  color:var(--text);padding:10px 13px;border-radius:10px;outline:none;
-}
+.search-wrap input{width:200px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;outline:none;font-size:12px}
 .search-wrap input:focus{border-color:var(--accent)}
-.content{max-width:1500px;margin:auto;padding:32px 36px 60px}
+.search-kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--muted);background:#1f2b23;padding:2px 6px;border-radius:5px;border:1px solid var(--line)}
+.content{max-width:1500px;margin:auto;padding:28px 32px 60px}
 .page{display:none;animation:appear .3s ease}
 .page.active{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.page-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:25px;gap:15px}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;gap:15px;flex-wrap:wrap}
 .eyebrow{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:2px;text-transform:uppercase}
-h1{font-family:Manrope,sans-serif;font-size:29px;letter-spacing:-1px;margin:7px 0 5px}
+h1{font-family:var(--font-head);font-size:28px;letter-spacing:-1px;margin:7px 0 5px}
 .subtitle{color:var(--muted);font-size:13px;line-height:1.6}
-.btn{
-  border:1px solid var(--line);border-radius:9px;background:var(--panel2);
-  color:var(--text);padding:10px 15px;font-weight:700;font-size:12px;
-}
+
+/* BUTTONS */
+.btn{border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);padding:10px 14px;font-weight:700;font-size:12px;transition:.15s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:#15200e;border-color:var(--accent)}
 .btn.primary:hover{background:#d2ff7e}
 .btn.danger{color:var(--danger)}
-.grid{display:grid;gap:16px}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
-.card{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);
-}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 10px;font-size:11px}
+
+/* CARDS & GRID */
+.grid{display:grid;gap:15px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat-label{font-size:11px;color:var(--muted);font-weight:600}
-.stat-icon{width:33px;height:33px;border-radius:10px;background:#29362c;display:grid;place-items:center}
-.stat-value{font-family:Manrope,sans-serif;font-size:29px;font-weight:800;margin:14px 0 5px;letter-spacing:-1px}
+.stat-label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.stat-icon{width:32px;height:32px;border-radius:9px;background:#29362c;display:grid;place-items:center;font-size:14px}
+.stat-value{font-family:var(--font-head);font-size:28px;font-weight:800;margin:12px 0 4px;letter-spacing:-1px}
 .stat-foot{font-size:10px;color:var(--muted)}
 .positive{color:var(--accent)}
-.dashboard-grid{grid-template-columns:1.6fr 1fr;align-items:stretch}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.section-title h3{font-size:14px;margin:0;font-weight:800}
-.section-title span{font-size:10px;color:var(--muted)}
-.hero{
-  min-height:220px;position:relative;overflow:hidden;
-  background:linear-gradient(110deg,#26392b,#18251d 60%,#1d2b22);
-  border:1px solid #394a39;border-radius:var(--radius);padding:27px;
-  display:flex;align-items:center;margin-bottom:18px;
-}
-.hero:after{
-  content:"";position:absolute;width:290px;height:290px;border-radius:50%;
-  border:1px solid rgba(196,241,107,.14);right:7%;top:-90px;
-  box-shadow:0 0 0 30px rgba(196,241,107,.025),0 0 0 65px rgba(196,241,107,.02);
-}
-.hero-content{max-width:500px;position:relative;z-index:1}
+.negative{color:var(--danger)}
+
+/* HERO */
+.hero{min-height:210px;position:relative;overflow:hidden;background:linear-gradient(110deg,#26392b,#18251d 60%,#1d2b22);border:1px solid #394a39;border-radius:var(--radius);padding:26px;display:flex;align-items:center;margin-bottom:16px}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid rgba(196,241,107,.14);right:6%;top:-90px;box-shadow:0 0 0 30px rgba(196,241,107,.025),0 0 0 65px rgba(196,241,107,.02)}
+.hero-content{max-width:520px;position:relative;z-index:1}
 .hero-tag{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:800}
-.hero h2{font-family:Manrope;font-size:28px;line-height:1.2;margin:13px 0 9px;max-width:410px}
-.hero p{color:#b3c0b4;line-height:1.7;font-size:12px;max-width:430px}
-.hero .btn{margin-top:12px}
-.hero-art{position:absolute;right:12%;font-size:100px;opacity:.22;transform:rotate(-15deg)}
-.progress-line{height:6px;background:#2b372e;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress-line span{display:block;height:100%;background:var(--accent);border-radius:20px}
-.activity-list{display:flex;flex-direction:column;gap:14px}
-.activity{display:flex;align-items:center;gap:12px}
-.activity-icon{width:37px;height:37px;border-radius:11px;background:#27342b;display:grid;place-items:center}
-.activity-info{flex:1}
+.hero h2{font-family:var(--font-head);font-size:26px;line-height:1.25;margin:12px 0 8px;max-width:420px}
+.hero p{color:#b3c0b4;line-height:1.7;font-size:12px;max-width:440px;margin:0 0 12px}
+.hero-art{position:absolute;right:10%;font-size:100px;opacity:.2;transform:rotate(-15deg)}
+
+/* SECTION TITLE */
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title h3{font-size:14px;margin:0;font-weight:800}
+.section-title span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:700}
+
+/* PROGRESS */
+.progress-line{height:6px;background:#2b372e;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-line span{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:20px;transition:width .4s ease}
+
+/* ACTIVITY */
+.activity-list{display:flex;flex-direction:column;gap:12px}
+.activity{display:flex;align-items:center;gap:11px}
+.activity-icon{width:35px;height:35px;border-radius:10px;background:#27342b;display:grid;place-items:center;flex-shrink:0;font-size:14px}
+.activity-info{flex:1;min-width:0}
 .activity-info b{font-size:12px;display:block}
 .activity-info small{color:var(--muted);font-size:10px}
-.activity-time{font-size:10px;color:var(--muted)}
+.activity-time{font-size:10px;color:var(--muted);white-space:nowrap}
+
+/* COURSE */
 .course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.course-card{transition:.2s;cursor:pointer}
+.course-card{transition:.18s;cursor:pointer}
 .course-card:hover{transform:translateY(-3px);border-color:#627b4c}
-.course-cover{height:115px;border-radius:11px;margin-bottom:15px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;overflow:hidden}
+.course-cover{height:105px;border-radius:11px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:42px;position:relative;overflow:hidden}
 .cover-a{background:linear-gradient(135deg,#2a4934,#18271e)}
 .cover-b{background:linear-gradient(135deg,#3c3c30,#22271d)}
 .cover-c{background:linear-gradient(135deg,#273b4b,#1b252c)}
 .cover-d{background:linear-gradient(135deg,#4a3330,#281e1d)}
 .cover-e{background:linear-gradient(135deg,#39314a,#231f2c)}
 .cover-f{background:linear-gradient(135deg,#34433c,#202c25)}
-.course-card h3{font-size:14px;margin:0 0 7px}
-.course-card p{font-size:11px;color:var(--muted);line-height:1.6;min-height:35px}
-.course-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:13px}
-.two-col{grid-template-columns:1fr 1fr}
-.three-col{grid-template-columns:repeat(3,1fr)}
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
-.field label{font-size:11px;color:var(--muted);font-weight:700}
-.field input,.field select,.field textarea{
-  width:100%;background:#101713;border:1px solid var(--line);border-radius:9px;
-  color:var(--text);padding:11px 12px;outline:none;
-}
-.field textarea{min-height:90px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
-.muted{color:var(--muted)}
+.course-card h3{font-size:14px;margin:0 0 6px}
+.course-card p{font-size:11px;color:var(--muted);line-height:1.6;min-height:34px}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.field input,.field select,.field textarea{width:100%;background:#0f1612;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 12px;outline:none;font-size:13px;transition:.15s}
+.field textarea{min-height:80px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(196,241,107,.08)}
+.field-row{display:flex;gap:10px;align-items:flex-end}
+
+/* TABLE */
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:500px}
-th{text-align:left;font-size:10px;color:var(--muted);font-weight:700;padding:12px;border-bottom:1px solid var(--line)}
-td{font-size:11px;padding:14px 12px;border-bottom:1px solid var(--line)}
+th{text-align:left;font-size:10px;color:var(--muted);font-weight:700;padding:11px 10px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.5px}
+td{font-size:11px;padding:12px 10px;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:0}
-.pill{padding:5px 8px;border-radius:20px;background:#2b3a2d;color:var(--accent);font-size:9px;font-weight:800}
-.timer-display{font-family:Manrope;font-size:65px;font-weight:800;text-align:center;letter-spacing:2px;margin:28px 0}
-.timer-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
-.timer-presets{display:flex;justify-content:center;gap:8px;margin-top:18px}
-.timer-presets button{font-size:10px}
-.quiz-option{
-  display:block;width:100%;text-align:left;padding:13px;margin:8px 0;
-  background:#111813;border:1px solid var(--line);border-radius:10px;color:var(--text);
-}
+.pill{padding:4px 9px;border-radius:20px;background:#2b3a2d;color:var(--accent);font-size:9px;font-weight:800;letter-spacing:.5px}
+.pill.warn{background:#3a2926;color:var(--danger)}
+.pill.gold{background:#3a3427;color:var(--gold)}
+.pill.blue{background:#253443;color:var(--blue)}
+
+/* CHART */
+.bar-chart{height:150px;display:flex;align-items:flex-end;gap:10px;padding-top:18px}
+.bar{flex:1;background:#344536;border-radius:6px 6px 0 0;position:relative;min-width:12px;transition:height .3s}
+.bar.active{background:var(--accent)}
+.bar small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
+.bar span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
+
+/* TIMER */
+.timer-display{font-family:var(--font-head);font-size:60px;font-weight:800;text-align:center;letter-spacing:2px;margin:24px 0}
+.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.timer-presets{display:flex;justify-content:center;gap:7px;margin-top:14px;flex-wrap:wrap}
+
+/* QUIZ */
+.quiz-option{display:block;width:100%;text-align:left;padding:12px;margin:7px 0;background:#0f1612;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:13px;transition:.15s}
 .quiz-option:hover{border-color:var(--accent)}
 .quiz-option.correct{border-color:var(--accent);background:#263a28}
 .quiz-option.wrong{border-color:var(--danger);background:#392725}
-.flashcard{
-  min-height:190px;display:grid;place-items:center;text-align:center;
-  border-radius:15px;background:linear-gradient(140deg,#293a2d,#18221b);
-  border:1px solid #40513d;padding:25px;cursor:pointer;
-}
-.flashcard strong{font-size:23px;font-family:Manrope}
-.flashcard small{color:var(--muted);margin-top:10px}
-.court{
-  display:grid;grid-template-columns:repeat(6,1fr);gap:5px;
-  background:#315d4b;padding:12px;border-radius:12px;max-width:480px;
-}
-.court button{
-  aspect-ratio:1.2;border:1px solid rgba(255,255,255,.35);
-  background:rgba(255,255,255,.07);border-radius:4px;color:white;
-}
-.court button.selected{background:var(--accent);color:#15200e}
-.bar-chart{height:160px;display:flex;align-items:flex-end;gap:12px;padding-top:20px}
-.bar{flex:1;background:#344536;border-radius:6px 6px 0 0;position:relative;min-width:12px}
-.bar.active{background:var(--accent)}
-.bar small{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
-.bar span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
-.toast{
-  position:fixed;right:25px;bottom:25px;background:#26372b;color:var(--text);
-  padding:14px 18px;border:1px solid #536d45;border-radius:11px;
-  box-shadow:var(--shadow);z-index:99;opacity:0;transform:translateY(15px);
-  transition:.25s;pointer-events:none;font-size:12px;
-}
+
+/* FLASHCARD */
+.flashcard{min-height:180px;display:grid;place-items:center;text-align:center;border-radius:14px;background:linear-gradient(140deg,#293a2d,#18221b);border:1px solid #40513d;padding:24px;cursor:pointer;transition:.2s}
+.flashcard:hover{border-color:var(--accent)}
+.flashcard strong{font-size:22px;font-family:var(--font-head)}
+.flashcard small{color:var(--muted);margin-top:10px;display:block;font-size:12px;line-height:1.6}
+
+/* COURT */
+.court{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;background:#315d4b;padding:12px;border-radius:12px;max-width:480px}
+.court button{aspect-ratio:1.2;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07);border-radius:4px;color:white;font-size:11px;transition:.15s}
+.court button.selected{background:var(--accent);color:#15200e;font-weight:800}
+
+/* TOAST */
+.toast{position:fixed;right:22px;bottom:22px;background:#26372b;color:var(--text);padding:13px 17px;border:1px solid #536d45;border-radius:11px;box-shadow:var(--shadow);z-index:200;opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none;font-size:12px;max-width:320px}
 .toast.show{opacity:1;transform:translateY(0)}
-.mobile-menu{display:none}
-.empty{text-align:center;padding:30px;color:var(--muted);font-size:12px}
-.footer{text-align:center;color:#657168;font-size:10px;padding:35px 0 0}
-.light{
-  --bg:#edf0e9;--panel:#fff;--panel2:#f4f6f1;--line:#dce2d8;
-  --text:#1c2820;--muted:#718075;--shadow:0 10px 30px rgba(20,40,20,.05);
-}
+.toast.error{background:#3a2624;border-color:#7a443e}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:150;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto;padding:24px;box-shadow:0 25px 80px rgba(0,0,0,.5)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-head h3{margin:0;font-family:var(--font-head);font-size:18px}
+
+/* COMMAND PALETTE */
+.cmd-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;display:none;align-items:flex-start;justify-content:center;padding:12vh 20px 20px;backdrop-filter:blur(6px)}
+.cmd-overlay.open{display:flex}
+.cmd-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;box-shadow:0 25px 80px rgba(0,0,0,.6);overflow:hidden}
+.cmd-input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:15px;outline:none}
+.cmd-results{max-height:380px;overflow-y:auto;padding:6px}
+.cmd-item{padding:10px 14px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px}
+.cmd-item:hover,.cmd-item.active{background:#223026;color:var(--accent)}
+.cmd-item small{color:var(--muted);font-size:10px;margin-left:auto}
+
+/* EMPTY */
+.empty{text-align:center;padding:26px;color:var(--muted);font-size:12px}
+.footer{text-align:center;color:#5f6b62;font-size:10px;padding:30px 0 0}
+
+/* LIGHT THEME */
+.light{--bg:#eef1ea;--panel:#fff;--panel2:#f4f6f1;--line:#dbe1d7;--text:#1c2820;--muted:#6f7d72;--shadow:0 10px 30px rgba(20,40,20,.05)}
 .light .sidebar{background:#f8faf6}
-.light .topbar{background:rgba(237,240,233,.9)}
-.light .field input,.light .field select,.light .field textarea,
-.light .quiz-option{background:#f7f9f5;color:var(--text)}
+.light .topbar{background:rgba(238,241,234,.9)}
+.light .field input,.light .field select,.light .field textarea,.light .quiz-option{background:#f7f9f5;color:var(--text)}
 .light .hero{color:white}
 .light .hero p{color:#d2dfd3}
 .light .nav{color:#657268}
@@ -231,33 +211,28 @@ tr:last-child td{border-bottom:0}
 .light .stat-icon,.light .activity-icon{background:#eaf0e4}
 .light .progress-line{background:#e3e9df}
 .light .flashcard{color:white}
-@media(max-width:1100px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .course-grid{grid-template-columns:repeat(2,1fr)}
-}
+.light .cmd-box,.light .modal{background:#fff}
+
+/* RESPONSIVE */
+.mobile-menu{display:none}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.course-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
 @media(max-width:760px){
   .sidebar{transform:translateX(-100%);width:260px}
   .sidebar.open{transform:translateX(0);box-shadow:20px 0 60px #0008}
   .main{margin-left:0}
-  .topbar{padding:0 16px;height:64px}
-  .content{padding:24px 16px 45px}
+  .topbar{padding:0 14px;height:62px}
+  .content{padding:20px 14px 45px}
   .mobile-menu{display:grid}
-  .search-wrap input{width:125px}
+  .search-wrap input{width:120px}
   .dashboard-grid,.two-col{grid-template-columns:1fr}
   .three-col{grid-template-columns:1fr 1fr}
   .course-grid{grid-template-columns:1fr}
-  .page-heading{align-items:flex-start;flex-direction:column}
-  h1{font-size:25px}
-  .hero h2{font-size:23px}
-  .hero-art{right:0;font-size:75px}
+  .page-heading{flex-direction:column;align-items:flex-start}
+  h1{font-size:24px}
+  .hero h2{font-size:22px}
+  .hero-art{right:0;font-size:70px}
 }
-@media(max-width:430px){
-  .stats{grid-template-columns:1fr 1fr;gap:9px}
-  .card{padding:14px}
-  .stat-value{font-size:24px}
-  .search-wrap{display:none}
-  .form-grid{grid-template-columns:1fr}
-}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.stat-value{font-size:22px}.search-wrap{display:none}.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -265,24 +240,28 @@ tr:last-child td{border-bottom:0}
 <aside class="sidebar" id="sidebar">
   <div class="brand">
     <div class="brand-mark">DS</div>
-    <div><div class="brand-name">DANESH SPIN</div><div class="brand-sub">PERFORMANCE ACADEMY</div></div>
+    <div><div class="brand-name">DANESH SPIN</div><div class="brand-sub">PRO · PERFORMANCE ACADEMY</div></div>
   </div>
-  <div class="nav-label">WORKSPACE</div>
+  <div class="nav-label">Workspace</div>
   <button class="nav active" data-page="dashboard"><span class="ico">▦</span> Overview</button>
   <button class="nav" data-page="academy"><span class="ico">◫</span> Academy</button>
   <button class="nav" data-page="training"><span class="ico">◷</span> Training Center</button>
-  <button class="nav" data-page="analytics"><span class="ico">▥</span> Performance Analytics</button>
-  <div class="nav-label">COMPETITION</div>
+  <button class="nav" data-page="planner"><span class="ico">▤</span> Weekly Planner</button>
+  <button class="nav" data-page="analytics"><span class="ico">▥</span> Analytics</button>
+  <div class="nav-label">Competition</div>
   <button class="nav" data-page="matches"><span class="ico">⚑</span> Match Center</button>
   <button class="nav" data-page="tactics"><span class="ico">⌖</span> Tactics Lab</button>
   <button class="nav" data-page="rules"><span class="ico">◎</span> Rules & Strategy</button>
-  <div class="nav-label">RESOURCES</div>
+  <div class="nav-label">Smart Tools</div>
+  <button class="nav" data-page="aiadvisor"><span class="ico">🤖</span> Racket AI Advisor</button>
   <button class="nav" data-page="equipment"><span class="ico">◈</span> Equipment Studio</button>
   <button class="nav" data-page="library"><span class="ico">▤</span> Knowledge Library</button>
+  <div class="nav-label">Personal</div>
+  <button class="nav" data-page="achievements"><span class="ico">🏆</span> Achievements</button>
   <button class="nav" data-page="profile"><span class="ico">◉</span> My Profile</button>
   <div class="sidebar-bottom">
-    <button class="nav" id="themeBtn"><span class="ico">◐</span> Switch Appearance</button>
-    <button class="nav" id="exportBtn"><span class="ico">⇩</span> Export My Data</button>
+    <button class="nav" id="themeBtn"><span class="ico">◐</span> Appearance</button>
+    <button class="nav" id="exportBtn"><span class="ico">⇩</span> Export Data</button>
     <div class="profile-mini">
       <div class="avatar" id="avatarMini">A</div>
       <div><div class="profile-name" id="miniName">Athlete</div><div class="profile-role">PLAYER ACCOUNT</div></div>
@@ -292,14 +271,17 @@ tr:last-child td{border-bottom:0}
 
 <main class="main">
 <header class="topbar">
-  <div style="display:flex;align-items:center;gap:13px">
-    <button class="icon-btn mobile-menu" id="menuBtn">☰</button>
-    <div class="breadcrumb">DANESH SPIN <span style="color:#536157"> / </span> <strong id="crumb">Overview</strong></div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Menu">☰</button>
+    <div class="breadcrumb">DANESH SPIN <span style="color:#536157">/</span> <strong id="crumb">Overview</strong></div>
   </div>
   <div class="top-actions">
-    <div class="search-wrap"><input id="globalSearch" placeholder="Search the academy..."></div>
-    <button class="icon-btn" id="quickTheme" title="Appearance">◐</button>
-    <button class="icon-btn" id="quickProfile" title="Profile">◉</button>
+    <div class="search-wrap">
+      <input id="globalSearch" placeholder="Search or press ⌘K" aria-label="Search">
+      <span class="search-kbd">⌘K</span>
+    </div>
+    <button class="icon-btn" id="quickTheme" title="Appearance" aria-label="Appearance">◐</button>
+    <button class="icon-btn" id="quickProfile" title="Profile" aria-label="Profile">◉</button>
   </div>
 </header>
 
@@ -308,609 +290,1630 @@ tr:last-child td{border-bottom:0}
 <!-- DASHBOARD -->
 <section class="page active" id="dashboard">
   <div class="page-heading">
-    <div><div class="eyebrow">PERFORMANCE OVERVIEW</div><h1>Good to see you, <span id="welcomeName">Athlete</span>.</h1><div class="subtitle">Your training environment. Your progress. Your next level.</div></div>
-    <button class="btn primary" onclick="showPage('training')">＋ Log a Training Session</button>
+    <div><div class="eyebrow">Performance Overview</div><h1>Good to see you, <span id="welcomeName">Athlete</span>.</h1><div class="subtitle">Your training environment. Your progress. Your next level.</div></div>
+    <button class="btn primary" onclick="showPage('training')">＋ Log Session</button>
   </div>
   <div class="hero">
     <div class="hero-content">
       <div class="hero-tag">THE PERFORMANCE MINDSET</div>
       <h2>Train with purpose.<br>Compete with confidence.</h2>
       <p>Build better technique, understand the game and develop a smarter approach to every point.</p>
-      <button class="btn primary" onclick="showPage('academy')">Explore the Academy →</button>
+      <button class="btn primary" onclick="showPage('aiadvisor')">🤖 Get Racket Recommendation →</button>
     </div>
     <div class="hero-art">🏓</div>
   </div>
   <div class="grid stats">
-    <div class="card"><div class="stat-top"><span class="stat-label">TOTAL TRAINING</span><span class="stat-icon">◷</span></div><div class="stat-value" id="statHours">0h</div><div class="stat-foot">Recorded practice time</div></div>
-    <div class="card"><div class="stat-top"><span class="stat-label">SESSIONS</span><span class="stat-icon">▤</span></div><div class="stat-value" id="statSessions">0</div><div class="stat-foot">Training sessions logged</div></div>
-    <div class="card"><div class="stat-top"><span class="stat-label">MATCHES PLAYED</span><span class="stat-icon">⚑</span></div><div class="stat-value" id="statMatches">0</div><div class="stat-foot">Tracked match records</div></div>
-    <div class="card"><div class="stat-top"><span class="stat-label">WIN RATE</span><span class="stat-icon">↗</span></div><div class="stat-value" id="statWin">—</div><div class="stat-foot">Based on your match records</div></div>
+    <div class="card"><div class="stat-top"><span class="stat-label">Total Training</span><span class="stat-icon">◷</span></div><div class="stat-value" id="statHours">0h</div><div class="stat-foot">Recorded practice time</div></div>
+    <div class="card"><div class="stat-top"><span class="stat-label">Sessions</span><span class="stat-icon">▤</span></div><div class="stat-value" id="statSessions">0</div><div class="stat-foot">Training sessions logged</div></div>
+    <div class="card"><div class="stat-top"><span class="stat-label">Matches</span><span class="stat-icon">⚑</span></div><div class="stat-value" id="statMatches">0</div><div class="stat-foot">Tracked match records</div></div>
+    <div class="card"><div class="stat-top"><span class="stat-label">Win Rate</span><span class="stat-icon">↗</span></div><div class="stat-value" id="statWin">—</div><div class="stat-foot">Based on match records</div></div>
   </div>
-  <div class="grid dashboard-grid">
+  <div class="grid dashboard-grid two-col" style="grid-template-columns:1.6fr 1fr">
     <div class="card">
       <div class="section-title"><h3>Weekly Training Target</h3><span id="weeklyLabel">0 / 5 sessions</span></div>
       <div style="display:flex;align-items:center;gap:18px">
-        <div style="flex:1"><div style="font-size:23px;font-weight:800" id="weeklyPercent">0%</div><div class="muted" style="font-size:11px">Weekly completion</div><div class="progress-line"><span id="weeklyBar" style="width:0%"></span></div><div class="muted" style="font-size:10px">Target: 5 sessions per week</div></div>
-        <div style="font-size:48px">🎯</div>
+        <div style="flex:1"><div style="font-size:22px;font-weight:800" id="weeklyPercent">0%</div><div class="muted" style="font-size:11px;color:var(--muted)">Weekly completion</div><div class="progress-line"><span id="weeklyBar" style="width:0%"></span></div><div style="font-size:10px;color:var(--muted)">Target: 5 sessions per week</div></div>
+        <div style="font-size:46px">🎯</div>
       </div>
     </div>
     <div class="card">
-      <div class="section-title"><h3>Quick Access</h3><span>TOOLS</span></div>
-      <div class="grid two-col" style="gap:9px">
-        <button class="btn" onclick="showPage('training')">◷ Practice Timer</button>
-        <button class="btn" onclick="showPage('matches')">⚑ New Match</button>
-        <button class="btn" onclick="showPage('tactics')">⌖ Tactics Board</button>
-        <button class="btn" onclick="showPage('academy')">◫ Take a Lesson</button>
+      <div class="section-title"><h3>Quick Access</h3><span>Tools</span></div>
+      <div class="grid two-col" style="gap:8px">
+        <button class="btn sm" onclick="showPage('training')">◷ Timer</button>
+        <button class="btn sm" onclick="showPage('matches')">⚑ New Match</button>
+        <button class="btn sm" onclick="showPage('tactics')">⌖ Tactics</button>
+        <button class="btn sm" onclick="showPage('aiadvisor')">🤖 AI Advisor</button>
       </div>
     </div>
+  </div>
+  <div class="grid two-col" style="margin-top:15px">
     <div class="card">
-      <div class="section-title"><h3>Recent Activity</h3><span>YOUR LOG</span></div>
+      <div class="section-title"><h3>Recent Activity</h3><span>Your Log</span></div>
       <div id="recentActivity" class="activity-list"><div class="empty">Your activity will appear here.</div></div>
     </div>
     <div class="card">
-      <div class="section-title"><h3>Training Consistency</h3><span>LAST 7 DAYS</span></div>
+      <div class="section-title"><h3>Training Consistency</h3><span>Last 7 Days</span></div>
       <div class="bar-chart" id="weekChart"></div>
-      <div class="muted" style="font-size:10px;margin-top:25px">Sessions recorded by day</div>
     </div>
   </div>
 </section>
 
 <!-- ACADEMY -->
 <section class="page" id="academy">
-  <div class="page-heading"><div><div class="eyebrow">EDUCATION & DEVELOPMENT</div><h1>Table Tennis Academy</h1><div class="subtitle">Structured learning paths for every part of your game.</div></div><span class="pill">6 LEARNING PATHS</span></div>
-  <div class="grid course-grid" id="courseGrid">
-    <div class="card course-card" data-search="grip racket ready position fundamentals"><div class="course-cover cover-a">🏓</div><span class="eyebrow">FOUNDATION</span><h3>Fundamentals & Grip</h3><p>Understand grip, stance, balance and the ready position.</p><div class="course-meta"><span>6 TOPICS</span><span>BEGINNER</span></div><button class="btn" style="width:100%;margin-top:14px" onclick="openLesson('Fundamentals & Grip')">Open Learning Path →</button></div>
-    <div class="card course-card" data-search="forehand backhand strokes technique"><div class="course-cover cover-b">↗</div><span class="eyebrow">TECHNIQUE</span><h3>Stroke Development</h3><p>Build reliable forehand and backhand techniques.</p><div class="course-meta"><span>8 TOPICS</span><span>ALL LEVELS</span></div><button class="btn" style="width:100%;margin-top:14px" onclick="openLesson('Stroke Development')">Open Learning Path →</button></div>
-    <div class="card course-card" data-search="spin topspin backspin sidespin"><div class="course-cover cover-c">⟳</div><span class="eyebrow">ADVANCED SKILLS</span><h3>Spin Mechanics</h3><p>Learn how spin changes the flight and bounce of the ball.</p><div class="course-meta"><span>7 TOPICS</span><span>INTERMEDIATE</span></div><button class="btn" style="width:100%;margin-top:14px" onclick="openLesson('Spin Mechanics')">Open Learning Path →</button></div>
-    <div class="card course-card" data-search="serve service return receive"><div class="course-cover cover-d">⌁</div><span class="eyebrow">TACTICAL SKILLS</span><h3>Serve & Receive</h3><p>Develop purposeful serves and confident returns.</p><div class="course-meta"><span>9 TOPICS</span><span>ALL LEVELS</span></div><button class="btn" style="width:100%;margin-top:14px" onclick="openLesson('Serve & Receive')">Open Learning Path →</button></div>
-    <div class="card course-card" data-search="footwork movement positioning"><div class="course-cover cover-e">↔</div><span class="eyebrow">MOVEMENT</span><h3>Footwork & Positioning</h3><p>Improve movement efficiency and court coverage.</p><div class="course-meta"><span>5 TOPICS</span><span>INTERMEDIATE</span></div><button class="btn" style="width:100%;margin-top:14px" onclick="openLesson('Footwork & Positioning')">Open Learning Path →</button></div>
-    <div class="card course-card" data-search="strategy mental game match psychology"><div class="course-cover cover-f">◉</div><span class="eyebrow">COMPETITION</span><h3>Match Intelligence</h3><p>Make smarter decisions under competitive pressure.</p><div class="course-meta"><span>6 TOPICS</span><span>ADVANCED</span></div><button class="btn" style="width:100%;margin-top:14px" onclick="openLesson('Match Intelligence')">Open Learning Path →</button></div>
-  </div>
-  <div class="card" style="margin-top:18px">
-    <div class="section-title"><h3>Lesson Workspace</h3><span>YOUR LEARNING SPACE</span></div>
-    <div id="lessonContent" class="muted" style="line-height:1.9">Select a learning path to open its lesson overview and study notes.</div>
+  <div class="page-heading"><div><div class="eyebrow">Education & Development</div><h1>Table Tennis Academy</h1><div class="subtitle">Structured learning paths for every part of your game.</div></div><span class="pill">6 PATHS</span></div>
+  <div class="grid course-grid" id="courseGrid"></div>
+  <div class="card" style="margin-top:16px">
+    <div class="section-title"><h3>Lesson Workspace</h3><span>Study Area</span></div>
+    <div id="lessonContent" style="color:var(--muted);line-height:1.9">Select a learning path to open its lesson overview.</div>
   </div>
 </section>
 
 <!-- TRAINING -->
 <section class="page" id="training">
-  <div class="page-heading"><div><div class="eyebrow">PRACTICE MANAGEMENT</div><h1>Training Center</h1><div class="subtitle">Plan sessions, track consistency and make every practice count.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Practice Management</div><h1>Training Center</h1><div class="subtitle">Plan sessions, track consistency and make every practice count.</div></div></div>
   <div class="grid two-col">
     <div class="card">
-      <div class="section-title"><h3>Practice Interval Timer</h3><span>FOCUS TOOL</span></div>
+      <div class="section-title"><h3>Practice Interval Timer</h3><span>Focus Tool</span></div>
       <div class="timer-display" id="timerDisplay">05:00</div>
       <div class="timer-controls"><button class="btn primary" id="timerStart">Start</button><button class="btn" id="timerPause">Pause</button><button class="btn" id="timerReset">Reset</button></div>
-      <div class="timer-presets"><button class="btn" data-min="1">1 MIN</button><button class="btn" data-min="5">5 MIN</button><button class="btn" data-min="10">10 MIN</button><button class="btn" data-min="15">15 MIN</button></div>
-      <p class="muted" style="font-size:10px;text-align:center;margin-top:17px">Use the timer for focused drills, recovery periods and practice intervals.</p>
+      <div class="timer-presets"><button class="btn sm" data-min="1">1m</button><button class="btn sm" data-min="5">5m</button><button class="btn sm" data-min="10">10m</button><button class="btn sm" data-min="15">15m</button><button class="btn sm" data-min="30">30m</button></div>
     </div>
     <div class="card">
-      <div class="section-title"><h3>Log a Training Session</h3><span>PERSONAL JOURNAL</span></div>
-      <div class="field"><label>SESSION TYPE</label><select id="trainType"><option>Technical Training</option><option>Footwork & Movement</option><option>Serve Practice</option><option>Match Practice</option><option>Physical Preparation</option><option>Multiball Training</option></select></div>
+      <div class="section-title"><h3>Log a Training Session</h3><span>Journal</span></div>
+      <div class="field"><label>Session Type</label><select id="trainType"><option>Technical Training</option><option>Footwork & Movement</option><option>Serve Practice</option><option>Match Practice</option><option>Physical Preparation</option><option>Multiball Training</option></select></div>
       <div class="form-grid">
-        <div class="field"><label>DURATION (MINUTES)</label><input type="number" id="trainDuration" min="1" max="600" value="60"></div>
-        <div class="field"><label>INTENSITY</label><select id="trainIntensity"><option>Moderate</option><option>Light</option><option>High</option></select></div>
+        <div class="field"><label>Duration (min)</label><input type="number" id="trainDuration" min="1" max="600" value="60"></div>
+        <div class="field"><label>Intensity (1-10)</label><input type="number" id="trainIntensity" min="1" max="10" value="6"></div>
       </div>
-      <div class="field"><label>SESSION NOTES</label><textarea id="trainNotes" placeholder="What did you work on today?"></textarea></div>
-      <button class="btn primary" id="saveTraining">Save Training Session</button>
+      <div class="field"><label>Session Notes</label><textarea id="trainNotes" placeholder="What did you work on today?"></textarea></div>
+      <button class="btn primary" id="saveTraining">Save Session</button>
     </div>
   </div>
-  <div class="grid two-col" style="margin-top:16px">
+  <div class="grid two-col" style="margin-top:15px">
     <div class="card">
-      <div class="section-title"><h3>Random Drill Generator</h3><span>QUICK PRACTICE</span></div>
-      <div style="font-size:18px;font-weight:800;margin:20px 0" id="drillName">Ready for a new challenge?</div>
-      <p class="muted" id="drillDesc" style="line-height:1.7;font-size:12px">Generate a practice drill based on common table-tennis training methods.</p>
+      <div class="section-title"><h3>Random Drill Generator</h3><span>Quick Practice</span></div>
+      <div style="font-size:17px;font-weight:800;margin:18px 0 10px" id="drillName">Ready for a new challenge?</div>
+      <p style="color:var(--muted);line-height:1.7;font-size:12px;margin:0 0 14px" id="drillDesc">Generate a practice drill based on common table-tennis training methods.</p>
       <button class="btn primary" id="newDrill">Generate Drill ↻</button>
     </div>
     <div class="card">
-      <div class="section-title"><h3>Training Routine</h3><span>SESSION STRUCTURE</span></div>
+      <div class="section-title"><h3>Training Routine</h3><span>Structure</span></div>
       <div class="activity-list">
-        <div class="activity"><div class="activity-icon">🔥</div><div class="activity-info"><b>Warm-up</b><small>10 minutes · Mobility and light movement</small></div></div>
-        <div class="activity"><div class="activity-icon">🏓</div><div class="activity-info"><b>Technical drills</b><small>20 minutes · Controlled stroke practice</small></div></div>
-        <div class="activity"><div class="activity-icon">↔</div><div class="activity-info"><b>Movement training</b><small>15 minutes · Footwork and positioning</small></div></div>
-        <div class="activity"><div class="activity-icon">⚑</div><div class="activity-info"><b>Match simulation</b><small>15 minutes · Tactical application</small></div></div>
+        <div class="activity"><div class="activity-icon">🔥</div><div class="activity-info"><b>Warm-up</b><small>10 min · Mobility</small></div></div>
+        <div class="activity"><div class="activity-icon">🏓</div><div class="activity-info"><b>Technical drills</b><small>20 min · Stroke practice</small></div></div>
+        <div class="activity"><div class="activity-icon">↔</div><div class="activity-info"><b>Movement</b><small>15 min · Footwork</small></div></div>
+        <div class="activity"><div class="activity-icon">⚑</div><div class="activity-info"><b>Match simulation</b><small>15 min · Application</small></div></div>
       </div>
     </div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Training History</h3><span>YOUR RECORDS</span></div>
-    <div class="table-wrap"><table><thead><tr><th>DATE</th><th>SESSION</th><th>DURATION</th><th>INTENSITY</th><th>NOTES</th><th></th></tr></thead><tbody id="trainingRows"></tbody></table></div>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title"><h3>Training History</h3><span>Records</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Session</th><th>Duration</th><th>Intensity</th><th>Notes</th><th></th></tr></thead><tbody id="trainingRows"></tbody></table></div>
+  </div>
+</section>
+
+<!-- PLANNER -->
+<section class="page" id="planner">
+  <div class="page-heading"><div><div class="eyebrow">Training Planner</div><h1>Weekly Plan</h1><div class="subtitle">Plan your week, build routines and stay consistent.</div></div></div>
+  <div class="card">
+    <div class="section-title"><h3>Weekly Grid</h3><span>Click to add</span></div>
+    <div id="plannerGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px"></div>
+  </div>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title"><h3>Weekly Focus</h3><span>Theme</span></div>
+    <div class="field"><label>This Week's Main Focus</label><input id="weeklyFocus" placeholder="e.g. Improve serve consistency"></div>
+    <button class="btn primary" id="saveWeeklyFocus">Save Focus</button>
+    <p id="weeklyFocusSaved" style="color:var(--muted);font-size:11px;margin-top:10px"></p>
   </div>
 </section>
 
 <!-- ANALYTICS -->
 <section class="page" id="analytics">
-  <div class="page-heading"><div><div class="eyebrow">DATA & INSIGHTS</div><h1>Performance Analytics</h1><div class="subtitle">Understand your development through your own recorded data.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Data & Insights</div><h1>Performance Analytics</h1><div class="subtitle">Understand your development through your own recorded data.</div></div></div>
   <div class="grid stats">
-    <div class="card"><div class="stat-label">TOTAL PRACTICE MINUTES</div><div class="stat-value" id="analyticsMinutes">0</div></div>
-    <div class="card"><div class="stat-label">AVERAGE SESSION</div><div class="stat-value" id="averageSession">0m</div></div>
-    <div class="card"><div class="stat-label">MATCH WIN RATE</div><div class="stat-value" id="analyticsWin">—</div></div>
-    <div class="card"><div class="stat-label">SAVED LESSONS</div><div class="stat-value" id="savedCount">0</div></div>
+    <div class="card"><div class="stat-label">Total Minutes</div><div class="stat-value" id="analyticsMinutes">0</div></div>
+    <div class="card"><div class="stat-label">Avg Session</div><div class="stat-value" id="averageSession">0m</div></div>
+    <div class="card"><div class="stat-label">Win Rate</div><div class="stat-value" id="analyticsWin">—</div></div>
+    <div class="card"><div class="stat-label">Saved Paths</div><div class="stat-value" id="savedCount">0</div></div>
   </div>
   <div class="grid two-col">
-    <div class="card"><div class="section-title"><h3>Weekly Practice Activity</h3><span>LAST 7 DAYS</span></div><div class="bar-chart" id="analyticsChart"></div></div>
-    <div class="card"><div class="section-title"><h3>Match Results</h3><span>WIN / LOSS</span></div><div id="matchSummary" style="font-size:13px;line-height:2.2">No match data yet.</div></div>
+    <div class="card"><div class="section-title"><h3>Weekly Activity</h3><span>Last 7 Days</span></div><div class="bar-chart" id="analyticsChart"></div></div>
+    <div class="card"><div class="section-title"><h3>Match Summary</h3><span>Win/Loss</span></div><div id="matchSummary" style="font-size:13px;line-height:2.2">No match data yet.</div></div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Performance Reflection</h3><span>SELF-ASSESSMENT</span></div>
-    <p class="muted" style="font-size:12px;line-height:1.8">Use these questions to evaluate your progress. Your answers are saved locally on this device.</p>
-    <div class="field"><label>WHAT IS YOUR BIGGEST STRENGTH RIGHT NOW?</label><textarea id="strengthInput" placeholder="Describe your strongest part of the game..."></textarea></div>
-    <div class="field"><label>WHAT WOULD YOU LIKE TO IMPROVE NEXT?</label><textarea id="improveInput" placeholder="Identify one area to focus on..."></textarea></div>
-    <button class="btn primary" id="saveReflection">Save Reflection</button>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title"><h3>Streak & Achievement</h3><span>Momentum</span></div>
+    <div id="streakDisplay" style="font-size:13px;line-height:2"></div>
   </div>
 </section>
 
 <!-- MATCHES -->
 <section class="page" id="matches">
-  <div class="page-heading"><div><div class="eyebrow">COMPETITIVE PERFORMANCE</div><h1>Match Center</h1><div class="subtitle">Record results and build a personal competition history.</div></div><button class="btn primary" onclick="document.getElementById('matchOpponent').focus()">＋ Add Match</button></div>
+  <div class="page-heading"><div><div class="eyebrow">Competition</div><h1>Match Center</h1><div class="subtitle">Record results and build a personal competition history.</div></div></div>
   <div class="grid two-col">
     <div class="card">
-      <div class="section-title"><h3>Record a Match</h3><span>MATCH LOG</span></div>
-      <div class="field"><label>OPPONENT</label><input id="matchOpponent" placeholder="Opponent name"></div>
+      <div class="section-title"><h3>Record a Match</h3><span>Match Log</span></div>
+      <div class="field"><label>Opponent</label><input id="matchOpponent" placeholder="Opponent name"></div>
       <div class="form-grid">
-        <div class="field"><label>YOUR SCORE</label><input type="number" id="myScore" min="0" value="3"></div>
-        <div class="field"><label>OPPONENT SCORE</label><input type="number" id="oppScore" min="0" value="1"></div>
+        <div class="field"><label>Your Score</label><input type="number" id="myScore" min="0" value="3"></div>
+        <div class="field"><label>Opponent Score</label><input type="number" id="oppScore" min="0" value="1"></div>
       </div>
-      <div class="field"><label>MATCH FORMAT</label><select id="matchFormat"><option>Best of 5</option><option>Best of 7</option><option>Best of 3</option><option>Friendly Match</option></select></div>
-      <div class="field"><label>NOTES</label><textarea id="matchNotes" placeholder="Key moments, tactics and lessons..."></textarea></div>
-      <button class="btn primary" id="saveMatch">Save Match Result</button>
+      <div class="field"><label>Format</label><select id="matchFormat"><option>Best of 5</option><option>Best of 7</option><option>Best of 3</option><option>Friendly</option></select></div>
+      <div class="field"><label>Notes</label><textarea id="matchNotes" placeholder="Key moments, tactics..."></textarea></div>
+      <button class="btn primary" id="saveMatch">Save Match</button>
     </div>
     <div class="card">
-      <div class="section-title"><h3>Match Statistics</h3><span>CAREER RECORD</span></div>
+      <div class="section-title"><h3>Career Record</h3><span>Stats</span></div>
       <div class="grid two-col">
-        <div><div class="muted" style="font-size:10px">WINS</div><div class="stat-value positive" id="winsNum">0</div></div>
-        <div><div class="muted" style="font-size:10px">LOSSES</div><div class="stat-value" id="lossNum">0</div></div>
+        <div><div style="color:var(--muted);font-size:10px">WINS</div><div class="stat-value positive" id="winsNum">0</div></div>
+        <div><div style="color:var(--muted);font-size:10px">LOSSES</div><div class="stat-value negative" id="lossNum">0</div></div>
       </div>
-      <div class="progress-line" style="height:10px;margin-top:15px"><span id="winBar" style="width:0%"></span></div>
-      <p class="muted" style="font-size:10px">Win percentage calculated from saved match results.</p>
+      <div class="progress-line" style="height:10px;margin-top:14px"><span id="winBar" style="width:0%"></span></div>
     </div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Match History</h3><span>ALL RECORDED MATCHES</span></div>
-    <div class="table-wrap"><table><thead><tr><th>DATE</th><th>OPPONENT</th><th>SCORE</th><th>FORMAT</th><th>RESULT</th><th></th></tr></thead><tbody id="matchRows"></tbody></table></div>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title"><h3>Match History</h3><span>All Records</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Opponent</th><th>Score</th><th>Format</th><th>Result</th><th></th></tr></thead><tbody id="matchRows"></tbody></table></div>
   </div>
 </section>
 
 <!-- TACTICS -->
 <section class="page" id="tactics">
-  <div class="page-heading"><div><div class="eyebrow">TACTICAL DEVELOPMENT</div><h1>Tactics Lab</h1><div class="subtitle">Explore court positioning and plan your next tactical pattern.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Tactical Development</div><h1>Tactics Lab</h1><div class="subtitle">Explore court positioning and plan tactical patterns.</div></div></div>
   <div class="grid two-col">
     <div class="card">
-      <div class="section-title"><h3>Table Positioning Board</h3><span>INTERACTIVE COURT</span></div>
-      <p class="muted" style="font-size:11px;line-height:1.7">Select a zone to mark your intended ball placement or tactical target.</p>
+      <div class="section-title"><h3>Table Positioning</h3><span>Interactive</span></div>
+      <p style="color:var(--muted);font-size:11px;line-height:1.7">Select a zone to mark your target.</p>
       <div class="court" id="court">
         <button data-zone="Backhand wide">1</button><button data-zone="Backhand middle">2</button><button data-zone="Center">3</button><button data-zone="Forehand middle">4</button><button data-zone="Forehand wide">5</button><button data-zone="Wide angle">6</button>
         <button data-zone="Short backhand">7</button><button data-zone="Short middle">8</button><button data-zone="Short center">9</button><button data-zone="Short forehand">10</button><button data-zone="Deep forehand">11</button><button data-zone="Deep backhand">12</button>
         <button data-zone="Left transition">13</button><button data-zone="Central transition">14</button><button data-zone="Right transition">15</button><button data-zone="Body position">16</button><button data-zone="Recovery area">17</button><button data-zone="Open angle">18</button>
       </div>
-      <p id="zoneInfo" class="muted" style="font-size:11px;margin-top:14px">No zone selected.</p>
+      <p id="zoneInfo" style="color:var(--muted);font-size:11px;margin-top:14px">No zone selected.</p>
     </div>
     <div class="card">
-      <div class="section-title"><h3>Tactical Notes</h3><span>STRATEGY PLANNER</span></div>
-      <div class="field"><label>TACTICAL SCENARIO</label><select id="tacticScenario"><option>Against an aggressive attacker</option><option>Against a defensive player</option><option>Against a strong server</option><option>When receiving short serves</option><option>When under pressure</option></select></div>
-      <div class="field"><label>YOUR PLAN</label><textarea id="tacticNotes" placeholder="Write your tactical plan..."></textarea></div>
-      <button class="btn primary" id="saveTactic">Save Tactical Note</button>
-      <div id="tacticList" style="margin-top:15px"></div>
+      <div class="section-title"><h3>Tactical Notes</h3><span>Strategy</span></div>
+      <div class="field"><label>Scenario</label><select id="tacticScenario"><option>Against aggressive attacker</option><option>Against defender</option><option>Against strong server</option><option>Receiving short serves</option><option>Under pressure</option></select></div>
+      <div class="field"><label>Your Plan</label><textarea id="tacticNotes" placeholder="Write your tactical plan..."></textarea></div>
+      <button class="btn primary" id="saveTactic">Save Note</button>
+      <div id="tacticList" style="margin-top:14px"></div>
     </div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Serve Planner</h3><span>SERVICE STRATEGY</span></div>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title"><h3>Serve Planner</h3><span>Service</span></div>
     <div class="grid three-col">
-      <div class="field"><label>SPIN TYPE</label><select id="serveSpin"><option>Backspin</option><option>Topspin</option><option>Sidespin</option><option>No-spin</option><option>Mixed spin</option></select></div>
-      <div class="field"><label>PLACEMENT</label><select id="servePlace"><option>Short to forehand</option><option>Short to backhand</option><option>Long to backhand</option><option>Long to forehand</option><option>Wide to the body</option></select></div>
-      <div class="field"><label>INTENDED OUTCOME</label><select id="serveGoal"><option>Force a weak return</option><option>Limit attacking options</option><option>Create an opening</option><option>Take initiative</option></select></div>
+      <div class="field"><label>Spin</label><select id="serveSpin"><option>Backspin</option><option>Topspin</option><option>Sidespin</option><option>No-spin</option><option>Mixed</option></select></div>
+      <div class="field"><label>Placement</label><select id="servePlace"><option>Short to forehand</option><option>Short to backhand</option><option>Long to backhand</option><option>Long to forehand</option><option>Wide to body</option></select></div>
+      <div class="field"><label>Goal</label><select id="serveGoal"><option>Force weak return</option><option>Limit options</option><option>Create opening</option><option>Take initiative</option></select></div>
     </div>
-    <button class="btn primary" id="saveServe">Save Serve Pattern</button>
-    <div id="serveList" class="muted" style="font-size:11px;margin-top:15px"></div>
+    <button class="btn primary" id="saveServe">Save Serve</button>
+    <div id="serveList" style="color:var(--muted);font-size:11px;margin-top:14px"></div>
   </div>
 </section>
 
 <!-- RULES -->
 <section class="page" id="rules">
-  <div class="page-heading"><div><div class="eyebrow">GAME KNOWLEDGE</div><h1>Rules & Strategy</h1><div class="subtitle">A practical reference for understanding competitive table tennis.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Game Knowledge</div><h1>Rules & Strategy</h1><div class="subtitle">A practical reference for competitive table tennis.</div></div></div>
   <div class="grid two-col">
-    <div class="card"><div class="eyebrow">01 / SCORING</div><h3>How scoring works</h3><p class="muted" style="line-height:1.9;font-size:12px">A standard game is played to 11 points. A player must win by at least two points. At 10–10, play continues until one player leads by two points.</p></div>
-    <div class="card"><div class="eyebrow">02 / SERVICE</div><h3>Legal service</h3><p class="muted" style="line-height:1.9;font-size:12px">The ball must rest freely on the open palm of the stationary free hand. It is thrown nearly vertically upward and struck as it falls.</p></div>
-    <div class="card"><div class="eyebrow">03 / ALTERNATION</div><h3>Service rotation</h3><p class="muted" style="line-height:1.9;font-size:12px">Service changes every two points. When the score reaches 10–10, service changes after every point.</p></div>
-    <div class="card"><div class="eyebrow">04 / LET</div><h3>Let and replay</h3><p class="muted" style="line-height:1.9;font-size:12px">A rally may be replayed when a qualifying interruption occurs, such as a serve touching the net and otherwise being legal.</p></div>
-    <div class="card"><div class="eyebrow">05 / DOUBLES</div><h3>Doubles rotation</h3><p class="muted" style="line-height:1.9;font-size:12px">In doubles, players serve diagonally and teammates must alternate strokes during a rally.</p></div>
-    <div class="card"><div class="eyebrow">06 / EQUIPMENT</div><h3>Racket requirements</h3><p class="muted" style="line-height:1.9;font-size:12px">The racket must have a flat, rigid blade. Its covering must meet the applicable competition regulations.</p></div>
+    <div class="card"><div class="eyebrow">01 / Scoring</div><h3 style="margin:8px 0">How scoring works</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">A game is played to 11 points, must win by 2. At 10–10, continue until 2-point lead.</p></div>
+    <div class="card"><div class="eyebrow">02 / Service</div><h3 style="margin:8px 0">Legal service</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">Ball rests on open palm, thrown nearly vertically, struck as it falls.</p></div>
+    <div class="card"><div class="eyebrow">03 / Rotation</div><h3 style="margin:8px 0">Service rotation</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">Service changes every 2 points. At 10–10, every point.</p></div>
+    <div class="card"><div class="eyebrow">04 / Let</div><h3 style="margin:8px 0">Let & replay</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">A rally may be replayed on qualifying interruptions.</p></div>
+    <div class="card"><div class="eyebrow">05 / Doubles</div><h3 style="margin:8px 0">Doubles rotation</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">Diagonal serve, alternate strokes.</p></div>
+    <div class="card"><div class="eyebrow">06 / Equipment</div><h3 style="margin:8px 0">Racket requirements</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">Flat rigid blade, approved covering.</p></div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Knowledge Check</h3><span>INTERACTIVE QUIZ</span></div>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title"><h3>Knowledge Check</h3><span>Quiz</span></div>
     <div id="quizArea">
-      <div class="muted" style="font-size:11px;margin-bottom:12px" id="quizProgress">QUESTION 1 OF 5</div>
-      <h3 id="quizQuestion">How many points are normally required to win a game?</h3>
+      <div style="color:var(--muted);font-size:11px;margin-bottom:12px" id="quizProgress">QUESTION 1 OF 5</div>
+      <h3 id="quizQuestion">How many points to win a game?</h3>
       <div id="quizOptions"></div>
-      <div id="quizFeedback" class="muted" style="font-size:11px;margin:12px 0"></div>
+      <div id="quizFeedback" style="color:var(--muted);font-size:11px;margin:12px 0"></div>
       <button class="btn primary" id="nextQuestion">Next Question →</button>
     </div>
   </div>
 </section>
 
+<!-- AI ADVISOR -->
+<section class="page" id="aiadvisor">
+  <div class="page-heading"><div><div class="eyebrow">Smart Recommendation Engine</div><h1>Racket AI Advisor</h1><div class="subtitle">Personalized blade & rubber recommendations based on your playing style, level, and budget.</div></div><span class="pill blue">AI POWERED</span></div>
+  <div class="grid two-col">
+    <div class="card">
+      <div class="section-title"><h3>Your Profile</h3><span>Inputs</span></div>
+      <div class="field"><label>Playing Style</label><select id="aiStyle"><option value="offensive">Offensive / Close-to-table attacker</option><option value="looper">Two-wing looper</option><option value="allround">All-round player</option><option value="defensive">Defensive / Chopper</option><option value="counter">Counter-attacker</option></select></div>
+      <div class="field"><label>Level</label><select id="aiLevel"><option value="beginner">Beginner (0-2 years)</option><option value="intermediate">Intermediate (2-5 years)</option><option value="advanced">Advanced (5-10 years)</option><option value="pro">Competitive / Pro</option></select></div>
+      <div class="field"><label>Priority</label><select id="aiPriority"><option value="control">Control & Consistency</option><option value="speed">Speed & Power</option><option value="spin">Spin Generation</option><option value="balance">Balanced</option><option value="durability">Durability & Longevity</option></select></div>
+      <div class="field"><label>Budget (USD)</label><select id="aiBudget"><option value="low">Under $100</option><option value="mid">$100 - $200</option><option value="high">$200 - $350</option><option value="premium">$350+</option></select></div>
+      <div class="field"><label>Dominant Hand</label><select id="aiHand"><option>Right</option><option>Left</option></select></div>
+      <div class="field"><label>Grip Preference</label><select id="aiGrip"><option>Shakehand</option><option>Penhold</option></select></div>
+      <button class="btn primary" id="generateRec" style="width:100%;margin-top:6px">🤖 Generate Recommendation</button>
+    </div>
+    <div class="card">
+      <div class="section-title"><h3>Recommendation</h3><span>Output</span></div>
+      <div id="aiOutput" style="color:var(--muted);font-size:12px;line-height:1.8">Fill the form and click Generate Recommendation.</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title"><h3>AI Online (Optional)</h3><span>Advanced</span></div>
+    <p style="color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 12px">Connect to OpenAI or Gemini for natural-language explanations. The offline engine already provides strong recommendations without any API key.</p>
+    <div class="form-grid">
+      <div class="field"><label>Provider</label><select id="aiProvider"><option value="offline">Offline (Built-in)</option><option value="openai">OpenAI (GPT)</option><option value="gemini">Google Gemini</option></select></div>
+      <div class="field"><label>API Key</label><input id="aiApiKey" type="password" placeholder="sk-..." autocomplete="off"></div>
+    </div>
+    <button class="btn" id="saveAiSettings">Save Settings</button>
+  </div>
+</section>
+
 <!-- EQUIPMENT -->
 <section class="page" id="equipment">
-  <div class="page-heading"><div><div class="eyebrow">GEAR & MATERIALS</div><h1>Equipment Studio</h1><div class="subtitle">Understand the components that shape your playing experience.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Gear & Materials</div><h1>Equipment Studio</h1><div class="subtitle">Understand the components that shape your game.</div></div></div>
   <div class="grid course-grid">
-    <div class="card"><div class="course-cover cover-a">🏓</div><h3>Table Tennis Blades</h3><p class="muted">Blades differ in speed, control, stiffness, composition and feel.</p><span class="pill">BLADE</span></div>
-    <div class="card"><div class="course-cover cover-b">◉</div><h3>Inverted Rubbers</h3><p class="muted">The most common rubber type, suitable for a wide range of playing styles.</p><span class="pill">RUBBER</span></div>
-    <div class="card"><div class="course-cover cover-c">〰</div><h3>Short Pips & Long Pips</h3><p class="muted">Different surface characteristics create different ball interactions.</p><span class="pill">RUBBER</span></div>
-    <div class="card"><div class="course-cover cover-d">⚪</div><h3>Competition Balls</h3><p class="muted">Ball quality, consistency and rating are important considerations.</p><span class="pill">BALLS</span></div>
-    <div class="card"><div class="course-cover cover-e">👟</div><h3>Footwear</h3><p class="muted">Court shoes should provide suitable grip, stability and comfort.</p><span class="pill">FOOTWEAR</span></div>
-    <div class="card"><div class="course-cover cover-f">🧴</div><h3>Maintenance</h3><p class="muted">Proper cleaning and storage can help maintain equipment condition.</p><span class="pill">CARE</span></div>
+    <div class="card"><div class="course-cover cover-a">🏓</div><h3>Blades</h3><p style="color:var(--muted);font-size:11px">Speed, control, stiffness, composition.</p><span class="pill">BLADE</span></div>
+    <div class="card"><div class="course-cover cover-b">◉</div><h3>Inverted Rubbers</h3><p style="color:var(--muted);font-size:11px">Most common, versatile.</p><span class="pill">RUBBER</span></div>
+    <div class="card"><div class="course-cover cover-c">〰</div><h3>Pips</h3><p style="color:var(--muted);font-size:11px">Different ball interactions.</p><span class="pill">RUBBER</span></div>
+    <div class="card"><div class="course-cover cover-d">⚪</div><h3>Balls</h3><p style="color:var(--muted);font-size:11px">Quality, consistency, rating.</p><span class="pill">BALLS</span></div>
+    <div class="card"><div class="course-cover cover-e">👟</div><h3>Footwear</h3><p style="color:var(--muted);font-size:11px">Grip, stability, comfort.</p><span class="pill">SHOES</span></div>
+    <div class="card"><div class="course-cover cover-f">🧴</div><h3>Maintenance</h3><p style="color:var(--muted);font-size:11px">Cleaning & storage care.</p><span class="pill">CARE</span></div>
   </div>
-  <div class="grid two-col" style="margin-top:16px">
-    <div class="card">
-      <div class="section-title"><h3>My Equipment Inventory</h3><span>PERSONAL GEAR</span></div>
-      <div class="field"><label>ITEM NAME</label><input id="gearName" placeholder="e.g. Table tennis blade"></div>
-      <div class="form-grid">
-        <div class="field"><label>CATEGORY</label><select id="gearCategory"><option>Blade</option><option>Rubber</option><option>Ball</option><option>Shoes</option><option>Accessories</option></select></div>
-        <div class="field"><label>BRAND / MODEL</label><input id="gearModel" placeholder="Brand or model"></div>
-      </div>
-      <button class="btn primary" id="addGear">Add Equipment</button>
-      <div id="gearList" style="margin-top:14px"></div>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title"><h3>My Equipment Inventory</h3><span>Personal</span></div>
+    <div class="form-grid">
+      <div class="field"><label>Item Name</label><input id="gearName" placeholder="e.g. Butterfly Viscaria"></div>
+      <div class="field"><label>Category</label><select id="gearCategory"><option>Blade</option><option>Rubber</option><option>Ball</option><option>Shoes</option><option>Accessories</option></select></div>
     </div>
-    <div class="card">
-      <div class="section-title"><h3>Playing Style Selector</h3><span>PLAYER PROFILE</span></div>
-      <div class="field"><label>YOUR PREFERRED STYLE</label><select id="playingStyle"><option>All-round player</option><option>Close-to-table attacker</option><option>Two-wing looper</option><option>Defensive player</option><option>Counter-attacker</option></select></div>
-      <div class="field"><label>YOUR MAIN PRIORITY</label><select id="playingPriority"><option>Control</option><option>Speed</option><option>Spin</option><option>Consistency</option></select></div>
-      <button class="btn primary" id="saveStyle">Save Playing Profile</button>
-      <p id="styleSaved" class="muted" style="font-size:11px;margin-top:12px"></p>
+    <div class="field"><label>Brand / Model</label><input id="gearModel" placeholder="Brand or model"></div>
+    <button class="btn primary" id="addGear">Add Equipment</button>
+    <div id="gearList" style="margin-top:14px"></div>
+  </div>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title"><h3>Product Catalog</h3><span id="catalogCount">50 items</span></div>
+    <div class="form-grid" style="margin-bottom:12px">
+      <div class="field"><label>Search</label><input id="catalogSearch" placeholder="Search products..."></div>
+      <div class="field"><label>Category</label><select id="catalogFilter"><option value="all">All</option><option value="blade">Blades</option><option value="rubber">Rubbers</option></select></div>
     </div>
+    <div id="catalogList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px"></div>
   </div>
 </section>
 
 <!-- LIBRARY -->
 <section class="page" id="library">
-  <div class="page-heading"><div><div class="eyebrow">PERSONAL KNOWLEDGE BASE</div><h1>Knowledge Library</h1><div class="subtitle">Save important ideas, review key concepts and test your memory.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Personal Knowledge Base</div><h1>Knowledge Library</h1><div class="subtitle">Save ideas, review concepts, test memory.</div></div></div>
   <div class="grid two-col">
     <div class="card">
-      <div class="section-title"><h3>Table Tennis Glossary</h3><span>QUICK REFERENCE</span></div>
+      <div class="section-title"><h3>Glossary</h3><span>Reference</span></div>
       <div class="field"><input id="glossarySearch" placeholder="Search terms..."></div>
       <div id="glossaryList" class="activity-list"></div>
     </div>
     <div class="card">
-      <div class="section-title"><h3>Flashcards</h3><span>MEMORY TRAINING</span></div>
-      <div class="flashcard" id="flashcard"><div><strong id="flashTerm">Topspin</strong><br><small id="flashDefinition">Tap the card to reveal the definition.</small></div></div>
-      <div style="display:flex;justify-content:center;gap:8px;margin-top:14px"><button class="btn" id="prevFlash">← Previous</button><button class="btn primary" id="flipFlash">Flip Card</button><button class="btn" id="nextFlash">Next →</button></div>
+      <div class="section-title"><h3>Flashcards</h3><span>Memory</span></div>
+      <div class="flashcard" id="flashcard"><div><strong id="flashTerm">Topspin</strong><small id="flashDefinition">Click to reveal definition.</small></div></div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:14px"><button class="btn sm" id="prevFlash">← Prev</button><button class="btn sm primary" id="flipFlash">Flip</button><button class="btn sm" id="nextFlash">Next →</button></div>
     </div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>My Saved Learning Paths</h3><span>BOOKMARKS</span></div>
-    <div id="savedLessons" class="muted" style="font-size:12px">No saved learning paths yet.</div>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title"><h3>Saved Paths</h3><span>Bookmarks</span></div>
+    <div id="savedLessons" style="color:var(--muted);font-size:12px">No saved paths yet.</div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Personal Notes</h3><span>PRIVATE ON THIS DEVICE</span></div>
-    <div class="field"><label>NOTE TITLE</label><input id="noteTitle" placeholder="Give your note a title"></div>
-    <div class="field"><label>YOUR NOTE</label><textarea id="noteBody" placeholder="Write down an idea, technique or lesson..."></textarea></div>
+  <div class="card" style="margin-top:15px">
+    <div class="section-title"><h3>Personal Notes</h3><span>Private</span></div>
+    <div class="field"><label>Title</label><input id="noteTitle" placeholder="Note title"></div>
+    <div class="field"><label>Body</label><textarea id="noteBody" placeholder="Write down an idea..."></textarea></div>
     <button class="btn primary" id="saveNote">Save Note</button>
-    <div id="notesList" style="margin-top:15px"></div>
+    <div id="notesList" style="margin-top:14px"></div>
   </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="page" id="achievements">
+  <div class="page-heading"><div><div class="eyebrow">Milestones</div><h1>Achievements</h1><div class="subtitle">Track your milestones and stay motivated.</div></div><span class="pill gold" id="achievementCount">0 / 12</span></div>
+  <div id="achievementGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px"></div>
 </section>
 
 <!-- PROFILE -->
 <section class="page" id="profile">
-  <div class="page-heading"><div><div class="eyebrow">PERSONAL SETTINGS</div><h1>My Profile</h1><div class="subtitle">Manage your player profile and personal training preferences.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Personal Settings</div><h1>My Profile</h1><div class="subtitle">Manage your profile and preferences.</div></div></div>
   <div class="grid two-col">
     <div class="card">
-      <div class="section-title"><h3>Player Information</h3><span>PROFILE</span></div>
-      <div class="field"><label>DISPLAY NAME</label><input id="profileName" placeholder="Your name"></div>
-      <div class="field"><label>PLAYER LEVEL</label><select id="profileLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Competitive</option></select></div>
-      <div class="field"><label>YEARS PLAYING</label><input id="profileYears" type="number" min="0" max="80" value="1"></div>
-      <div class="field"><label>MAIN GOAL</label><textarea id="profileGoal" placeholder="What do you want to achieve?"></textarea></div>
+      <div class="section-title"><h3>Player Info</h3><span>Profile</span></div>
+      <div class="field"><label>Display Name</label><input id="profileName" placeholder="Your name"></div>
+      <div class="field"><label>Level</label><select id="profileLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Competitive</option></select></div>
+      <div class="field"><label>Years Playing</label><input id="profileYears" type="number" min="0" max="80" value="1"></div>
+      <div class="field"><label>Main Goal</label><textarea id="profileGoal" placeholder="What do you want to achieve?"></textarea></div>
       <button class="btn primary" id="saveProfile">Save Profile</button>
     </div>
     <div class="card">
-      <div class="section-title"><h3>Data & Privacy</h3><span>YOUR CONTROL</span></div>
-      <p class="muted" style="font-size:12px;line-height:1.9">Your profile, practice records and saved notes are stored in this browser using local storage. They are not automatically uploaded to a server.</p>
-      <button class="btn" style="width:100%;margin:7px 0" id="profileExport">Export Backup (JSON)</button>
-      <button class="btn" style="width:100%;margin:7px 0" id="importBtn">Import Backup</button>
+      <div class="section-title"><h3>Data & Privacy</h3><span>Control</span></div>
+      <p style="color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 12px">Your data is stored in this browser (IndexedDB with localStorage fallback). It is not uploaded anywhere unless you enable the AI online feature.</p>
+      <button class="btn" style="width:100%;margin:6px 0" id="profileExport">Export Backup (JSON)</button>
+      <button class="btn" style="width:100%;margin:6px 0" id="importBtn">Import Backup</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
-      <button class="btn danger" style="width:100%;margin:7px 0" id="clearData">Clear All Local Data</button>
-      <div class="muted" style="font-size:10px;margin-top:15px">DANESH SPIN · Personal training workspace</div>
+      <button class="btn danger" style="width:100%;margin:6px 0" id="clearData">Clear All Data</button>
+      <div style="color:var(--muted);font-size:10px;margin-top:14px">DANESH SPIN PRO · v3.0</div>
     </div>
   </div>
 </section>
 
-<div class="footer">DANESH SPIN · TABLE TENNIS PERFORMANCE ACADEMY · BUILT FOR BETTER PLAY</div>
+<div class="footer">DANESH SPIN PRO · TABLE TENNIS PERFORMANCE ACADEMY · BUILT FOR BETTER PLAY</div>
 </div>
 </main>
 </div>
+
 <div class="toast" id="toast"></div>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modalTitle">Title</h3><button class="icon-btn" id="modalClose">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="cmd-overlay" id="cmdOverlay">
+  <div class="cmd-box">
+    <input class="cmd-input" id="cmdInput" placeholder="Type a command or search..." autocomplete="off">
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
 
 <script>
-const $ = id => document.getElementById(id);
+/* ============================================================
+   DANESH SPIN PRO - Core Engine
+   Part 1: Store, Products DB, Offline AI, Utilities
+   ============================================================ */
+
+const APP_VERSION = "3.0";
 const KEY = "daneshSpinPro_v2";
+const IDB_NAME = "DaneshSpinDB";
+const IDB_STORE = "state";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => (Date.now().toString(36) + Math.random().toString(36).slice(2, 9));
+
+/* ---------- DEFAULT STATE ---------- */
 const defaults = {
-  profile:{name:"Athlete",level:"Intermediate",years:1,goal:""},
-  trainings:[],matches:[],gear:[],notes:[],tactics:[],serves:[],
-  saved:[],reflection:{strength:"",improve:""},style:{}
-};
-let data = loadData();
-function loadData(){
-  try{
-    const saved=JSON.parse(localStorage.getItem(KEY));
-    return saved?{...structuredClone(defaults),...saved}:structuredClone(defaults);
-  }catch(e){return structuredClone(defaults)}
-}
-function persist(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
-function toast(message){
-  const t=$("toast");t.textContent=message;t.classList.add("show");
-  clearTimeout(window.toastTimeout);
-  window.toastTimeout=setTimeout(()=>t.classList.remove("show"),2600);
-}
-function showPage(id){
-  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
-  document.querySelectorAll(".nav[data-page]").forEach(n=>n.classList.toggle("active",n.dataset.page===id));
-  const nav=document.querySelector('.nav[data-page="'+id+'"]');
-  $("crumb").textContent=nav?nav.textContent.trim():id;
-  $("sidebar").classList.remove("open");
-  window.scrollTo({top:0,behavior:"smooth"});
-  if(id==="analytics")renderAnalytics();
-}
-document.querySelectorAll(".nav[data-page]").forEach(n=>n.addEventListener("click",()=>showPage(n.dataset.page)));
-$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
-function toggleTheme(){document.body.classList.toggle("light");localStorage.setItem("dsTheme",document.body.classList.contains("light")?"light":"dark")}
-$("themeBtn").onclick=toggleTheme;$("quickTheme").onclick=toggleTheme;
-if(localStorage.getItem("dsTheme")==="light")document.body.classList.add("light");
-$("quickProfile").onclick=()=>showPage("profile");
-
-function renderAll(){
-  const p=data.profile;
-  $("welcomeName").textContent=p.name||"Athlete";
-  $("miniName").textContent=p.name||"Athlete";
-  $("avatarMini").textContent=(p.name||"A").charAt(0).toUpperCase();
-  const mins=data.trainings.reduce((s,x)=>s+Number(x.duration||0),0);
-  $("statHours").textContent=(mins/60).toFixed(1)+"h";
-  $("statSessions").textContent=data.trainings.length;
-  $("statMatches").textContent=data.matches.length;
-  const wins=data.matches.filter(m=>m.result==="WIN").length;
-  const losses=data.matches.length-wins;
-  const rate=data.matches.length?Math.round(wins/data.matches.length*100):null;
-  $("statWin").textContent=rate===null?"—":rate+"%";
-  $("winsNum").textContent=wins;$("lossNum").textContent=losses;
-  $("winBar").style.width=(rate||0)+"%";
-  const week=weeklyCount();
-  $("weeklyLabel").textContent=week+" / 5 sessions";
-  $("weeklyPercent").textContent=Math.min(100,Math.round(week/5*100))+"%";
-  $("weeklyBar").style.width=Math.min(100,week/5*100)+"%";
-  renderActivity();renderChart("weekChart");renderTraining();renderMatches();
-  renderGear();renderNotes();renderTactics();renderServes();renderSaved();
-  renderAnalytics();
-}
-function weeklyCount(){
-  const now=new Date();const start=new Date(now);start.setDate(now.getDate()-6);start.setHours(0,0,0,0);
-  return data.trainings.filter(t=>new Date(t.date)>=start).length;
-}
-function renderActivity(){
-  const items=[
-    ...data.trainings.map(x=>({date:x.date,title:x.type,sub:x.duration+" minutes · Training",icon:"◷"})),
-    ...data.matches.map(x=>({date:x.date,title:"Match vs "+x.opponent,sub:x.score+" · "+x.result,icon:"⚑"}))
-  ].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
-  $("recentActivity").innerHTML=items.length?items.map(x=>`<div class="activity"><div class="activity-icon">${x.icon}</div><div class="activity-info"><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></div><span class="activity-time">${new Date(x.date).toLocaleDateString()}</span></div>`).join(""):'<div class="empty">No activity recorded yet.</div>';
-}
-function renderChart(target){
-  const days=[];
-  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
-  const counts=days.map(d=>data.trainings.filter(t=>new Date(t.date).toDateString()===d.toDateString()).length);
-  const max=Math.max(1,...counts);
-  $(target).innerHTML=counts.map((n,i)=>`<div class="bar ${i===6?'active':''}" style="height:${Math.max(5,n/max*100)}%"><span>${n}</span><small>${days[i].toLocaleDateString("en",{weekday:"short"})}</small></div>`).join("");
-}
-function renderTraining(){
-  $("trainingRows").innerHTML=data.trainings.length?data.trainings.slice().reverse().map((t,i)=>`<tr><td>${new Date(t.date).toLocaleDateString()}</td><td>${esc(t.type)}</td><td>${t.duration} min</td><td>${esc(t.intensity)}</td><td>${esc(t.notes||"—")}</td><td><button class="btn danger" onclick="deleteItem('trainings',${data.trainings.length-1-i})">×</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">No training sessions recorded.</td></tr>';
-}
-function renderMatches(){
-  $("matchRows").innerHTML=data.matches.length?data.matches.slice().reverse().map((m,i)=>`<tr><td>${new Date(m.date).toLocaleDateString()}</td><td>${esc(m.opponent)}</td><td>${m.score}</td><td>${esc(m.format)}</td><td><span class="pill" style="${m.result==="LOSS"?"color:#f17c71;background:#3a2926":""}">${m.result}</span></td><td><button class="btn danger" onclick="deleteItem('matches',${data.matches.length-1-i})">×</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">No match records yet.</td></tr>';
-}
-function renderGear(){
-  $("gearList").innerHTML=data.gear.length?data.gear.map((g,i)=>`<div class="activity" style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="activity-icon">◈</div><div class="activity-info"><b>${esc(g.name)}</b><small>${esc(g.category)} · ${esc(g.model||"No model")}</small></div><button class="btn danger" onclick="deleteItem('gear',${i})">×</button></div>`).join(""):'<p class="muted" style="font-size:11px">Your equipment inventory is empty.</p>';
-}
-function renderNotes(){
-  $("notesList").innerHTML=data.notes.length?data.notes.map((n,i)=>`<div class="card" style="padding:13px;margin-top:9px;background:var(--panel2)"><div style="display:flex;justify-content:space-between"><b>${esc(n.title)}</b><button class="btn danger" onclick="deleteItem('notes',${i})">×</button></div><p class="muted" style="font-size:11px;white-space:pre-wrap">${esc(n.body)}</p></div>`).join(""):'<p class="muted" style="font-size:11px">No personal notes yet.</p>';
-}
-function renderTactics(){
-  $("tacticList").innerHTML=data.tactics.map((t,i)=>`<div class="activity" style="padding:8px 0"><div class="activity-info"><b>${esc(t.scenario)}</b><small>${esc(t.notes)}</small></div><button class="btn danger" onclick="deleteItem('tactics',${i})">×</button></div>`).join("");
-}
-function renderServes(){
-  $("serveList").innerHTML=data.serves.map((s,i)=>`<div class="activity" style="padding:7px 0"><div class="activity-info"><b>${esc(s.spin)} · ${esc(s.place)}</b><small>${esc(s.goal)}</small></div><button class="btn danger" onclick="deleteItem('serves',${i})">×</button></div>`).join("");
-}
-function renderSaved(){
-  $("savedLessons").innerHTML=data.saved.length?data.saved.map((s,i)=>`<div class="activity" style="padding:9px 0"><div class="activity-icon">★</div><div class="activity-info"><b>${esc(s)}</b><small>Saved learning path</small></div><button class="btn danger" onclick="removeSaved(${i})">Remove</button></div>`).join(""):'No saved learning paths yet.';
-  $("savedCount").textContent=data.saved.length;
-}
-function renderAnalytics(){
-  if(!$("analyticsMinutes"))return;
-  const mins=data.trainings.reduce((s,t)=>s+Number(t.duration),0);
-  $("analyticsMinutes").textContent=mins;
-  $("averageSession").textContent=(data.trainings.length?Math.round(mins/data.trainings.length):0)+"m";
-  const wins=data.matches.filter(m=>m.result==="WIN").length;
-  $("analyticsWin").textContent=data.matches.length?Math.round(wins/data.matches.length*100)+"%":"—";
-  $("matchSummary").innerHTML=`<div>Matches played: <b>${data.matches.length}</b></div><div>Wins: <b class="positive">${wins}</b></div><div>Losses: <b style="color:var(--danger)">${data.matches.length-wins}</b></div><div>Win rate: <b>${data.matches.length?Math.round(wins/data.matches.length*100)+"%":"—"}</b></div>`;
-  renderChart("analyticsChart");
-}
-function deleteItem(type,index){if(!confirm("Delete this record?"))return;data[type].splice(index,1);persist();toast("Record deleted.");}
-function removeSaved(i){data.saved.splice(i,1);persist();toast("Bookmark removed.");}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
-$("saveTraining").onclick=()=>{
-  const duration=Number($("trainDuration").value);
-  if(!duration||duration<1||duration>600)return toast("Enter a valid duration.");
-  data.trainings.push({type:$("trainType").value,duration,intensity:$("trainIntensity").value,notes:$("trainNotes").value,date:new Date().toISOString()});
-  $("trainNotes").value="";persist();toast("Training session saved.");
-};
-$("saveMatch").onclick=()=>{
-  const opponent=$("matchOpponent").value.trim(),a=Number($("myScore").value),b=Number($("oppScore").value);
-  if(!opponent)return toast("Enter the opponent's name.");
-  if(a===b)return toast("A match cannot end in a tie.");
-  if(a<0||b<0)return toast("Enter valid scores.");
-  data.matches.push({opponent,score:a+" - "+b,format:$("matchFormat").value,result:a>b?"WIN":"LOSS",notes:$("matchNotes").value,date:new Date().toISOString()});
-  $("matchOpponent").value="";$("matchNotes").value="";persist();toast("Match result saved.");
-};
-$("saveNote").onclick=()=>{
-  const title=$("noteTitle").value.trim(),body=$("noteBody").value.trim();
-  if(!title||!body)return toast("Enter a title and note.");
-  data.notes.push({title,body,date:new Date().toISOString()});$("noteTitle").value="";$("noteBody").value="";persist();toast("Note saved.");
-};
-$("addGear").onclick=()=>{
-  const name=$("gearName").value.trim();if(!name)return toast("Enter an equipment name.");
-  data.gear.push({name,category:$("gearCategory").value,model:$("gearModel").value});
-  $("gearName").value="";$("gearModel").value="";persist();toast("Equipment added.");
-};
-$("saveTactic").onclick=()=>{
-  const notes=$("tacticNotes").value.trim();if(!notes)return toast("Write your tactical plan first.");
-  data.tactics.push({scenario:$("tacticScenario").value,notes});$("tacticNotes").value="";persist();toast("Tactical note saved.");
-};
-$("saveServe").onclick=()=>{
-  data.serves.push({spin:$("serveSpin").value,place:$("servePlace").value,goal:$("serveGoal").value});persist();toast("Serve pattern saved.");
-};
-$("saveProfile").onclick=()=>{
-  data.profile={name:$("profileName").value.trim()||"Athlete",level:$("profileLevel").value,years:$("profileYears").value,goal:$("profileGoal").value};
-  persist();toast("Profile updated.");
-};
-$("saveReflection").onclick=()=>{
-  data.reflection={strength:$("strengthInput").value,improve:$("improveInput").value};persist();toast("Reflection saved.");
-};
-$("saveStyle").onclick=()=>{
-  data.style={style:$("playingStyle").value,priority:$("playingPriority").value};
-  persist();$("styleSaved").textContent="Profile saved: "+data.style.style+" · Priority: "+data.style.priority;toast("Playing profile saved.");
+  version: APP_VERSION,
+  profile: { name: "Athlete", level: "Intermediate", years: 1, goal: "" },
+  trainings: [], matches: [], gear: [], notes: [], tactics: [], serves: [],
+  saved: [], reflection: { strength: "", improve: "" }, style: {},
+  aiSettings: { provider: "offline", apiKey: "" },
+  weeklyFocus: "", achievements: [],
+  planner: {},
+  settings: { theme: "dark" }
 };
 
-function openLesson(name){
-  $("lessonContent").innerHTML=`<div class="eyebrow">LEARNING PATH</div><h2 style="font-size:21px">${esc(name)}</h2><p class="muted" style="font-size:12px;line-height:1.9">This learning path is designed to help you understand the principles, practice the fundamentals and apply the concepts during real rallies.</p><h3>Recommended study structure</h3><ol class="muted" style="font-size:12px;line-height:2.2"><li>Understand the key concepts and terminology.</li><li>Observe the technique and identify its main components.</li><li>Practice slowly with an emphasis on consistency.</li><li>Increase variation and difficulty progressively.</li><li>Apply the skill in match-like situations.</li></ol><button class="btn primary" id="bookmarkLesson">☆ Save This Learning Path</button>`;
-  $("bookmarkLesson").onclick=()=>{
-    if(!data.saved.includes(name)){data.saved.push(name);persist();toast("Learning path bookmarked.");}
-    else toast("This path is already saved.");
-  };
-}
-const drills=[
-  ["Forehand consistency","Rally diagonally using controlled forehand strokes. Focus on a consistent contact point."],
-  ["Backhand placement","Practice backhand control and aim for different areas of the table."],
-  ["Serve variation","Alternate between different legal serve lengths and spin variations."],
-  ["Footwork sequence","Practice moving between forehand and backhand positions while maintaining balance."],
-  ["Short-ball control","Practice controlled short touches and accurate placement."],
-  ["Counterattack practice","Practice responding to moderate topspin with controlled counterattacks."]
-];
-$("newDrill").onclick=()=>{const d=drills[Math.floor(Math.random()*drills.length)];$("drillName").textContent=d[0];$("drillDesc").textContent=d[1]};
-let timerSeconds=300,timerInterval=null;
-function updateTimer(){$("timerDisplay").textContent=String(Math.floor(timerSeconds/60)).padStart(2,"0")+":"+String(timerSeconds%60).padStart(2,"0")}
-$("timerStart").onclick=()=>{
-  if(timerInterval)return;
-  if(timerSeconds<=0)timerSeconds=300;
-  timerInterval=setInterval(()=>{timerSeconds--;updateTimer();if(timerSeconds<=0){clearInterval(timerInterval);timerInterval=null;toast("Practice interval completed.");}},1000);
-};
-$("timerPause").onclick=()=>{clearInterval(timerInterval);timerInterval=null};
-$("timerReset").onclick=()=>{clearInterval(timerInterval);timerInterval=null;timerSeconds=300;updateTimer()};
-document.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{clearInterval(timerInterval);timerInterval=null;timerSeconds=Number(b.dataset.min)*60;updateTimer()});
-
-document.querySelectorAll("#court button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("#court button").forEach(x=>x.classList.remove("selected"));
-  b.classList.add("selected");$("zoneInfo").textContent="Selected tactical zone: "+b.dataset.zone;
-});
-
-const questions=[
-  {q:"How many points are normally required to win a game?",o:["7 points","11 points","15 points","21 points"],a:1,e:"A standard game is played to 11 points, with a two-point winning margin."},
-  {q:"How often does service normally change?",o:["Every point","Every two points","Every five points","Every three points"],a:1,e:"Service changes every two points, except at 10–10."},
-  {q:"What is topspin?",o:["Forward rotation","Backward rotation","No rotation","Sideways movement only"],a:0,e:"Topspin is forward rotation that influences the ball's flight and bounce."},
-  {q:"What is the purpose of a ready position?",o:["To rest","To prepare for the next shot","To serve","To finish a rally"],a:1,e:"A balanced ready position helps a player respond efficiently."},
-  {q:"What happens at 10–10?",o:["Game ends","Service changes every point","Only one more point is played","Players change rackets"],a:1,e:"At deuce, service changes after every point and a two-point lead is needed."}
-];
-let qIndex=0,qAnswered=false,qScore=0;
-function renderQuiz(){
-  const q=questions[qIndex];qAnswered=false;
-  $("quizProgress").textContent=`QUESTION ${qIndex+1} OF ${questions.length} · SCORE ${qScore}`;
-  $("quizQuestion").textContent=q.q;$("quizFeedback").textContent="";
-  $("nextQuestion").textContent=qIndex===questions.length-1?"Restart Quiz ↻":"Next Question →";
-  $("quizOptions").innerHTML=q.o.map((o,i)=>`<button class="quiz-option" data-answer="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
-  document.querySelectorAll(".quiz-option").forEach(b=>b.onclick=()=>{
-    if(qAnswered)return;qAnswered=true;
-    const chosen=Number(b.dataset.answer);
-    if(chosen===q.a){qScore++;b.classList.add("correct");$("quizFeedback").textContent="Correct. "+q.e;}
-    else{b.classList.add("wrong");document.querySelectorAll(".quiz-option")[q.a].classList.add("correct");$("quizFeedback").textContent="Not quite. "+q.e;}
-  });
-}
-$("nextQuestion").onclick=()=>{
-  if(!qAnswered)return toast("Choose an answer first.");
-  if(qIndex===questions.length-1){toast("Quiz completed. Score: "+qScore+"/"+questions.length);qIndex=0;qScore=0;}
-  else qIndex++;
-  renderQuiz();
-};renderQuiz();
-
-const terms=[
- ["Topspin","Forward rotation that creates a dipping trajectory and a forward bounce."],
- ["Backspin","Backward rotation that can make the ball slow down or stay low after bouncing."],
- ["Sidespin","Rotation around a vertical axis that makes the ball curve sideways."],
- ["Loop","An attacking topspin stroke with a brushing contact."],
- ["Block","A controlled response to an opponent's attacking shot."],
- ["Push","A controlled stroke commonly used to return backspin."],
- ["Chop","A defensive backspin stroke, often played away from the table."],
- ["Rally","A sequence of play between the start of a point and its conclusion."],
- ["Let","A rally that is stopped and replayed under specific rules."],
- ["Deuce","A tied score of 10–10 in a game."]
-];
-function renderGlossary(filter=""){
-  $("glossaryList").innerHTML=terms.filter(t=>(t[0]+" "+t[1]).toLowerCase().includes(filter.toLowerCase())).map(t=>`<div class="activity" style="padding:9px 0;border-bottom:1px solid var(--line)"><div class="activity-icon">◈</div><div class="activity-info"><b>${esc(t[0])}</b><small>${esc(t[1])}</small></div></div>`).join("")||'<div class="empty">No matching terms.</div>';
-}
-$("glossarySearch").oninput=e=>renderGlossary(e.target.value);
-renderGlossary();
-
-let flashIndex=0,flashBack=false;
-function renderFlash(){
-  $("flashTerm").textContent=terms[flashIndex][0];
-  $("flashDefinition").textContent=flashBack?terms[flashIndex][1]:"Tap Flip Card to reveal the definition.";
-}
-function flip(){flashBack=!flashBack;renderFlash()}
-$("flashcard").onclick=flip;$("flipFlash").onclick=flip;
-$("nextFlash").onclick=()=>{flashIndex=(flashIndex+1)%terms.length;flashBack=false;renderFlash()};
-$("prevFlash").onclick=()=>{flashIndex=(flashIndex-1+terms.length)%terms.length;flashBack=false;renderFlash()};
-
-$("globalSearch").oninput=e=>{
-  const value=e.target.value.toLowerCase().trim();
-  if(!value)return;
-  const pageMap={
-    "academy":["academy"],"lesson":["academy"],"training":["training"],"timer":["training"],
-    "analytics":["analytics"],"performance":["analytics"],"match":["matches"],"score":["matches"],
-    "tactic":["tactics"],"serve":["tactics"],"rule":["rules"],"equipment":["equipment"],
-    "gear":["equipment"],"library":["library"],"glossary":["library"],"profile":["profile"]
-  };
-  const found=Object.keys(pageMap).find(k=>k.includes(value)||value.includes(k));
-  if(found)showPage(pageMap[found][0]);
-  else{
-    const cards=[...document.querySelectorAll(".course-card")];
-    if($("academy").classList.contains("active"))cards.forEach(c=>c.style.display=c.innerText.toLowerCase().includes(value)?"":"none");
+/* ---------- STORE ---------- */
+const Store = {
+  state: null,
+  listeners: {},
+  async init() {
+    const persisted = await this.load();
+    this.state = migrate(persisted || structuredClone(defaults));
+    this.emit("init");
+    return this.state;
+  },
+  async load() {
+    try {
+      if ("indexedDB" in window) {
+        const data = await idbGet();
+        if (data) return data;
+      }
+    } catch (e) {}
+    try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; }
+  },
+  async save() {
+    try {
+      if ("indexedDB" in window) { await idbSet(this.state); }
+    } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(this.state)); } catch (e) {}
+  },
+  get(key) { return this.state[key]; },
+  set(key, value) {
+    this.state[key] = value;
+    this.save();
+    this.emit("change:" + key, value);
+    this.emit("change", key);
+  },
+  on(event, fn) { (this.listeners[event] ||= []).push(fn); },
+  emit(event, payload) {
+    (this.listeners[event] || []).forEach(fn => { try { fn(payload); } catch (e) { console.error(e); } });
   }
 };
 
-function exportData(){
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="danesh-spin-backup.json";a.click();URL.revokeObjectURL(url);
-  toast("Backup file prepared.");
+/* ---------- IDB helpers ---------- */
+function idbOpen() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = e => e.target.result.createObjectStore(IDB_STORE);
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = e => reject(e.target.error);
+  });
 }
-$("exportBtn").onclick=exportData;$("profileExport").onclick=exportData;
-$("importBtn").onclick=()=>$("importFile").click();
-$("importFile").onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try{
-    const imported=JSON.parse(await file.text());
-    if(!imported.profile||!Array.isArray(imported.trainings)||!Array.isArray(imported.matches))throw new Error("Invalid backup");
-    data={...structuredClone(defaults),...imported};persist();toast("Backup imported successfully.");
-  }catch(err){toast("Could not read this backup file.");}
-  e.target.value="";
-};
-$("clearData").onclick=()=>{
-  if(!confirm("This will permanently clear all DANESH SPIN data stored in this browser. Continue?"))return;
-  data=structuredClone(defaults);persist();toast("Local data cleared.");
-};
-function fillProfile(){
-  $("profileName").value=data.profile.name||"";
-  $("profileLevel").value=data.profile.level||"Intermediate";
-  $("profileYears").value=data.profile.years||0;
-  $("profileGoal").value=data.profile.goal||"";
-  $("strengthInput").value=data.reflection.strength||"";
-  $("improveInput").value=data.reflection.improve||"";
-  if(data.style.style){$("playingStyle").value=data.style.style;$("playingPriority").value=data.style.priority}
-  $("styleSaved").textContent=data.style.style?"Saved: "+data.style.style:"";
+async function idbGet() {
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, "readonly");
+    const req = tx.objectStore(IDB_STORE).get("state");
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
 }
-renderAll();fillProfile();renderFlash();
+async function idbSet(value) {
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, "readwrite");
+    tx.objectStore(IDB_STORE).put(value, "state");
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+/* ---------- MIGRATION ---------- */
+function migrate(old) {
+  const out = structuredClone(defaults);
+  if (!old) return out;
+  Object.keys(defaults).forEach(k => {
+    if (old[k] !== undefined && typeof defaults[k] !== "object") out[k] = old[k];
+    else if (old[k] !== undefined && typeof defaults[k] === "object" && !Array.isArray(defaults[k])) {
+      out[k] = { ...defaults[k], ...old[k] };
+    } else if (Array.isArray(defaults[k]) && Array.isArray(old[k])) {
+      out[k] = old[k];
+    }
+  });
+  /* ensure ids for legacy items */
+  ["trainings","matches","gear","notes","tactics","serves"].forEach(arr => {
+    out[arr] = (out[arr] || []).map(x => x.id ? x : ({ ...x, id: uid() }));
+  });
+  out.version = APP_VERSION;
+  return out;
+}
+
+/* ============================================================
+   PRODUCT DATABASE - 50 real products (25 blades + 25 rubbers)
+   Prices in Toman (IRR) and USD (approx)
+   ============================================================ */
+const PRODUCTS = [
+  /* ---------- BLADES (25) ---------- */
+  { id:"b01", cat:"blade", name:"Butterfly Viscaria", brand:"Butterfly", speed:92, control:85, spin:88, stiffness:"Off", weight:"87g", priceUSD:180, priceToman:9000000, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Legendary carbon blade. Great balance of power and control." },
+  { id:"b02", cat:"blade", name:"Butterfly Timo Boll ALC", brand:"Butterfly", speed:88, control:90, spin:88, stiffness:"Off-", weight:"85g", priceUSD:170, priceToman:8500000, ideal:["looper","allround"], level:["intermediate","advanced","pro"], notes:"ALC carbon. Forgiving, versatile, popular pro pick." },
+  { id:"b03", cat:"blade", name:"Butterfly Garaydia ZLC", brand:"Butterfly", speed:95, control:82, spin:90, stiffness:"Off+", weight:"88g", priceUSD:270, priceToman:13500000, ideal:["offensive"], level:["advanced","pro"], notes:"High power ZL carbon. Fast and aggressive." },
+  { id:"b04", cat:"blade", name:"Butterfly SK Carbon", brand:"Butterfly", speed:94, control:80, spin:87, stiffness:"Off+", weight:"86g", priceUSD:220, priceToman:11000000, ideal:["offensive","counter"], level:["advanced","pro"], notes:"Hinoki + carbon. Explosive speed." },
+  { id:"b05", cat:"blade", name:"Butterfly Innerforce Layer ALC", brand:"Butterfly", speed:86, control:92, spin:89, stiffness:"Off-", weight:"88g", priceUSD:200, priceToman:10000000, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Inner carbon for feel + control." },
+  { id:"b06", cat:"blade", name:"Butterfly Harimoto Innerforce ALC", brand:"Butterfly", speed:87, control:91, spin:90, stiffness:"Off-", weight:"88g", priceUSD:210, priceToman:10500000, ideal:["looper","counter"], level:["advanced","pro"], notes:"Spin-oriented inner carbon." },
+  { id:"b07", cat:"blade", name:"Stiga Clipper Wood", brand:"Stiga", speed:85, control:88, spin:80, stiffness:"Off-", weight:"90g", priceUSD:70, priceToman:3500000, ideal:["allround","offensive"], level:["beginner","intermediate"], notes:"Classic 7-ply all-wood. Value king." },
+  { id:"b08", cat:"blade", name:"Stiga Infinity VPS V", brand:"Stiga", speed:89, control:87, spin:85, stiffness:"Off", weight:"85g", priceUSD:110, priceToman:5500000, ideal:["looper","offensive"], level:["intermediate","advanced"], notes:"Diamond-touch surface. Good spin." },
+  { id:"b09", cat:"blade", name:"Stiga Carbonado 145", brand:"Stiga", speed:93, control:84, spin:88, stiffness:"Off+", weight:"87g", priceUSD:200, priceToman:10000000, ideal:["offensive"], level:["advanced","pro"], notes:"Textreme carbon. Fast, spinny." },
+  { id:"b10", cat:"blade", name:"Stiga Nostalgic Offensive", brand:"Stiga", speed:90, control:86, spin:84, stiffness:"Off", weight:"88g", priceUSD:120, priceToman:6000000, ideal:["offensive","allround"], level:["intermediate","advanced"], notes:"Classic wood feel with modern speed." },
+  { id:"b11", cat:"blade", name:"Tibhar Samsonov Force Pro", brand:"Tibhar", speed:87, control:89, spin:86, stiffness:"Off-", weight:"85g", priceUSD:90, priceToman:4500000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Control-oriented 7-ply." },
+  { id:"b12", cat:"blade", name:"Tibhar Kinetic Speed", brand:"Tibhar", speed:90, control:85, spin:86, stiffness:"Off", weight:"87g", priceUSD:120, priceToman:6000000, ideal:["offensive","counter"], level:["advanced"], notes:"Fast, direct blade." },
+  { id:"b13", cat:"blade", name:"Tibhar Stratus Power Wood", brand:"Tibhar", speed:84, control:92, spin:83, stiffness:"All+", weight:"86g", priceUSD:55, priceToman:2750000, ideal:["allround"], level:["beginner","intermediate"], notes:"Great control for developing players." },
+  { id:"b14", cat:"blade", name:"Yasaka Ma Lin Extra Offensive", brand:"Yasaka", speed:91, control:85, spin:88, stiffness:"Off", weight:"88g", priceUSD:130, priceToman:6500000, ideal:["looper","offensive"], level:["advanced"], notes:"Penhold-friendly, spin strong." },
+  { id:"b15", cat:"blade", name:"Yasaka Sweden Extra", brand:"Yasaka", speed:80, control:95, spin:78, stiffness:"All", weight:"84g", priceUSD:45, priceToman:2250000, ideal:["allround","defensive"], level:["beginner","intermediate"], notes:"Classic all-round, very forgiving." },
+  { id:"b16", cat:"blade", name:"Donic Waldner Senso Carbon", brand:"Donic", speed:87, control:90, spin:85, stiffness:"Off-", weight:"86g", priceUSD:100, priceToman:5000000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Carbon feel with wood control." },
+  { id:"b17", cat:"blade", name:"Donic Ovtcharov True Carbon", brand:"Donic", speed:93, control:83, spin:87, stiffness:"Off+", weight:"88g", priceUSD:180, priceToman:9000000, ideal:["offensive","counter"], level:["advanced","pro"], notes:"Powerful carbon blade." },
+  { id:"b18", cat:"blade", name:"Donic Persson Powerplay", brand:"Donic", speed:84, control:90, spin:82, stiffness:"Off-", weight:"86g", priceUSD:60, priceToman:3000000, ideal:["allround"], level:["beginner","intermediate"], notes:"All-round classic." },
+  { id:"b19", cat:"blade", name:"Nittaku Acoustic", brand:"Nittaku", speed:86, control:94, spin:85, stiffness:"Off-", weight:"88g", priceUSD:140, priceToman:7000000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Superb feel, popular among pros." },
+  { id:"b20", cat:"blade", name:"Nittaku Violin", brand:"Nittaku", speed:88, control:92, spin:87, stiffness:"Off", weight:"88g", priceUSD:160, priceToman:8000000, ideal:["looper","allround"], level:["advanced"], notes:"Exquisite wood feel." },
+  { id:"b21", cat:"blade", name:"Nittaku Barwell Fleet", brand:"Nittaku", speed:89, control:88, spin:88, stiffness:"Off", weight:"87g", priceUSD:170, priceToman:8500000, ideal:["offensive","looper"], level:["advanced","pro"], notes:"Aggressive carbon feel." },
+  { id:"b22", cat:"blade", name:"Xiom Hugo HAL", brand:"Xiom", speed:92, control:86, spin:88, stiffness:"Off", weight:"86g", priceUSD:150, priceToman:7500000, ideal:["offensive","looper"], level:["advanced"], notes:"Hinoki-composite blade." },
+  { id:"b23", cat:"blade", name:"Xiom Ice Cream AZXi", brand:"Xiom", speed:93, control:84, spin:87, stiffness:"Off+", weight:"88g", priceUSD:220, priceToman:11000000, ideal:["offensive"], level:["pro"], notes:"Pro-level performance." },
+  { id:"b24", cat:"blade", name:"Xiom Strato", brand:"Xiom", speed:88, control:88, spin:85, stiffness:"Off", weight:"86g", priceUSD:110, priceToman:5500000, ideal:["allround","offensive"], level:["intermediate","advanced"], notes:"Balanced all-round blade." },
+  { id:"b25", cat:"blade", name:"Andro Treiber K", brand:"Andro", speed:89, control:86, spin:86, stiffness:"Off", weight:"86g", priceUSD:130, priceToman:6500000, ideal:["offensive","counter"], level:["advanced"], notes:"Carbon blade with feedback." },
+
+  /* ---------- RUBBERS (25) ---------- */
+  { id:"r01", cat:"rubber", name:"Butterfly Tenergy 05", brand:"Butterfly", speed:92, control:85, spin:98, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, priceToman:4250000, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Iconic spin monster. High arc topspin." },
+  { id:"r02", cat:"rubber", name:"Butterfly Tenergy 64", brand:"Butterfly", speed:94, control:83, spin:94, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, priceToman:4250000, ideal:["offensive"], level:["advanced","pro"], notes:"Faster than 05, lower arc." },
+  { id:"r03", cat:"rubber", name:"Butterfly Tenergy 80", brand:"Butterfly", speed:93, control:85, spin:95, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, priceToman:4250000, ideal:["looper","counter"], level:["advanced","pro"], notes:"Balanced attack rubber." },
+  { id:"r04", cat:"rubber", name:"Butterfly Dignics 05", brand:"Butterfly", speed:93, control:88, spin:99, hardness:"Hard", thickness:"2.1mm", priceUSD:100, priceToman:5000000, ideal:["looper","offensive"], level:["pro"], notes:"Next-gen top-end spin." },
+  { id:"r05", cat:"rubber", name:"Butterfly Dignics 09C", brand:"Butterfly", speed:90, control:92, spin:98, hardness:"Hard", thickness:"2.1mm", priceUSD:100, priceToman:5000000, ideal:["allround","looper"], level:["advanced","pro"], notes:"Tacky surface hybrid." },
+  { id:"r06", cat:"rubber", name:"Butterfly Rozena", brand:"Butterfly", speed:85, control:92, spin:88, hardness:"Medium", thickness:"2.1mm", priceUSD:45, priceToman:2250000, ideal:["allround","looper"], level:["beginner","intermediate"], notes:"Best beginner Tenergy-style." },
+  { id:"r07", cat:"rubber", name:"Butterfly Sriver", brand:"Butterfly", speed:75, control:95, spin:72, hardness:"Soft", thickness:"2.1mm", priceUSD:35, priceToman:1750000, ideal:["allround","defensive"], level:["beginner"], notes:"Timeless classic for learning." },
+  { id:"r08", cat:"rubber", name:"Stiga Mantra H", brand:"Stiga", speed:88, control:88, spin:90, hardness:"Hard", thickness:"2.0mm", priceUSD:50, priceToman:2500000, ideal:["looper","offensive"], level:["intermediate","advanced"], notes:"Hard sponge, spin strong." },
+  { id:"r09", cat:"rubber", name:"Stiga Mantra M", brand:"Stiga", speed:86, control:90, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:48, priceToman:2400000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced Mantra." },
+  { id:"r10", cat:"rubber", name:"Stiga DNA Pro H", brand:"Stiga", speed:89, control:87, spin:90, hardness:"Hard", thickness:"2.1mm", priceUSD:70, priceToman:3500000, ideal:["offensive","looper"], level:["advanced"], notes:"Offensive DNA series." },
+  { id:"r11", cat:"rubber", name:"Stiga DNA Pro M", brand:"Stiga", speed:87, control:89, spin:88, hardness:"Medium", thickness:"2.1mm", priceUSD:65, priceToman:3250000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced DNA." },
+  { id:"r12", cat:"rubber", name:"Tibhar Evolution MX-P", brand:"Tibhar", speed:90, control:86, spin:90, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:60, priceToman:3000000, ideal:["looper","offensive"], level:["advanced"], notes:"Excellent spin/price." },
+  { id:"r13", cat:"rubber", name:"Tibhar Evolution MX-S", brand:"Tibhar", speed:88, control:90, spin:91, hardness:"Hard", thickness:"2.1mm", priceUSD:62, priceToman:3100000, ideal:["looper","allround"], level:["advanced"], notes:"Spinnier than MX-P." },
+  { id:"r14", cat:"rubber", name:"Tibhar Evolution EL-P", brand:"Tibhar", speed:85, control:92, spin:87, hardness:"Medium", thickness:"2.0mm", priceUSD:55, priceToman:2750000, ideal:["allround","looper"], level:["intermediate"], notes:"Forgiving evolution." },
+  { id:"r15", cat:"rubber", name:"Tibhar Genius Optimum", brand:"Tibhar", speed:84, control:90, spin:86, hardness:"Medium", thickness:"2.0mm", priceUSD:45, priceToman:2250000, ideal:["allround"], level:["beginner","intermediate"], notes:"Value all-round." },
+  { id:"r16", cat:"rubber", name:"Yasaka Rakza 7", brand:"Yasaka", speed:87, control:90, spin:89, hardness:"Medium", thickness:"2.1mm", priceUSD:48, priceToman:2400000, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Hybrid spin + control." },
+  { id:"r17", cat:"rubber", name:"Yasaka Rakza 9", brand:"Yasaka", speed:89, control:87, spin:91, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:52, priceToman:2600000, ideal:["looper","offensive"], level:["advanced"], notes:"Faster Rakza." },
+  { id:"r18", cat:"rubber", name:"Yasaka Mark V", brand:"Yasaka", speed:80, control:94, spin:80, hardness:"Medium", thickness:"2.0mm", priceUSD:38, priceToman:1900000, ideal:["allround","defensive"], level:["beginner","intermediate"], notes:"Classic for all levels." },
+  { id:"r19", cat:"rubber", name:"Donic Bluefire M1", brand:"Donic", speed:88, control:88, spin:90, hardness:"Hard", thickness:"2.0mm", priceUSD:52, priceToman:2600000, ideal:["looper","offensive"], level:["advanced"], notes:"Blue sponge, spin strong." },
+  { id:"r20", cat:"rubber", name:"Donic Bluefire M2", brand:"Donic", speed:86, control:90, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:50, priceToman:2500000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced bluefire." },
+  { id:"r21", cat:"rubber", name:"Donic Baracuda", brand:"Donic", speed:84, control:92, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:42, priceToman:2100000, ideal:["allround","looper"], level:["intermediate"], notes:"Tacky hybrid value." },
+  { id:"r22", cat:"rubber", name:"Donic Acuda S2", brand:"Donic", speed:86, control:90, spin:87, hardness:"Medium", thickness:"2.0mm", priceUSD:45, priceToman:2250000, ideal:["allround"], level:["intermediate"], notes:"All-round performer." },
+  { id:"r23", cat:"rubber", name:"Xiom Omega VII Pro", brand:"Xiom", speed:92, control:86, spin:93, hardness:"Hard", thickness:"2.1mm", priceUSD:65, priceToman:3250000, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Hyper-elastic topsheet." },
+  { id:"r24", cat:"rubber", name:"Xiom Vega Pro", brand:"Xiom", speed:88, control:89, spin:90, hardness:"Medium-Hard", thickness:"2.0mm", priceUSD:45, priceToman:2250000, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Value Xiom attack." },
+  { id:"r25", cat:"rubber", name:"Xiom Vega Europe", brand:"Xiom", speed:84, control:92, spin:86, hardness:"Soft", thickness:"2.0mm", priceUSD:42, priceToman:2100000, ideal:["allround"], level:["beginner","intermediate"], notes:"Soft, forgiving." }
+];
+
+/* ============================================================
+   OFFLINE AI ENGINE - Racket Recommendation
+   Rule-based scoring engine
+   ============================================================ */
+const AIEngine = {
+  /* weights by level */
+  levelWeights: {
+    beginner: { control: 5, spin: 2, speed: 1, durability: 3 },
+    intermediate: { control: 4, spin: 3, speed: 3, durability: 2 },
+    advanced: { control: 3, spin: 4, speed: 4, durability: 2 },
+    pro: { control: 2, spin: 5, speed: 5, durability: 1 }
+  },
+  priorityWeights: {
+    control: { control: 6, spin: 2, speed: 1, durability: 3 },
+    speed: { control: 1, spin: 2, speed: 6, durability: 2 },
+    spin: { control: 2, spin: 6, speed: 2, durability: 2 },
+    balance: { control: 3, spin: 3, speed: 3, durability: 3 },
+    durability: { control: 3, spin: 2, speed: 2, durability: 6 }
+  },
+  budgetRange: {
+    low: [0, 100], mid: [100, 200], high: [200, 350], premium: [350, 9999]
+  },
+
+  scoreProduct(p, input, weights) {
+    let score = 0, maxScore = 0;
+    /* control / spin / speed contributions */
+    ["control", "spin", "speed"].forEach(k => {
+      const w = weights[k] || 0;
+      score += (p[k] || 0) * w;
+      maxScore += 100 * w;
+    });
+    /* level fit */
+    if (p.level && p.level.includes(input.level)) { score += 40; maxScore += 40; }
+    /* style fit */
+    if (p.ideal && p.ideal.includes(input.style)) { score += 50; maxScore += 50; }
+    /* budget fit */
+    const [min, max] = this.budgetRange[input.budget];
+    if (p.priceUSD >= min && p.priceUSD <= max) { score += 60; maxScore += 60; }
+    else if (p.priceUSD < min) { score += 20; maxScore += 60; }
+    /* durability approximated for rubbers: value per USD */
+    if (weights.durability) {
+      const value = (p.control + p.spin) / Math.max(1, p.priceUSD / 10);
+      score += Math.min(value, 40) * weights.durability;
+      maxScore += 40 * weights.durability;
+    }
+    return Math.round((score / Math.max(1, maxScore)) * 100);
+  },
+
+  recommend(input) {
+    const weights = { ...this.levelWeights[input.level] };
+    const pw = this.priorityWeights[input.priority];
+    Object.keys(pw).forEach(k => weights[k] = (weights[k] || 0) + pw[k]);
+
+    const blades = PRODUCTS.filter(p => p.cat === "blade").map(p => ({ ...p, match: this.scoreProduct(p, input, weights) })).sort((a, b) => b.match - a.match);
+    const rubbers = PRODUCTS.filter(p => p.cat === "rubber").map(p => ({ ...p, match: this.scoreProduct(p, input, weights) })).sort((a, b) => b.match - a.match);
+
+    const bestBlade = blades[0];
+    const fhRubber = rubbers.find(r => r.ideal.includes(input.style) || r.ideal.includes("looper")) || rubbers[0];
+    const bhRubber = rubbers.filter(r => r.id !== fhRubber.id)[0];
+
+    return {
+      blade: bestBlade,
+      forehand: fhRubber,
+      backhand: bhRubber,
+      alternatives: {
+        blades: blades.slice(1, 4),
+        rubbers: rubbers.slice(1, 4)
+      },
+      reason: this.buildReason(bestBlade, fhRubber, bhRubber, input),
+      totalUSD: bestBlade.priceUSD + fhRubber.priceUSD + bhRubber.priceUSD,
+      totalToman: bestBlade.priceToman + fhRubber.priceToman + bhRubber.priceToman
+    };
+  },
+
+  buildReason(blade, fh, bh, input) {
+    const styleNames = { offensive: "an offensive close-to-table attacker", looper: "a two-wing looper", allround: "an all-round player", defensive: "a defensive player", counter: "a counter-attacker" };
+    const priorityNames = { control: "control and consistency", speed: "speed and power", spin: "spin generation", balance: "balanced performance", durability: "durability and value" };
+    return `Because you're ${styleNames[input.style]} at ${input.level} level, prioritizing ${priorityNames[input.priority]}, we recommend the ${blade.brand} ${blade.name} (${blade.match}% match) with ${fh.brand} ${fh.name} on forehand and ${bh.brand} ${bh.name} on backhand. This setup balances ${input.priority} with the characteristics of your playing style.`;
+  },
+
+  formatPrice(p) {
+    return `$${p.priceUSD} · ${(p.priceToman / 1000000).toFixed(1)}M T`;
+  }
+};
+                                                                                                                                                                                                                            
+/* ============================================================
+   DANESH SPIN PRO - Part 2
+   Renderers, UI, AI Online, Achievements, Planner, Command Palette
+   ============================================================ */
+
+/* ---------- TOAST ---------- */
+let toastTimer = null;
+function toast(msg, type = "") {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (type ? " " + type : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+}
+
+/* ---------- MODAL ---------- */
+function openModal(title, html) {
+  $("modalTitle").textContent = title;
+  $("modalBody").innerHTML = html;
+  $("modalOverlay").classList.add("open");
+}
+function closeModal() { $("modalOverlay").classList.remove("open"); }
+$("modalClose").onclick = closeModal;
+$("modalOverlay").onclick = e => { if (e.target.id === "modalOverlay") closeModal(); };
+
+/* ---------- NAVIGATION ---------- */
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+  document.querySelectorAll(".nav[data-page]").forEach(n => n.classList.toggle("active", n.dataset.page === id));
+  const nav = document.querySelector('.nav[data-page="' + id + '"]');
+  $("crumb").textContent = nav ? nav.textContent.replace(/[^\w\s&]/g, "").trim() : id;
+  $("sidebar").classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (id === "analytics") renderAnalytics();
+  if (id === "achievements") renderAchievements();
+  if (id === "planner") renderPlanner();
+  if (id === "equipment") renderCatalog();
+  if (id === "aiadvisor") loadAISettings();
+}
+document.querySelectorAll(".nav[data-page]").forEach(n => n.addEventListener("click", () => showPage(n.dataset.page)));
+$("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
+
+/* ---------- THEME ---------- */
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  const isLight = document.body.classList.contains("light");
+  Store.set("settings", { ...Store.get("settings"), theme: isLight ? "light" : "dark" });
+}
+$("themeBtn").onclick = toggleTheme;
+$("quickTheme").onclick = toggleTheme;
+if (localStorage.getItem("dsTheme") === "light") document.body.classList.add("light");
+$("quickProfile").onclick = () => showPage("profile");
+
+/* ---------- HELPERS ---------- */
+function fmtDate(d) { return new Date(d).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" }); }
+function weekCount() {
+  const now = new Date(), start = new Date(now);
+  start.setDate(now.getDate() - 6); start.setHours(0, 0, 0, 0);
+  return Store.get("trainings").filter(t => new Date(t.date) >= start).length;
+}
+function streakDays() {
+  const days = new Set(Store.get("trainings").map(t => new Date(t.date).toDateString()));
+  let streak = 0, d = new Date();
+  while (days.has(d.toDateString())) { streak++; d.setDate(d.getDate() - 1); }
+  return streak;
+}
+function matchStats() {
+  const m = Store.get("matches");
+  const wins = m.filter(x => x.result === "WIN").length;
+  return { total: m.length, wins, losses: m.length - wins, rate: m.length ? Math.round(wins / m.length * 100) : null };
+}
+function totalMinutes() { return Store.get("trainings").reduce((s, t) => s + Number(t.duration || 0), 0); }
+
+/* ============================================================
+   DASHBOARD & ACTIVITY
+   ============================================================ */
+function renderDashboard() {
+  const p = Store.get("profile");
+  $("welcomeName").textContent = p.name || "Athlete";
+  $("miniName").textContent = p.name || "Athlete";
+  $("avatarMini").textContent = (p.name || "A").charAt(0).toUpperCase();
+
+  const mins = totalMinutes();
+  $("statHours").textContent = (mins / 60).toFixed(1) + "h";
+  $("statSessions").textContent = Store.get("trainings").length;
+  $("statMatches").textContent = Store.get("matches").length;
+  const ms = matchStats();
+  $("statWin").textContent = ms.rate === null ? "—" : ms.rate + "%";
+
+  const wc = weekCount();
+  $("weeklyLabel").textContent = wc + " / 5 sessions";
+  const pct = Math.min(100, Math.round(wc / 5 * 100));
+  $("weeklyPercent").textContent = pct + "%";
+  $("weeklyBar").style.width = pct + "%";
+
+  renderActivity(); renderWeekChart("weekChart");
+}
+
+function renderActivity() {
+  const items = [
+    ...Store.get("trainings").map(x => ({ date: x.date, title: x.type, sub: x.duration + " min · Training", icon: "◷" })),
+    ...Store.get("matches").map(x => ({ date: x.date, title: "Match vs " + x.opponent, sub: x.score + " · " + x.result, icon: "⚑" })),
+    ...Store.get("notes").map(x => ({ date: x.date, title: "Note: " + x.title, sub: "Personal journal", icon: "▤" }))
+  ].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+
+  $("recentActivity").innerHTML = items.length ? items.map(x => `
+    <div class="activity">
+      <div class="activity-icon">${x.icon}</div>
+      <div class="activity-info"><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></div>
+      <span class="activity-time">${fmtDate(x.date)}</span>
+    </div>`).join("") : '<div class="empty">No activity recorded yet.</div>';
+}
+
+function renderWeekChart(target) {
+  const days = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+  const counts = days.map(d => Store.get("trainings").filter(t => new Date(t.date).toDateString() === d.toDateString()).length);
+  const max = Math.max(1, ...counts);
+  $(target).innerHTML = counts.map((n, i) => `
+    <div class="bar ${i === 6 ? "active" : ""}" style="height:${Math.max(5, n / max * 100)}%">
+      <span>${n}</span><small>${days[i].toLocaleDateString("en", { weekday: "short" })}</small>
+    </div>`).join("");
+}
+
+/* ============================================================
+   TRAINING
+   ============================================================ */
+function renderTraining() {
+  const rows = Store.get("trainings").slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+  $("trainingRows").innerHTML = rows.length ? rows.map(t => `
+    <tr>
+      <td>${fmtDate(t.date)}</td>
+      <td>${esc(t.type)}</td>
+      <td>${t.duration} min</td>
+      <td><span class="pill ${t.intensity >= 8 ? "warn" : t.intensity <= 3 ? "blue" : ""}">${t.intensity}/10</span></td>
+      <td>${esc(t.notes || "—")}</td>
+      <td><button class="btn danger sm" onclick="deleteRecord('trainings','${t.id}')">×</button></td>
+    </tr>`).join("") : '<tr><td colspan="6" class="empty">No training sessions recorded.</td></tr>';
+}
+
+$("saveTraining").onclick = () => {
+  const duration = Number($("trainDuration").value);
+  const intensity = Number($("trainIntensity").value);
+  if (!duration || duration < 1 || duration > 600) return toast("Enter a valid duration.", "error");
+  if (!intensity || intensity < 1 || intensity > 10) return toast("Intensity must be 1-10.", "error");
+  const list = Store.get("trainings").slice();
+  list.push({
+    id: uid(),
+    type: $("trainType").value,
+    duration, intensity,
+    notes: $("trainNotes").value.trim(),
+    date: new Date().toISOString()
+  });
+  Store.set("trainings", list);
+  $("trainNotes").value = "";
+  toast("Training session saved.");
+  checkAchievements();
+};
+
+/* ============================================================
+   MATCHES
+   ============================================================ */
+function renderMatches() {
+  const rows = Store.get("matches").slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+  $("matchRows").innerHTML = rows.length ? rows.map(m => `
+    <tr>
+      <td>${fmtDate(m.date)}</td>
+      <td>${esc(m.opponent)}</td>
+      <td>${m.score}</td>
+      <td>${esc(m.format)}</td>
+      <td><span class="pill ${m.result === "LOSS" ? "warn" : ""}">${m.result}</span></td>
+      <td><button class="btn danger sm" onclick="deleteRecord('matches','${m.id}')">×</button></td>
+    </tr>`).join("") : '<tr><td colspan="6" class="empty">No match records yet.</td></tr>';
+
+  const ms = matchStats();
+  $("winsNum").textContent = ms.wins;
+  $("lossNum").textContent = ms.losses;
+  $("winBar").style.width = (ms.rate || 0) + "%";
+}
+
+$("saveMatch").onclick = () => {
+  const opponent = $("matchOpponent").value.trim();
+  const a = Number($("myScore").value), b = Number($("oppScore").value);
+  if (!opponent) return toast("Enter opponent name.", "error");
+  if (a === b) return toast("A match cannot end in a tie.", "error");
+  if (a < 0 || b < 0) return toast("Enter valid scores.", "error");
+  const list = Store.get("matches").slice();
+  list.push({
+    id: uid(), opponent, score: a + " - " + b,
+    format: $("matchFormat").value,
+    result: a > b ? "WIN" : "LOSS",
+    notes: $("matchNotes").value.trim(),
+    date: new Date().toISOString()
+  });
+  Store.set("matches", list);
+  $("matchOpponent").value = ""; $("matchNotes").value = "";
+  toast("Match result saved.");
+  checkAchievements();
+};
+
+/* ============================================================
+   GENERIC DELETE
+   ============================================================ */
+function deleteRecord(type, id) {
+  if (!confirm("Delete this record?")) return;
+  const list = Store.get(type).filter(x => x.id !== id);
+  Store.set(type, list);
+  toast("Record deleted.");
+}
+window.deleteRecord = deleteRecord;
+
+/* ============================================================
+   EQUIPMENT
+   ============================================================ */
+function renderGear() {
+  const list = Store.get("gear");
+  $("gearList").innerHTML = list.length ? list.map(g => `
+    <div class="activity" style="padding:8px 0;border-bottom:1px solid var(--line)">
+      <div class="activity-icon">◈</div>
+      <div class="activity-info"><b>${esc(g.name)}</b><small>${esc(g.category)} · ${esc(g.model || "No model")}</small></div>
+      <button class="btn danger sm" onclick="deleteRecord('gear','${g.id}')">×</button>
+    </div>`).join("") : '<p style="color:var(--muted);font-size:11px">Inventory empty.</p>';
+}
+
+$("addGear").onclick = () => {
+  const name = $("gearName").value.trim();
+  if (!name) return toast("Enter equipment name.", "error");
+  const list = Store.get("gear").slice();
+  list.push({ id: uid(), name, category: $("gearCategory").value, model: $("gearModel").value.trim() });
+  Store.set("gear", list);
+  $("gearName").value = ""; $("gearModel").value = "";
+  toast("Equipment added.");
+};
+
+function renderCatalog() {
+  const search = ($("catalogSearch")?.value || "").toLowerCase();
+  const filter = $("catalogFilter")?.value || "all";
+  const items = PRODUCTS.filter(p =>
+    (filter === "all" || p.cat === filter) &&
+    (p.name.toLowerCase().includes(search) || p.brand.toLowerCase().includes(search))
+  );
+  $("catalogCount").textContent = items.length + " items";
+  $("catalogList").innerHTML = items.map(p => `
+    <div class="card" style="padding:14px;cursor:pointer" onclick="openProduct('${p.id}')">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span class="pill ${p.cat === "blade" ? "" : "blue"}">${p.cat.toUpperCase()}</span>
+        <small style="color:var(--muted);font-size:10px">${p.brand}</small>
+      </div>
+      <b style="font-size:13px">${esc(p.name)}</b>
+      <div style="display:flex;gap:8px;margin-top:6px;font-size:10px;color:var(--muted)">
+        <span>SPD ${p.speed}</span><span>CTL ${p.control}</span><span>SPN ${p.spin}</span>
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--accent);font-weight:700">${AIEngine.formatPrice(p)}</div>
+    </div>`).join("") || '<div class="empty">No products found.</div>';
+}
+
+function openProduct(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  openModal(p.name, `
+    <div style="font-size:12px;line-height:2">
+      <div><b>Brand:</b> ${p.brand}</div>
+      <div><b>Category:</b> ${p.cat}</div>
+      <div><b>Speed:</b> ${p.speed} / Control: ${p.control} / Spin: ${p.spin}</div>
+      ${p.stiffness ? `<div><b>Stiffness:</b> ${p.stiffness}</div>` : ""}
+      ${p.hardness ? `<div><b>Hardness:</b> ${p.hardness}</div>` : ""}
+      ${p.weight ? `<div><b>Weight:</b> ${p.weight}</div>` : ""}
+      ${p.thickness ? `<div><b>Thickness:</b> ${p.thickness}</div>` : ""}
+      <div style="margin-top:10px;color:var(--accent);font-size:14px;font-weight:700">${AIEngine.formatPrice(p)}</div>
+      <p style="color:var(--muted);margin-top:10px">${esc(p.notes)}</p>
+    </div>
+  `);
+}
+window.openProduct = openProduct;
+$("catalogSearch") && ($("catalogSearch").oninput = renderCatalog);
+$("catalogFilter") && ($("catalogFilter").onchange = renderCatalog);
+
+/* ============================================================
+   AI ADVISOR
+   ============================================================ */
+function renderRecommendation(rec, input) {
+  const productCard = (p, label) => `
+    <div class="card" style="padding:13px;background:var(--panel2);margin-top:9px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span class="pill ${p.cat === "blade" ? "" : "blue"}">${label}</span>
+        <span class="pill gold">${p.match}% MATCH</span>
+      </div>
+      <b>${esc(p.brand)} ${esc(p.name)}</b>
+      <div style="display:flex;gap:8px;margin-top:5px;font-size:10px;color:var(--muted)">
+        <span>SPD ${p.speed}</span><span>CTL ${p.control}</span><span>SPN ${p.spin}</span>
+      </div>
+      <div style="margin-top:6px;color:var(--accent);font-weight:700;font-size:11px">${AIEngine.formatPrice(p)}</div>
+    </div>`;
+
+  $("aiOutput").innerHTML = `
+    <div style="color:var(--text);font-size:12px;line-height:1.8;margin-bottom:12px">${esc(rec.reason)}</div>
+    ${productCard(rec.blade, "BLADE")}
+    ${productCard(rec.forehand, "FOREHAND RUBBER")}
+    ${productCard(rec.backhand, "BACKHAND RUBBER")}
+    <div style="margin-top:14px;padding:12px;background:#26372b;border-radius:10px;border:1px solid #536d45">
+      <div style="font-size:10px;color:var(--muted);margin-bottom:4px">TOTAL ESTIMATED PRICE</div>
+      <div style="font-size:16px;font-weight:800;color:var(--accent)">$${rec.totalUSD} · ${(rec.totalToman / 1000000).toFixed(1)}M Toman</div>
+    </div>
+    <details style="margin-top:14px">
+      <summary style="cursor:pointer;color:var(--accent);font-size:12px;font-weight:700">View alternatives →</summary>
+      <div style="margin-top:9px">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:5px">Alternative blades:</div>
+        ${rec.alternatives.blades.map(b => `<div style="font-size:11px;padding:5px 0">• ${esc(b.brand)} ${esc(b.name)} — ${b.match}% · $${b.priceUSD}</div>`).join("")}
+        <div style="font-size:11px;color:var(--muted);margin:9px 0 5px">Alternative rubbers:</div>
+        ${rec.alternatives.rubbers.map(r => `<div style="font-size:11px;padding:5px 0">• ${esc(r.brand)} ${esc(r.name)} — ${r.match}% · $${r.priceUSD}</div>`).join("")}
+      </div>
+    </details>
+    <button class="btn" style="width:100%;margin-top:12px" onclick="saveRecommendation()">💾 Save Recommendation</button>
+  `;
+  window._lastRec = rec;
+  window._lastInput = input;
+}
+
+async function generateRecommendation() {
+  const input = {
+    style: $("aiStyle").value,
+    level: $("aiLevel").value,
+    priority: $("aiPriority").value,
+    budget: $("aiBudget").value,
+    hand: $("aiHand").value,
+    grip: $("aiGrip").value
+  };
+  $("aiOutput").innerHTML = '<div style="color:var(--muted);font-size:12px">Analyzing your profile...</div>';
+  const provider = Store.get("aiSettings").provider;
+  const apiKey = Store.get("aiSettings").apiKey;
+
+  const offline = AIEngine.recommend(input);
+  if (provider === "offline" || !apiKey) {
+    setTimeout(() => { renderRecommendation(offline, input); toast("Recommendation generated."); }, 400);
+    return;
+  }
+
+  /* Online AI call (optional) */
+  try {
+    const prompt = `You are a table tennis equipment expert. A player has: style=${input.style}, level=${input.level}, priority=${input.priority}, budget=${input.budget} (${AIEngine.budgetRange[input.budget][0]}-${AIEngine.budgetRange[input.budget][1]} USD), dominant hand=${input.hand}, grip=${input.grip}. Give a concise recommendation (max 120 words) explaining the ideal blade and rubbers for this player, mentioning specific models from Butterfly, Stiga, Tibhar, Yasaka, Donic, Xiom, Nittaku.`;
+    let text = "";
+    if (provider === "openai") {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
+        body: JSON.stringify({ model: "gpt-4o-mini", messages: [{ role: "user", content: prompt }], max_tokens: 250 })
+      });
+      const json = await res.json();
+      text = json.choices?.[0]?.message?.content || "";
+    } else if (provider === "gemini") {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const json = await res.json();
+      text = json.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    }
+    if (text) {
+      renderRecommendation(offline, input);
+      $("aiOutput").insertAdjacentHTML("afterbegin", `<div style="background:#253443;border:1px solid #3e5670;border-radius:10px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.7"><b style="color:var(--blue)">🤖 AI Explanation:</b><br>${esc(text)}</div>`);
+      toast("AI enhanced recommendation generated.");
+    } else {
+      renderRecommendation(offline, input);
+    }
+  } catch (e) {
+    renderRecommendation(offline, input);
+    toast("AI online failed, using offline engine.", "error");
+  }
+}
+$("generateRec").onclick = generateRecommendation;
+
+function saveRecommendation() {
+  if (!window._lastRec) return toast("Generate a recommendation first.", "error");
+  const list = Store.get("saved") || [];
+  const note = {
+    id: uid(),
+    title: "AI Racket: " + window._lastRec.blade.name,
+    body: window._lastRec.reason,
+    date: new Date().toISOString()
+  };
+  Store.set("notes", [...Store.get("notes"), note]);
+  toast("Recommendation saved to notes.");
+}
+window.saveRecommendation = saveRecommendation;
+
+function loadAISettings() {
+  const s = Store.get("aiSettings");
+  $("aiProvider").value = s.provider || "offline";
+  $("aiApiKey").value = s.apiKey || "";
+}
+$("saveAiSettings").onclick = () => {
+  Store.set("aiSettings", { provider: $("aiProvider").value, apiKey: $("aiApiKey").value.trim() });
+  toast("AI settings saved.");
+};
+
+/* ============================================================
+   TACTICS
+   ============================================================ */
+document.querySelectorAll("#court button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#court button").forEach(x => x.classList.remove("selected"));
+  b.classList.add("selected");
+  $("zoneInfo").textContent = "Selected tactical zone: " + b.dataset.zone;
+});
+
+$("saveTactic").onclick = () => {
+  const notes = $("tacticNotes").value.trim();
+  if (!notes) return toast("Write your tactical plan first.", "error");
+  const list = Store.get("tactics").slice();
+  list.push({ id: uid(), scenario: $("tacticScenario").value, notes });
+  Store.set("tactics", list);
+  $("tacticNotes").value = "";
+  toast("Tactical note saved.");
+};
+
+function renderTactics() {
+  $("tacticList").innerHTML = Store.get("tactics").map(t => `
+    <div class="activity" style="padding:8px 0">
+      <div class="activity-info"><b>${esc(t.scenario)}</b><small>${esc(t.notes)}</small></div>
+      <button class="btn danger sm" onclick="deleteRecord('tactics','${t.id}')">×</button>
+    </div>`).join("");
+}
+
+$("saveServe").onclick = () => {
+  const list = Store.get("serves").slice();
+  list.push({ id: uid(), spin: $("serveSpin").value, place: $("servePlace").value, goal: $("serveGoal").value });
+  Store.set("serves", list);
+  toast("Serve pattern saved.");
+};
+
+function renderServes() {
+  $("serveList").innerHTML = Store.get("serves").map(s => `
+    <div class="activity" style="padding:7px 0">
+      <div class="activity-info"><b>${esc(s.spin)} · ${esc(s.place)}</b><small>${esc(s.goal)}</small></div>
+      <button class="btn danger sm" onclick="deleteRecord('serves','${s.id}')">×</button>
+    </div>`).join("");
+}
+
+/* ============================================================
+   ACADEMY
+   ============================================================ */
+const COURSES = [
+  { name: "Fundamentals & Grip", icon: "🏓", cover: "cover-a", eyebrow: "FOUNDATION", desc: "Understand grip, stance, balance and ready position.", topics: 6, level: "BEGINNER" },
+  { name: "Stroke Development", icon: "↗", cover: "cover-b", eyebrow: "TECHNIQUE", desc: "Build reliable forehand and backhand techniques.", topics: 8, level: "ALL LEVELS" },
+  { name: "Spin Mechanics", icon: "⟳", cover: "cover-c", eyebrow: "ADVANCED", desc: "Learn how spin changes the flight and bounce.", topics: 7, level: "INTERMEDIATE" },
+  { name: "Serve & Receive", icon: "⌁", cover: "cover-d", eyebrow: "TACTICAL", desc: "Develop purposeful serves and confident returns.", topics: 9, level: "ALL LEVELS" },
+  { name: "Footwork & Positioning", icon: "↔", cover: "cover-e", eyebrow: "MOVEMENT", desc: "Improve movement efficiency and court coverage.", topics: 5, level: "INTERMEDIATE" },
+  { name: "Match Intelligence", icon: "◉", cover: "cover-f", eyebrow: "COMPETITION", desc: "Make smarter decisions under competitive pressure.", topics: 6, level: "ADVANCED" }
+];
+
+function renderCourses() {
+  $("courseGrid").innerHTML = COURSES.map(c => `
+    <div class="card course-card">
+      <div class="course-cover ${c.cover}">${c.icon}</div>
+      <span class="eyebrow">${c.eyebrow}</span>
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:11px">
+        <span>${c.topics} TOPICS</span><span>${c.level}</span>
+      </div>
+      <button class="btn" style="width:100%;margin-top:12px" onclick="openLesson('${c.name}')">Open Learning Path →</button>
+    </div>`).join("");
+}
+
+function openLesson(name) {
+  $("lessonContent").innerHTML = `
+    <div class="eyebrow">LEARNING PATH</div>
+    <h2 style="font-size:20px;margin:8px 0">${esc(name)}</h2>
+    <p style="color:var(--muted);font-size:12px;line-height:1.9">This learning path is designed to help you understand the principles, practice fundamentals and apply concepts during real rallies.</p>
+    <h3 style="font-size:14px;margin-top:14px">Recommended study structure</h3>
+    <ol style="color:var(--muted);font-size:12px;line-height:2.2">
+      <li>Understand the key concepts and terminology.</li>
+      <li>Observe the technique and identify its main components.</li>
+      <li>Practice slowly with emphasis on consistency.</li>
+      <li>Increase variation and difficulty progressively.</li>
+      <li>Apply the skill in match-like situations.</li>
+    </ol>
+    <button class="btn primary" style="margin-top:8px" onclick="bookmarkLesson('${esc(name)}')">☆ Save This Path</button>
+  `;
+}
+window.openLesson = openLesson;
+
+function bookmarkLesson(name) {
+  const saved = Store.get("saved").slice();
+  if (!saved.includes(name)) { saved.push(name); Store.set("saved", saved); toast("Path bookmarked."); renderSaved(); }
+  else toast("Already saved.");
+}
+window.bookmarkLesson = bookmarkLesson;
+
+function renderSaved() {
+  const saved = Store.get("saved");
+  $("savedLessons").innerHTML = saved.length ? saved.map((s, i) => `
+    <div class="activity" style="padding:9px 0">
+      <div class="activity-icon">★</div>
+      <div class="activity-info"><b>${esc(s)}</b><small>Saved learning path</small></div>
+      <button class="btn danger sm" onclick="removeSaved(${i})">×</button>
+    </div>`).join("") : "No saved paths yet.";
+  $("savedCount") && ($("savedCount").textContent = saved.length);
+}
+function removeSaved(i) {
+  const saved = Store.get("saved").slice();
+  saved.splice(i, 1);
+  Store.set("saved", saved);
+  renderSaved();
+}
+window.removeSaved = removeSaved;
+
+/* ============================================================
+   NOTES
+   ============================================================ */
+$("saveNote").onclick = () => {
+  const title = $("noteTitle").value.trim();
+  const body = $("noteBody").value.trim();
+  if (!title || !body) return toast("Enter title and note.", "error");
+  const list = Store.get("notes").slice();
+  list.push({ id: uid(), title, body, date: new Date().toISOString() });
+  Store.set("notes", list);
+  $("noteTitle").value = ""; $("noteBody").value = "";
+  toast("Note saved.");
+};
+
+function renderNotes() {
+  $("notesList").innerHTML = Store.get("notes").length ? Store.get("notes").slice().reverse().map(n => `
+    <div class="card" style="padding:12px;margin-top:8px;background:var(--panel2)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>${esc(n.title)}</b>
+        <button class="btn danger sm" onclick="deleteRecord('notes','${n.id}')">×</button>
+      </div>
+      <p style="color:var(--muted);font-size:11px;white-space:pre-wrap;margin:6px 0 0">${esc(n.body)}</p>
+    </div>`).join("") : '<p style="color:var(--muted);font-size:11px">No notes yet.</p>';
+}
+
+/* ============================================================
+   GLOSSARY & FLASHCARDS
+   ============================================================ */
+const TERMS = [
+  ["Topspin", "Forward rotation that creates a dipping trajectory and forward bounce."],
+  ["Backspin", "Backward rotation that slows the ball and keeps it low."],
+  ["Sidespin", "Rotation around a vertical axis causing the ball to curve sideways."],
+  ["Loop", "An attacking topspin stroke with a brushing contact."],
+  ["Block", "A controlled response to an attacking shot."],
+  ["Push", "A controlled stroke commonly used to return backspin."],
+  ["Chop", "A defensive backspin stroke played away from the table."],
+  ["Rally", "A sequence of play between the start and end of a point."],
+  ["Let", "A rally stopped and replayed under specific rules."],
+  ["Deuce", "A tied score of 10–10 in a game."],
+  ["Penhold", "A grip where the racket is held like a pen."],
+  ["Shakehand", "The most common grip, similar to a handshake."]
+];
+
+function renderGlossary(filter = "") {
+  $("glossaryList").innerHTML = TERMS.filter(t => (t[0] + " " + t[1]).toLowerCase().includes(filter.toLowerCase())).map(t => `
+    <div class="activity" style="padding:8px 0;border-bottom:1px solid var(--line)">
+      <div class="activity-icon">◈</div>
+      <div class="activity-info"><b>${esc(t[0])}</b><small>${esc(t[1])}</small></div>
+    </div>`).join("") || '<div class="empty">No matching terms.</div>';
+}
+$("glossarySearch").oninput = e => renderGlossary(e.target.value);
+
+let flashIndex = 0, flashBack = false;
+function renderFlash() {
+  $("flashTerm").textContent = TERMS[flashIndex][0];
+  $("flashDefinition").textContent = flashBack ? TERMS[flashIndex][1] : "Click to reveal definition.";
+}
+function flip() { flashBack = !flashBack; renderFlash(); }
+$("flashcard").onclick = flip;
+$("flipFlash").onclick = flip;
+$("nextFlash").onclick = () => { flashIndex = (flashIndex + 1) % TERMS.length; flashBack = false; renderFlash(); };
+$("prevFlash").onclick = () => { flashIndex = (flashIndex - 1 + TERMS.length) % TERMS.length; flashBack = false; renderFlash(); };
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+const QUESTIONS = [
+  { q: "How many points are normally required to win a game?", o: ["7", "11", "15", "21"], a: 1, e: "A game is played to 11 points with 2-point margin." },
+  { q: "How often does service normally change?", o: ["Every point", "Every 2 points", "Every 5 points", "Every 3 points"], a: 1, e: "Service changes every 2 points, except at 10–10." },
+  { q: "What is topspin?", o: ["Forward rotation", "Backward rotation", "No rotation", "Sideways"], a: 0, e: "Topspin is forward rotation." },
+  { q: "Purpose of ready position?", o: ["To rest", "To prepare for next shot", "To serve", "To finish rally"], a: 1, e: "Balanced ready position helps respond efficiently." },
+  { q: "What happens at 10–10?", o: ["Game ends", "Service changes every point", "One point more", "Change rackets"], a: 1, e: "At deuce, service changes every point until 2-point lead." },
+  { q: "Which grip is most common?", o: ["Penhold", "Shakehand", "Both equal", "Neither"], a: 1, e: "Shakehand is the most common grip worldwide." },
+  { q: "In doubles, how is the serve made?", o: ["Anywhere", "Diagonally", "Center only", "To the left"], a: 1, e: "Doubles serves must be diagonal." }
+];
+
+let qIndex = 0, qAnswered = false, qScore = 0;
+function renderQuiz() {
+  const q = QUESTIONS[qIndex];
+  qAnswered = false;
+  $("quizProgress").textContent = `QUESTION ${qIndex + 1} OF ${QUESTIONS.length} · SCORE ${qScore}`;
+  $("quizQuestion").textContent = q.q;
+  $("quizFeedback").textContent = "";
+  $("nextQuestion").textContent = qIndex === QUESTIONS.length - 1 ? "Finish Quiz ✓" : "Next Question →";
+  $("quizOptions").innerHTML = q.o.map((o, i) => `<button class="quiz-option" data-answer="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join("");
+  document.querySelectorAll(".quiz-option").forEach(b => b.onclick = () => {
+    if (qAnswered) return;
+    qAnswered = true;
+    const chosen = Number(b.dataset.answer);
+    if (chosen === q.a) { qScore++; b.classList.add("correct"); $("quizFeedback").textContent = "Correct. " + q.e; }
+    else { b.classList.add("wrong"); document.querySelectorAll(".quiz-option")[q.a].classList.add("correct"); $("quizFeedback").textContent = "Not quite. " + q.e; }
+  });
+}
+$("nextQuestion").onclick = () => {
+  if (!qAnswered) return toast("Choose an answer first.", "error");
+  if (qIndex === QUESTIONS.length - 1) {
+    toast(`Quiz complete! Score: ${qScore}/${QUESTIONS.length}`);
+    openModal("Quiz Complete", `<div style="text-align:center;padding:20px"><div style="font-size:48px;margin-bottom:10px">${qScore >= 5 ? "🏆" : "🎯"}</div><h2>${qScore} / ${QUESTIONS.length}</h2><p style="color:var(--muted)">${qScore >= 6 ? "Excellent!" : qScore >= 4 ? "Good work!" : "Keep practicing!"}</p><button class="btn primary" onclick="closeModal();qIndex=0;qScore=0;renderQuiz()">Restart</button></div>`);
+    qIndex = 0; qScore = 0;
+  } else qIndex++;
+  renderQuiz();
+};
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+let timerSeconds = 300, timerInterval = null;
+function updateTimer() {
+  $("timerDisplay").textContent = String(Math.floor(timerSeconds / 60)).padStart(2, "0") + ":" + String(timerSeconds % 60).padStart(2, "0");
+}
+$("timerStart").onclick = () => {
+  if (timerInterval) return;
+  if (timerSeconds <= 0) timerSeconds = 300;
+  timerInterval = setInterval(() => {
+    timerSeconds--; updateTimer();
+    if (timerSeconds <= 0) { clearInterval(timerInterval); timerInterval = null; toast("Interval complete! 🎉"); beep(); }
+  }, 1000);
+};
+$("timerPause").onclick = () => { clearInterval(timerInterval); timerInterval = null; };
+$("timerReset").onclick = () => { clearInterval(timerInterval); timerInterval = null; timerSeconds = 300; updateTimer(); };
+document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => {
+  clearInterval(timerInterval); timerInterval = null;
+  timerSeconds = Number(b.dataset.min) * 60; updateTimer();
+});
+function beep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = 880; gain.gain.value = 0.1;
+    osc.start(); setTimeout(() => { osc.stop(); }, 250);
+  } catch (e) {}
+}
+
+/* ============================================================
+   DRILL GENERATOR
+   ============================================================ */
+const DRILLS = [
+  ["Forehand consistency", "Rally diagonally with controlled forehand strokes. Focus on consistent contact point."],
+  ["Backhand placement", "Practice backhand control aimed at different table areas."],
+  ["Serve variation", "Alternate serves with different lengths and spins."],
+  ["Footwork sequence", "Move between forehand and backhand positions maintaining balance."],
+  ["Short-ball control", "Practice controlled short touches and placement."],
+  ["Counterattack practice", "Respond to moderate topspin with controlled counterattacks."],
+  ["Falkenberg drill", "Backhand from backhand corner, forehand from middle, forehand from forehand corner."],
+  ["Random placement", "Partner places ball randomly; react quickly and recover to ready position."],
+  ["Serve + third ball", "Serve, opponent returns, attack with third ball."],
+  ["Pivot drill", "Backhand from middle then pivot for forehand."]
+];
+$("newDrill").onclick = () => {
+  const d = DRILLS[Math.floor(Math.random() * DRILLS.length)];
+  $("drillName").textContent = d[0];
+  $("drillDesc").textContent = d[1];
+};
+
+/* ============================================================
+   ANALYTICS
+   ============================================================ */
+function renderAnalytics() {
+  const mins = totalMinutes();
+  const avg = Store.get("trainings").length ? Math.round(mins / Store.get("trainings").length) : 0;
+  const ms = matchStats();
+  $("analyticsMinutes").textContent = mins;
+  $("averageSession").textContent = avg + "m";
+  $("analyticsWin").textContent = ms.rate === null ? "—" : ms.rate + "%";
+  $("savedCount").textContent = Store.get("saved").length;
+  $("matchSummary").innerHTML = `
+    <div>Matches: <b>${ms.total}</b></div>
+    <div>Wins: <b class="positive">${ms.wins}</b></div>
+    <div>Losses: <b class="negative">${ms.losses}</b></div>
+    <div>Win rate: <b>${ms.rate === null ? "—" : ms.rate + "%"}</b></div>
+  `;
+  renderWeekChart("analyticsChart");
+  const streak = streakDays();
+  $("streakDisplay").innerHTML = `
+    <div>Current streak: <b style="color:var(--accent)">${streak} day${streak !== 1 ? "s" : ""}</b></div>
+    <div>Achievements unlocked: <b>${Store.get("achievements").length} / ${ACHIEVEMENTS.length}</b></div>
+  `;
+}
+
+/* ============================================================
+   ACHIEVEMENTS
+   ============================================================ */
+const ACHIEVEMENTS = [
+  { id: "first_session", icon: "🎯", title: "First Session", desc: "Log your first training session.", check: s => s.trainings.length >= 1 },
+  { id: "ten_sessions", icon: "🔥", title: "Consistent", desc: "Log 10 training sessions.", check: s => s.trainings.length >= 10 },
+  { id: "fifty_sessions", icon: "💎", title: "Dedicated", desc: "Log 50 training sessions.", check: s => s.trainings.length >= 50 },
+  { id: "first_match", icon: "⚑", title: "Competitor", desc: "Record your first match.", check: s => s.matches.length >= 1 },
+  { id: "first_win", icon: "🥇", title: "Victory", desc: "Win your first match.", check: s => s.matches.some(m => m.result === "WIN") },
+  { id: "ten_wins", icon: "🏅", title: "Winner", desc: "Win 10 matches.", check: s => s.matches.filter(m => m.result === "WIN").length >= 10 },
+  { id: "streak_7", icon: "⚡", title: "Week Streak", desc: "Train 7 days in a row.", check: () => streakDays() >= 7 },
+  { id: "streak_30", icon: "🌟", title: "Month Streak", desc: "Train 30 days in a row.", check: () => streakDays() >= 30 },
+  { id: "ai_user", icon: "🤖", title: "AI Explorer", desc: "Get your first AI recommendation.", check: s => s.notes.some(n => n.title.includes("AI Racket")) },
+  { id: "note_taker", icon: "📝", title: "Journalist", desc: "Write 5 personal notes.", check: s => s.notes.length >= 5 },
+  { id: "gear_head", icon: "🎽", title: "Gear Head", desc: "Add 3 equipment items.", check: s => s.gear.length >= 3 },
+  { id: "quiz_master", icon: "🧠", title: "Quiz Master", desc: "Complete the knowledge quiz.", check: s => s.quizCompleted === true }
+];
+
+function checkAchievements() {
+  const unlocked = Store.get("achievements").slice();
+  const state = Store.state;
+  let newUnlocks = [];
+  ACHIEVEMENTS.forEach(a => {
+    if (!unlocked.includes(a.id) && a.check(state)) {
+      unlocked.push(a.id);
+      newUnlocks.push(a);
+    }
+  });
+  if (newUnlocks.length) {
+    Store.set("achievements", unlocked);
+    newUnlocks.forEach(a => toast(`🏆 Achievement: ${a.title}`, ""));
+  }
+}
+
+function renderAchievements() {
+  const unlocked = Store.get("achievements");
+  $("achievementCount").textContent = `${unlocked.length} / ${ACHIEVEMENTS.length}`;
+  $("achievementGrid").innerHTML = ACHIEVEMENTS.map(a => {
+    const done = unlocked.includes(a.id);
+    return `
+      <div class="card" style="padding:16px;${done ? "border-color:var(--accent);background:linear-gradient(135deg,#253526,#1a241d)" : "opacity:.65"}">
+        <div style="font-size:36px;text-align:center;margin-bottom:8px">${a.icon}</div>
+        <h3 style="margin:0 0 5px;font-size:13px;text-align:center">${a.title}</h3>
+        <p style="color:var(--muted);font-size:11px;text-align:center;margin:0;line-height:1.6">${a.desc}</p>
+        ${done ? '<div style="text-align:center;margin-top:8px"><span class="pill">✓ UNLOCKED</span></div>' : '<div style="text-align:center;margin-top:8px"><span class="pill blue">LOCKED</span></div>'}
+      </div>`;
+  }).join("");
+}
+
+/* ============================================================
+   PLANNER
+   ============================================================ */
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+function renderPlanner() {
+  const plan = Store.get("planner") || {};
+  $("plannerGrid").innerHTML = DAYS.map(d => {
+    const items = plan[d] || [];
+    return `
+      <div class="card" style="padding:10px;min-height:140px">
+        <div style="font-size:11px;font-weight:800;color:var(--accent);margin-bottom:7px">${d.toUpperCase()}</div>
+        ${items.map((it, i) => `<div style="font-size:10px;padding:5px 6px;background:var(--panel2);border-radius:6px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center"><span>${esc(it)}</span><button onclick="removePlannerItem('${d}',${i})" style="color:var(--danger);font-size:12px;cursor:pointer">×</button></div>`).join("")}
+        <button class="btn sm" style="width:100%;margin-top:5px;font-size:10px" onclick="addPlannerItem('${d}')">+ Add</button>
+      </div>`;
+  }).join("");
+  $("weeklyFocus").value = Store.get("weeklyFocus") || "";
+  $("weeklyFocusSaved").textContent = Store.get("weeklyFocus") ? "Current focus: " + Store.get("weeklyFocus") : "";
+}
+
+function addPlannerItem(day) {
+  const text = prompt("What will you train on " + day + "?");
+  if (!text) return;
+  const plan = { ...(Store.get("planner") || {}) };
+  plan[day] = [...(plan[day] || []), text.trim()];
+  Store.set("planner", plan);
+  renderPlanner();
+}
+window.addPlannerItem = addPlannerItem;
+
+function removePlannerItem(day, idx) {
+  const plan = { ...(Store.get("planner") || {}) };
+  plan[day] = plan[day].filter((_, i) => i !== idx);
+  Store.set("planner", plan);
+  renderPlanner();
+}
+window.removePlannerItem = removePlannerItem;
+
+$("saveWeeklyFocus").onclick = () => {
+  Store.set("weeklyFocus", $("weeklyFocus").value.trim());
+  $("weeklyFocusSaved").textContent = "Focus saved: " + $("weeklyFocus").value.trim();
+  toast("Weekly focus saved.");
+};
+
+/* ============================================================
+   PROFILE
+   ============================================================ */
+function fillProfile() {
+  const p = Store.get("profile");
+  $("profileName").value = p.name || "";
+  $("profileLevel").value = p.level || "Intermediate";
+  $("profileYears").value = p.years || 0;
+  $("profileGoal").value = p.goal || "";
+}
+$("saveProfile").onclick = () => {
+  Store.set("profile", {
+    name: $("profileName").value.trim() || "Athlete",
+    level: $("profileLevel").value,
+    years: $("profileYears").value,
+    goal: $("profileGoal").value.trim()
+  });
+  toast("Profile updated.");
+  renderDashboard();
+};
+
+/* ============================================================
+   EXPORT / IMPORT
+   ============================================================ */
+function exportData() {
+  const blob = new Blob([JSON.stringify(Store.state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = "danesh-spin-backup.json"; a.click();
+  URL.revokeObjectURL(url);
+  toast("Backup ready.");
+}
+$("exportBtn").onclick = exportData;
+$("profileExport").onclick = exportData;
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const imported = JSON.parse(await file.text());
+    if (!imported.profile || !Array.isArray(imported.trainings)) throw new Error("Invalid");
+    Store.state = migrate(imported);
+    await Store.save();
+    fullRender();
+    toast("Backup imported.");
+  } catch (err) { toast("Could not read file.", "error"); }
+  e.target.value = "";
+};
+$("clearData").onclick = () => {
+  if (!confirm("This will permanently clear all DANESH SPIN data. Continue?")) return;
+  Store.state = structuredClone(defaults);
+  Store.save();
+  fullRender();
+  toast("All data cleared.");
+};
+
+/* ============================================================
+   GLOBAL SEARCH
+   ============================================================ */
+$("globalSearch").oninput = e => {
+  const q = e.target.value.toLowerCase().trim();
+  if (!q) return;
+  /* Search commands first */
+  const matches = searchAll(q);
+  if (matches.length) {
+    openCmdPaletteWithResults(matches);
+  }
+};
+
+function searchAll(q) {
+  const results = [];
+  /* Pages */
+  const pages = ["dashboard", "academy", "training", "planner", "analytics", "matches", "tactics", "rules", "aiadvisor", "equipment", "library", "achievements", "profile"];
+  pages.forEach(p => {
+    if (p.includes(q)) results.push({ type: "page", label: p.charAt(0).toUpperCase() + p.slice(1), action: () => showPage(p), icon: "▦" });
+  });
+  /* Products */
+  PRODUCTS.forEach(pr => {
+    if (pr.name.toLowerCase().includes(q) || pr.brand.toLowerCase().includes(q)) {
+      results.push({ type: "product", label: pr.name, sub: pr.brand, action: () => openProduct(pr.id), icon: pr.cat === "blade" ? "🏓" : "◉" });
+    }
+  });
+  /* Notes */
+  Store.get("notes").forEach(n => {
+    if (n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q)) {
+      results.push({ type: "note", label: n.title, sub: n.body.slice(0, 40), action: () => showPage("library"), icon: "▤" });
+    }
+  });
+  /* Terms */
+  TERMS.forEach(t => {
+    if (t[0].toLowerCase().includes(q)) {
+      results.push({ type: "term", label: t[0], sub: t[1].slice(0, 50), action: () => showPage("library"), icon: "◈" });
+    }
+  });
+  return results.slice(0, 12);
+}
+
+/* ============================================================
+   COMMAND PALETTE
+   ============================================================ */
+const CMD_OVERLAY = $("cmdOverlay");
+const CMD_INPUT = $("cmdInput");
+const CMD_RESULTS = $("cmdResults");
+let cmdActiveIndex = 0;
+let cmdCurrentResults = [];
+
+function openCmdPalette() {
+  CMD_OVERLAY.classList.add("open");
+  CMD_INPUT.value = "";
+  CMD_INPUT.focus();
+  renderCmdResults("");
+}
+function closeCmdPalette() { CMD_OVERLAY.classList.remove("open"); }
+
+function openCmdPaletteWithResults(results) {
+  cmdCurrentResults = results;
+  CMD_OVERLAY.classList.add("open");
+  renderCmdResultList(results);
+}
+
+function renderCmdResults(q) {
+  const query = q.toLowerCase().trim();
+  const commands = [
+    { label: "Overview", action: () => showPage("dashboard"), icon: "▦", sub: "Page" },
+    { label: "AI Racket Advisor", action: () => showPage("aiadvisor"), icon: "🤖", sub: "Page" },
+    { label: "Log Training Session", action: () => showPage("training"), icon: "◷", sub: "Action" },
+    { label: "Add Match", action: () => showPage("matches"), icon: "⚑", sub: "Action" },
+    { label: "Weekly Planner", action: () => showPage("planner"), icon: "▤", sub: "Page" },
+    { label: "Achievements", action: () => showPage("achievements"), icon: "🏆", sub: "Page" },
+    { label: "Analytics", action: () => showPage("analytics"), icon: "▥", sub: "Page" },
+    { label: "Equipment Studio", action: () => showPage("equipment"), icon: "◈", sub: "Page" },
+    { label: "Export Backup", action: exportData, icon: "⇩", sub: "Action" },
+    { label: "Toggle Theme", action: toggleTheme, icon: "◐", sub: "Action" }
+  ];
+  /* Merge dynamic search */
+  let results = query ? searchAll(query) : commands;
+  if (query) results = [...commands.filter(c => c.label.toLowerCase().includes(query)), ...results];
+  cmdCurrentResults = results.slice(0, 12);
+  renderCmdResultList(cmdCurrentResults);
+}
+
+function renderCmdResultList(list) {
+  if (!list.length) {
+    CMD_RESULTS.innerHTML = '<div class="empty">No results.</div>';
+    return;
+  }
+  cmdActiveIndex = 0;
+  CMD_RESULTS.innerHTML = list.map((r, i) => `
+    <div class="cmd-item ${i === 0 ? "active" : ""}" data-index="${i}">
+      <span style="font-size:15px">${r.icon || "•"}</span>
+      <span>${esc(r.label)}</span>
+      <small>${esc(r.sub || "")}</small>
+    </div>`).join("");
+  CMD_RESULTS.querySelectorAll(".cmd-item").forEach(el => {
+    el.onclick = () => {
+      const item = list[Number(el.dataset.index)];
+      if (item && item.action) item.action();
+      closeCmdPalette();
+    };
+  });
+}
+
+CMD_INPUT.oninput = e => renderCmdResults(e.target.value);
+CMD_INPUT.onkeydown = e => {
+  if (e.key === "ArrowDown") { e.preventDefault(); cmdActiveIndex = Math.min(cmdActiveIndex + 1, cmdCurrentResults.length - 1); updateCmdActive(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); cmdActiveIndex = Math.max(cmdActiveIndex - 1, 0); updateCmdActive(); }
+  else if (e.key === "Enter") {
+    e.preventDefault();
+    const item = cmdCurrentResults[cmdActiveIndex];
+    if (item && item.action) item.action();
+    closeCmdPalette();
+  } else if (e.key === "Escape") closeCmdPalette();
+};
+function updateCmdActive() {
+  CMD_RESULTS.querySelectorAll(".cmd-item").forEach((el, i) => el.classList.toggle("active", i === cmdActiveIndex));
+}
+CMD_OVERLAY.onclick = e => { if (e.target.id === "cmdOverlay") closeCmdPalette(); };
+
+/* Keyboard shortcut Cmd+K / Ctrl+K */
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+    e.preventDefault();
+    openCmdPalette();
+  }
+  if (e.key === "Escape") { closeCmdPalette(); closeModal(); }
+});
+
+/* ============================================================
+   FULL RENDER
+   ============================================================ */
+function fullRender() {
+  renderDashboard();
+  renderTraining();
+  renderMatches();
+  renderGear();
+  renderNotes();
+  renderTactics();
+  renderServes();
+  renderSaved();
+  renderCourses();
+  renderGlossary();
+  renderFlash();
+  renderQuiz();
+  updateTimer();
+  renderAnalytics();
+  renderAchievements();
+  renderPlanner();
+  renderCatalog();
+  fillProfile();
+  loadAISettings();
+  checkAchievements();
+}
+
+/* Listen to store changes */
+Store.on("change", () => {
+  /* selective re-render based on key */
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+(async function boot() {
+  await Store.init();
+  fullRender();
+  console.log("%cDANESH SPIN PRO v" + APP_VERSION + " ready", "color:#c4f16b;font-weight:bold;font-size:13px");
+})();
 </script>
 </body>
-</html>
+</html>                                                                                                                                                                                                                                           
