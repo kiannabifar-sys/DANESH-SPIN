@@ -3,94 +3,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101512">
+<meta name="theme-color" content="#0a0f0c">
 <title>DANESH SPIN PRO — Table Tennis Performance Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0d1210;--panel:#151d18;--panel2:#1b2620;--line:#28352d;
-  --text:#eef4ec;--muted:#8a978d;--accent:#c4f16b;--accent2:#a8d94e;
-  --danger:#f17c71;--blue:#8ab7f4;--gold:#e8c77a;--purple:#b79cff;
-  --radius:16px;--shadow:0 15px 45px rgba(0,0,0,.22);
-  --font:'DM Sans',sans-serif;--font-head:'Manrope',sans-serif;
+  --bg:#0a0f0c;
+  --bg2:#0d1410;
+  --panel:#131b16;
+  --panel2:#19231d;
+  --panel3:#1f2c24;
+  --line:#24322a;
+  --line2:#2e3f33;
+  --text:#f0f6ee;
+  --muted:#8a978d;
+  --accent:#c4f16b;
+  --accent2:#a8d94e;
+  --accent-glow:rgba(196,241,107,.18);
+  --danger:#f17c71;
+  --blue:#8ab7f4;
+  --gold:#e8c77a;
+  --purple:#b79cff;
+  --pink:#f4a8c8;
+  --radius:16px;
+  --radius-lg:20px;
+  --shadow:0 20px 60px rgba(0,0,0,.35);
+  --shadow-sm:0 8px 24px rgba(0,0,0,.18);
+  --font:'DM Sans',sans-serif;
+  --font-head:'Manrope',sans-serif;
+  --font-mono:'Space Grotesk',sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font);font-size:14px;line-height:1.5;
+  background-image:radial-gradient(circle at 20% 0%,rgba(196,241,107,.045),transparent 40%),
+                   radial-gradient(circle at 80% 100%,rgba(138,183,244,.035),transparent 40%);
+  background-attachment:fixed;
+}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 a{color:inherit;text-decoration:none}
 .app{min-height:100vh}
 
 /* SIDEBAR */
-.sidebar{width:250px;position:fixed;inset:0 auto 0 0;background:#101713;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;z-index:20;transition:transform .25s ease;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:12px;padding:0 8px 26px}
-.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#11180f;display:grid;place-items:center;font-weight:900;font-size:19px;letter-spacing:-1px}
+.sidebar{
+  width:255px;position:fixed;inset:0 auto 0 0;
+  background:linear-gradient(180deg,#0f1612,#0c120e);
+  border-right:1px solid var(--line);
+  padding:22px 14px;display:flex;flex-direction:column;
+  z-index:20;transition:transform .3s cubic-bezier(.4,0,.2,1);overflow-y:auto;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 24px}
+.brand-mark{
+  width:44px;height:44px;border-radius:13px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#0a1308;display:grid;place-items:center;
+  font-weight:900;font-size:20px;letter-spacing:-1px;
+  box-shadow:0 8px 22px var(--accent-glow);
+}
 .brand-name{font-family:var(--font-head);font-size:16px;font-weight:800;letter-spacing:1.2px}
 .brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px}
 .nav-label{font-size:10px;color:#5f6d63;letter-spacing:1.7px;font-weight:800;padding:16px 12px 8px;text-transform:uppercase}
-.nav{width:100%;color:#9aa79d;display:flex;align-items:center;gap:11px;text-align:left;padding:10px 12px;border-radius:10px;margin:2px 0;transition:.15s;font-size:13px;font-weight:600}
+.nav{
+  width:100%;color:#9aa79d;display:flex;align-items:center;gap:11px;
+  text-align:left;padding:10px 12px;border-radius:10px;margin:2px 0;
+  transition:.15s;font-size:13px;font-weight:600;
+  position:relative;
+}
 .nav:hover,.nav.active{background:#223026;color:var(--accent)}
-.nav .ico{width:19px;text-align:center;font-size:15px}
+.nav .ico{width:19px;text-align:center;font-size:15px;flex-shrink:0}
 .nav.active{box-shadow:inset 3px 0 var(--accent)}
+.nav-badge{
+  margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.5px;
+  background:var(--gold);color:#2a210e;padding:2px 7px;border-radius:20px;
+}
 .sidebar-bottom{margin-top:auto;padding-top:16px}
 .profile-mini{border-top:1px solid var(--line);padding:15px 4px 0;display:flex;align-items:center;gap:10px}
-.avatar{width:36px;height:36px;border-radius:50%;background:#344538;color:var(--accent);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,#344538,#25332a);
+  color:var(--accent);display:grid;place-items:center;
+  font-weight:800;flex-shrink:0;
+}
 .profile-name{font-size:12px;font-weight:700}
 .profile-role{font-size:10px;color:var(--muted);margin-top:2px}
 
 /* MAIN */
-.main{margin-left:250px;min-height:100vh}
-.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(13,18,16,.85);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.main{margin-left:255px;min-height:100vh}
+.topbar{
+  height:72px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;background:rgba(10,15,12,.85);
+  position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);
+}
 .breadcrumb{font-size:12px;color:var(--muted)}
 .breadcrumb strong{color:var(--text);font-weight:700}
 .top-actions{display:flex;align-items:center;gap:9px}
-.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;width:37px;height:37px;display:grid;place-items:center;transition:.15s}
-.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn{
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--text);border-radius:10px;
+  width:38px;height:38px;display:grid;place-items:center;
+  transition:.15s;font-size:14px;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
 .search-wrap{position:relative}
-.search-wrap input{width:200px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;outline:none;font-size:12px}
-.search-wrap input:focus{border-color:var(--accent)}
-.search-kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--muted);background:#1f2b23;padding:2px 6px;border-radius:5px;border:1px solid var(--line)}
+.search-wrap input{
+  width:210px;background:var(--panel);border:1px solid var(--line);
+  color:var(--text);padding:10px 12px;border-radius:10px;
+  outline:none;font-size:12px;padding-right:56px;
+}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.search-kbd{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  font-size:10px;color:var(--muted);background:#1f2b23;
+  padding:2px 6px;border-radius:5px;border:1px solid var(--line);
+  font-family:var(--font-mono);pointer-events:none;
+}
 .content{max-width:1500px;margin:auto;padding:28px 32px 60px}
-.page{display:none;animation:appear .3s ease}
+.page{display:none;animation:appear .35s ease}
 .page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.page-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;gap:15px;flex-wrap:wrap}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* HEADINGS */
+.page-heading{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:24px;gap:15px;flex-wrap:wrap;
+}
 .eyebrow{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:2px;text-transform:uppercase}
 h1{font-family:var(--font-head);font-size:28px;letter-spacing:-1px;margin:7px 0 5px}
 .subtitle{color:var(--muted);font-size:13px;line-height:1.6}
 
 /* BUTTONS */
-.btn{border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);padding:10px 14px;font-weight:700;font-size:12px;transition:.15s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
-.btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);color:#15200e;border-color:var(--accent)}
-.btn.primary:hover{background:#d2ff7e}
-.btn.danger{color:var(--danger)}
-.btn.ghost{background:transparent}
-.btn.sm{padding:6px 10px;font-size:11px}
+.btn{
+  border:1px solid var(--line2);border-radius:10px;
+  background:var(--panel2);color:var(--text);
+  padding:10px 15px;font-weight:700;font-size:12px;
+  transition:.15s;display:inline-flex;align-items:center;
+  gap:6px;justify-content:center;white-space:nowrap;
+}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#0a1308;border-color:transparent;
+  box-shadow:0 6px 20px var(--accent-glow);
+}
+.btn.primary:hover{box-shadow:0 10px 28px var(--accent-glow);transform:translateY(-2px)}
+.btn.danger{color:var(--danger);border-color:#3a2a27}
+.btn.danger:hover{border-color:var(--danger);background:#2a1e1c}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.ghost:hover{background:var(--panel2)}
+.btn.sm{padding:6px 11px;font-size:11px;border-radius:8px}
+.btn.lg{padding:13px 20px;font-size:13px}
 
-/* CARDS & GRID */
+/* GRID & CARDS */
 .grid{display:grid;gap:15px}
 .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card{
+  background:linear-gradient(135deg,var(--panel),var(--bg2));
+  border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;
+  box-shadow:var(--shadow-sm);
+  transition:.2s;
+}
+.card:hover{border-color:var(--line2)}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
 .stat-label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.stat-icon{width:32px;height:32px;border-radius:9px;background:#29362c;display:grid;place-items:center;font-size:14px}
+.stat-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,#29362c,#1e2a23);
+  display:grid;place-items:center;font-size:15px;
+}
 .stat-value{font-family:var(--font-head);font-size:28px;font-weight:800;margin:12px 0 4px;letter-spacing:-1px}
 .stat-foot{font-size:10px;color:var(--muted)}
 .positive{color:var(--accent)}
 .negative{color:var(--danger)}
 
 /* HERO */
-.hero{min-height:210px;position:relative;overflow:hidden;background:linear-gradient(110deg,#26392b,#18251d 60%,#1d2b22);border:1px solid #394a39;border-radius:var(--radius);padding:26px;display:flex;align-items:center;margin-bottom:16px}
-.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid rgba(196,241,107,.14);right:6%;top:-90px;box-shadow:0 0 0 30px rgba(196,241,107,.025),0 0 0 65px rgba(196,241,107,.02)}
-.hero-content{max-width:520px;position:relative;z-index:1}
+.hero{
+  min-height:220px;position:relative;overflow:hidden;
+  background:linear-gradient(110deg,#1e3327,#0f1c15 55%,#182518);
+  border:1px solid #2c4232;border-radius:var(--radius-lg);
+  padding:28px;display:flex;align-items:center;margin-bottom:18px;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+.hero:before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 20%,rgba(196,241,107,.12),transparent 50%);
+  pointer-events:none;
+}
+.hero:after{
+  content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+  border:1px solid rgba(196,241,107,.13);right:5%;top:-100px;
+  box-shadow:0 0 0 32px rgba(196,241,107,.022),0 0 0 70px rgba(196,241,107,.018);
+}
+.hero-content{max-width:540px;position:relative;z-index:1}
 .hero-tag{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:800}
-.hero h2{font-family:var(--font-head);font-size:26px;line-height:1.25;margin:12px 0 8px;max-width:420px}
-.hero p{color:#b3c0b4;line-height:1.7;font-size:12px;max-width:440px;margin:0 0 12px}
-.hero-art{position:absolute;right:10%;font-size:100px;opacity:.2;transform:rotate(-15deg)}
+.hero h2{font-family:var(--font-head);font-size:27px;line-height:1.25;margin:12px 0 8px;max-width:430px;letter-spacing:-.5px}
+.hero p{color:#b3c0b4;line-height:1.7;font-size:12px;max-width:450px;margin:0 0 14px}
+.hero-art{position:absolute;right:10%;font-size:100px;opacity:.22;transform:rotate(-15deg)}
 
 /* SECTION TITLE */
 .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -98,13 +214,17 @@ h1{font-family:var(--font-head);font-size:28px;letter-spacing:-1px;margin:7px 0 
 .section-title span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:700}
 
 /* PROGRESS */
-.progress-line{height:6px;background:#2b372e;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress-line span{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:20px;transition:width .4s ease}
+.progress-line{height:6px;background:#1e2b24;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-line span{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:20px;transition:width .5s cubic-bezier(.4,0,.2,1)}
 
 /* ACTIVITY */
 .activity-list{display:flex;flex-direction:column;gap:12px}
 .activity{display:flex;align-items:center;gap:11px}
-.activity-icon{width:35px;height:35px;border-radius:10px;background:#27342b;display:grid;place-items:center;flex-shrink:0;font-size:14px}
+.activity-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,#29362c,#1e2a23);
+  display:grid;place-items:center;flex-shrink:0;font-size:14px;
+}
 .activity-info{flex:1;min-width:0}
 .activity-info b{font-size:12px;display:block}
 .activity-info small{color:var(--muted);font-size:10px}
@@ -112,9 +232,13 @@ h1{font-family:var(--font-head);font-size:28px;letter-spacing:-1px;margin:7px 0 
 
 /* COURSE */
 .course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.course-card{transition:.18s;cursor:pointer}
-.course-card:hover{transform:translateY(-3px);border-color:#627b4c}
-.course-cover{height:105px;border-radius:11px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:42px;position:relative;overflow:hidden}
+.course-card{transition:.2s;cursor:pointer;padding:16px}
+.course-card:hover{transform:translateY(-4px);border-color:#4d6b3d;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.course-cover{
+  height:105px;border-radius:12px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:44px;position:relative;overflow:hidden;
+}
 .cover-a{background:linear-gradient(135deg,#2a4934,#18271e)}
 .cover-b{background:linear-gradient(135deg,#3c3c30,#22271d)}
 .cover-c{background:linear-gradient(135deg,#273b4b,#1b252c)}
@@ -122,117 +246,293 @@ h1{font-family:var(--font-head);font-size:28px;letter-spacing:-1px;margin:7px 0 
 .cover-e{background:linear-gradient(135deg,#39314a,#231f2c)}
 .cover-f{background:linear-gradient(135deg,#34433c,#202c25)}
 .course-card h3{font-size:14px;margin:0 0 6px}
-.course-card p{font-size:11px;color:var(--muted);line-height:1.6;min-height:34px}
+.course-card p{font-size:11px;color:var(--muted);line-height:1.6;min-height:34px;margin:0}
 
 /* FORM */
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .field label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
-.field input,.field select,.field textarea{width:100%;background:#0f1612;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 12px;outline:none;font-size:13px;transition:.15s}
-.field textarea{min-height:80px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(196,241,107,.08)}
+.field input,.field select,.field textarea{
+  width:100%;background:#0c130f;border:1px solid var(--line2);
+  border-radius:10px;color:var(--text);padding:11px 13px;
+  outline:none;font-size:13px;transition:.15s;
+}
+.field textarea{min-height:82px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);
+}
 .field-row{display:flex;gap:10px;align-items:flex-end}
 
 /* TABLE */
-.table-wrap{overflow-x:auto}
+.table-wrap{overflow-x:auto;border-radius:12px}
 table{width:100%;border-collapse:collapse;min-width:500px}
 th{text-align:left;font-size:10px;color:var(--muted);font-weight:700;padding:11px 10px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.5px}
 td{font-size:11px;padding:12px 10px;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:0}
-.pill{padding:4px 9px;border-radius:20px;background:#2b3a2d;color:var(--accent);font-size:9px;font-weight:800;letter-spacing:.5px}
+tr:hover td{background:rgba(196,241,107,.02)}
+.pill{
+  padding:4px 9px;border-radius:20px;background:#2b3a2d;
+  color:var(--accent);font-size:9px;font-weight:800;
+  letter-spacing:.5px;display:inline-block;
+}
 .pill.warn{background:#3a2926;color:var(--danger)}
 .pill.gold{background:#3a3427;color:var(--gold)}
 .pill.blue{background:#253443;color:var(--blue)}
+.pill.purple{background:#2c2540;color:var(--purple)}
 
 /* CHART */
 .bar-chart{height:150px;display:flex;align-items:flex-end;gap:10px;padding-top:18px}
-.bar{flex:1;background:#344536;border-radius:6px 6px 0 0;position:relative;min-width:12px;transition:height .3s}
-.bar.active{background:var(--accent)}
+.bar{flex:1;background:linear-gradient(180deg,#344536,#243327);border-radius:6px 6px 0 0;position:relative;min-width:12px;transition:height .3s}
+.bar.active{background:linear-gradient(180deg,var(--accent),var(--accent2))}
 .bar small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
-.bar span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
+.bar span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);font-weight:700}
 
 /* TIMER */
-.timer-display{font-family:var(--font-head);font-size:60px;font-weight:800;text-align:center;letter-spacing:2px;margin:24px 0}
+.timer-display{font-family:var(--font-mono);font-size:62px;font-weight:700;text-align:center;letter-spacing:3px;margin:24px 0;color:var(--accent)}
 .timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .timer-presets{display:flex;justify-content:center;gap:7px;margin-top:14px;flex-wrap:wrap}
 
 /* QUIZ */
-.quiz-option{display:block;width:100%;text-align:left;padding:12px;margin:7px 0;background:#0f1612;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:13px;transition:.15s}
-.quiz-option:hover{border-color:var(--accent)}
-.quiz-option.correct{border-color:var(--accent);background:#263a28}
-.quiz-option.wrong{border-color:var(--danger);background:#392725}
+.quiz-option{
+  display:block;width:100%;text-align:left;padding:12px 14px;margin:7px 0;
+  background:#0c130f;border:1px solid var(--line2);border-radius:10px;
+  color:var(--text);font-size:13px;transition:.15s;
+}
+.quiz-option:hover{border-color:var(--accent);transform:translateX(2px)}
+.quiz-option.correct{border-color:var(--accent);background:linear-gradient(135deg,#263a28,#1a2b1e)}
+.quiz-option.wrong{border-color:var(--danger);background:linear-gradient(135deg,#392725,#2a1c1a)}
 
 /* FLASHCARD */
-.flashcard{min-height:180px;display:grid;place-items:center;text-align:center;border-radius:14px;background:linear-gradient(140deg,#293a2d,#18221b);border:1px solid #40513d;padding:24px;cursor:pointer;transition:.2s}
-.flashcard:hover{border-color:var(--accent)}
-.flashcard strong{font-size:22px;font-family:var(--font-head)}
+.flashcard{
+  min-height:180px;display:grid;place-items:center;text-align:center;
+  border-radius:14px;background:linear-gradient(140deg,#293a2d,#18221b);
+  border:1px solid #40513d;padding:24px;cursor:pointer;transition:.2s;
+}
+.flashcard:hover{border-color:var(--accent);transform:scale(1.01)}
+.flashcard strong{font-size:22px;font-family:var(--font-head);display:block}
 .flashcard small{color:var(--muted);margin-top:10px;display:block;font-size:12px;line-height:1.6}
 
 /* COURT */
 .court{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;background:#315d4b;padding:12px;border-radius:12px;max-width:480px}
 .court button{aspect-ratio:1.2;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07);border-radius:4px;color:white;font-size:11px;transition:.15s}
+.court button:hover{background:rgba(255,255,255,.18)}
 .court button.selected{background:var(--accent);color:#15200e;font-weight:800}
 
 /* TOAST */
-.toast{position:fixed;right:22px;bottom:22px;background:#26372b;color:var(--text);padding:13px 17px;border:1px solid #536d45;border-radius:11px;box-shadow:var(--shadow);z-index:200;opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none;font-size:12px;max-width:320px}
+.toast{
+  position:fixed;right:22px;bottom:22px;
+  background:linear-gradient(135deg,#26372b,#1c2820);
+  color:var(--text);padding:13px 17px;
+  border:1px solid #536d45;border-radius:12px;
+  box-shadow:var(--shadow);z-index:200;
+  opacity:0;transform:translateY(15px);transition:.25s;
+  pointer-events:none;font-size:12px;max-width:340px;font-weight:500;
+}
 .toast.show{opacity:1;transform:translateY(0)}
-.toast.error{background:#3a2624;border-color:#7a443e}
+.toast.error{background:linear-gradient(135deg,#3a2624,#2a1c1a);border-color:#7a443e}
 
 /* MODAL */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:150;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
-.modal-overlay.open{display:flex}
-.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto;padding:24px;box-shadow:0 25px 80px rgba(0,0,0,.5)}
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:150;
+  display:none;align-items:center;justify-content:center;
+  padding:20px;backdrop-filter:blur(6px);
+}
+.modal-overlay.open{display:flex;animation:fadeIn .2s}
+.modal{
+  background:linear-gradient(135deg,var(--panel),var(--bg2));
+  border:1px solid var(--line2);border-radius:var(--radius-lg);
+  max-width:620px;width:100%;max-height:85vh;
+  overflow-y:auto;padding:26px;
+  box-shadow:0 30px 90px rgba(0,0,0,.6);
+  animation:slideUp .25s cubic-bezier(.4,0,.2,1);
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.modal-head h3{margin:0;font-family:var(--font-head);font-size:18px}
+.modal-head h3{margin:0;font-family:var(--font-head);font-size:19px}
 
 /* COMMAND PALETTE */
-.cmd-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;display:none;align-items:flex-start;justify-content:center;padding:12vh 20px 20px;backdrop-filter:blur(6px)}
-.cmd-overlay.open{display:flex}
-.cmd-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;box-shadow:0 25px 80px rgba(0,0,0,.6);overflow:hidden}
-.cmd-input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:15px;outline:none}
-.cmd-results{max-height:380px;overflow-y:auto;padding:6px}
-.cmd-item{padding:10px 14px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px}
+.cmd-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:300;
+  display:none;align-items:flex-start;justify-content:center;
+  padding:12vh 20px 20px;backdrop-filter:blur(8px);
+}
+.cmd-overlay.open{display:flex;animation:fadeIn .2s}
+.cmd-box{
+  background:linear-gradient(135deg,var(--panel),var(--bg2));
+  border:1px solid var(--line2);border-radius:14px;
+  max-width:580px;width:100%;
+  box-shadow:0 30px 90px rgba(0,0,0,.7);
+  overflow:hidden;
+}
+.cmd-input{
+  width:100%;background:transparent;border:0;
+  border-bottom:1px solid var(--line);
+  padding:16px 20px;font-size:15px;outline:none;
+}
+.cmd-results{max-height:400px;overflow-y:auto;padding:6px}
+.cmd-item{
+  padding:11px 15px;border-radius:9px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;font-size:13px;
+  transition:.1s;
+}
 .cmd-item:hover,.cmd-item.active{background:#223026;color:var(--accent)}
 .cmd-item small{color:var(--muted);font-size:10px;margin-left:auto}
 
 /* EMPTY */
 .empty{text-align:center;padding:26px;color:var(--muted);font-size:12px}
-.footer{text-align:center;color:#5f6b62;font-size:10px;padding:30px 0 0}
+.footer{text-align:center;color:#5f6b62;font-size:10px;padding:30px 0 0;letter-spacing:.5px}
+
+/* PRODUCT CATALOG */
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.product-card{
+  background:linear-gradient(135deg,var(--panel),var(--bg2));
+  border:1px solid var(--line);border-radius:12px;
+  padding:14px;cursor:pointer;transition:.2s;position:relative;overflow:hidden;
+}
+.product-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 15px 40px rgba(0,0,0,.3)}
+.product-card:hover .product-price{color:var(--accent2)}
+.product-price{color:var(--accent);font-weight:800;font-size:13px;margin-top:8px;transition:.15s;font-family:var(--font-mono)}
+.product-stats{display:flex;gap:8px;margin-top:6px;font-size:10px;color:var(--muted)}
+
+/* SHOP COMING SOON */
+.shop-hero{
+  position:relative;min-height:520px;border-radius:var(--radius-lg);
+  background:linear-gradient(135deg,#14241b 0%,#0a1510 40%,#182a1e 100%);
+  border:1px solid var(--line2);padding:50px 40px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.4);
+}
+.shop-hero:before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(196,241,107,.15),transparent 45%),
+    radial-gradient(circle at 80% 70%,rgba(138,183,244,.1),transparent 45%);
+  pointer-events:none;
+}
+.shop-hero:after{
+  content:"";position:absolute;width:600px;height:600px;border-radius:50%;
+  border:1px solid rgba(196,241,107,.08);top:-200px;right:-200px;
+  box-shadow:0 0 0 60px rgba(196,241,107,.02),0 0 0 120px rgba(196,241,107,.015);
+  pointer-events:none;
+}
+.shop-content{position:relative;z-index:1;max-width:600px}
+.shop-badge{
+  display:inline-block;padding:6px 14px;border-radius:20px;
+  background:rgba(232,199,122,.15);color:var(--gold);
+  font-size:11px;font-weight:800;letter-spacing:2px;
+  border:1px solid rgba(232,199,122,.3);margin-bottom:20px;
+}
+.shop-title{
+  font-family:var(--font-head);font-size:56px;font-weight:800;
+  letter-spacing:-2px;line-height:1.05;margin:0 0 16px;
+  background:linear-gradient(135deg,#fff,var(--accent) 60%,#7fb83a);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shimmer 4s ease-in-out infinite;
+  background-size:200% 200%;
+}
+@keyframes shimmer{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+.shop-subtitle{
+  font-size:15px;color:#b3c0b4;line-height:1.7;margin:0 0 30px;
+  max-width:460px;margin-left:auto;margin-right:auto;
+}
+.shop-features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  margin-top:20px;max-width:560px;width:100%;
+}
+.shop-feature{
+  background:rgba(255,255,255,.03);border:1px solid var(--line2);
+  border-radius:12px;padding:16px 12px;text-align:center;
+  transition:.2s;backdrop-filter:blur(10px);
+}
+.shop-feature:hover{border-color:var(--accent);transform:translateY(-3px);background:rgba(196,241,107,.05)}
+.shop-feature-icon{font-size:26px;margin-bottom:8px}
+.shop-feature-title{font-size:12px;font-weight:800;color:var(--text);margin-bottom:4px}
+.shop-feature-desc{font-size:10px;color:var(--muted);line-height:1.5}
+.shop-notify{
+  margin-top:34px;display:flex;gap:8px;max-width:400px;width:100%;
+  position:relative;z-index:1;
+}
+.shop-notify input{
+  flex:1;background:rgba(0,0,0,.4);border:1px solid var(--line2);
+  border-radius:10px;padding:12px 14px;color:var(--text);
+  outline:none;font-size:13px;
+}
+.shop-notify input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.shop-notify button{
+  padding:12px 20px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#0a1308;font-weight:800;font-size:12px;
+  border:0;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.shop-notify button:hover{transform:translateY(-2px);box-shadow:0 10px 25px var(--accent-glow)}
 
 /* LIGHT THEME */
-.light{--bg:#eef1ea;--panel:#fff;--panel2:#f4f6f1;--line:#dbe1d7;--text:#1c2820;--muted:#6f7d72;--shadow:0 10px 30px rgba(20,40,20,.05)}
-.light .sidebar{background:#f8faf6}
+.light{
+  --bg:#eef1ea;--bg2:#f4f6f1;--panel:#fff;--panel2:#f4f6f1;--panel3:#e9ede5;
+  --line:#dbe1d7;--line2:#c9d2c3;--text:#1c2820;--muted:#6f7d72;
+  --shadow:0 10px 30px rgba(20,40,20,.05);--shadow-sm:0 4px 14px rgba(20,40,20,.04);
+}
+.light body{background-image:none}
+.light .sidebar{background:linear-gradient(180deg,#f8faf6,#f2f5ef)}
 .light .topbar{background:rgba(238,241,234,.9)}
 .light .field input,.light .field select,.light .field textarea,.light .quiz-option{background:#f7f9f5;color:var(--text)}
-.light .hero{color:white}
+.light .hero{background:linear-gradient(110deg,#2c4433,#18271e 55%,#223022);color:white}
 .light .hero p{color:#d2dfd3}
 .light .nav{color:#657268}
-.light .nav.active,.light .nav:hover{color:#40552c}
+.light .nav.active,.light .nav:hover{color:#40552c;background:#e4ecdd}
 .light .stat-icon,.light .activity-icon{background:#eaf0e4}
 .light .progress-line{background:#e3e9df}
 .light .flashcard{color:white}
 .light .cmd-box,.light .modal{background:#fff}
+.light .product-card{background:linear-gradient(135deg,#fff,#f7f9f5)}
+.light .shop-hero{background:linear-gradient(135deg,#dbe8d4,#eef4ea 40%,#d4e2cc)}
+.light .shop-title{background:linear-gradient(135deg,#1c2820,#4a6b2e 60%,#7fb83a);-webkit-background-clip:text;background-clip:text}
+.light .shop-feature{background:rgba(0,0,0,.03);border-color:#c9d2c3}
+.light .shop-feature:hover{background:rgba(196,241,107,.15)}
 
 /* RESPONSIVE */
 .mobile-menu{display:none}
-@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.course-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
+@media(max-width:1100px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .course-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  .shop-features{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:760px){
-  .sidebar{transform:translateX(-100%);width:260px}
+  .sidebar{transform:translateX(-100%);width:265px}
   .sidebar.open{transform:translateX(0);box-shadow:20px 0 60px #0008}
   .main{margin-left:0}
   .topbar{padding:0 14px;height:62px}
   .content{padding:20px 14px 45px}
   .mobile-menu{display:grid}
-  .search-wrap input{width:120px}
-  .dashboard-grid,.two-col{grid-template-columns:1fr}
+  .search-wrap input{width:120px;padding-right:12px}
+  .search-kbd{display:none}
+  .two-col{grid-template-columns:1fr}
   .three-col{grid-template-columns:1fr 1fr}
   .course-grid{grid-template-columns:1fr}
   .page-heading{flex-direction:column;align-items:flex-start}
   h1{font-size:24px}
   .hero h2{font-size:22px}
   .hero-art{right:0;font-size:70px}
+  .shop-title{font-size:38px;letter-spacing:-1px}
+  .shop-hero{padding:34px 20px;min-height:460px}
+  .shop-features{grid-template-columns:1fr;max-width:320px}
+  .shop-notify{flex-direction:column}
 }
-@media(max-width:430px){.stats{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.stat-value{font-size:22px}.search-wrap{display:none}.form-grid{grid-template-columns:1fr}}
+@media(max-width:430px){
+  .stats{grid-template-columns:1fr 1fr;gap:9px}
+  .card{padding:13px}
+  .stat-value{font-size:22px}
+  .search-wrap{display:none}
+  .form-grid{grid-template-columns:1fr}
+  .shop-title{font-size:30px}
+}
 </style>
 </head>
 <body>
@@ -245,20 +545,22 @@ tr:last-child td{border-bottom:0}
   <div class="nav-label">Workspace</div>
   <button class="nav active" data-page="dashboard"><span class="ico">▦</span> Overview</button>
   <button class="nav" data-page="academy"><span class="ico">◫</span> Academy</button>
-  <button class="nav" data-page="training"><span class="ico">◷</span> Training Center</button>
-  <button class="nav" data-page="planner"><span class="ico">▤</span> Weekly Planner</button>
+  <button class="nav" data-page="training"><span class="ico">◷</span> Training</button>
+  <button class="nav" data-page="planner"><span class="ico">▤</span> Planner</button>
   <button class="nav" data-page="analytics"><span class="ico">▥</span> Analytics</button>
   <div class="nav-label">Competition</div>
-  <button class="nav" data-page="matches"><span class="ico">⚑</span> Match Center</button>
+  <button class="nav" data-page="matches"><span class="ico">⚑</span> Matches</button>
   <button class="nav" data-page="tactics"><span class="ico">⌖</span> Tactics Lab</button>
-  <button class="nav" data-page="rules"><span class="ico">◎</span> Rules & Strategy</button>
+  <button class="nav" data-page="rules"><span class="ico">◎</span> Rules</button>
   <div class="nav-label">Smart Tools</div>
-  <button class="nav" data-page="aiadvisor"><span class="ico">🤖</span> Racket AI Advisor</button>
-  <button class="nav" data-page="equipment"><span class="ico">◈</span> Equipment Studio</button>
-  <button class="nav" data-page="library"><span class="ico">▤</span> Knowledge Library</button>
+  <button class="nav" data-page="aiadvisor"><span class="ico">🤖</span> Racket AI</button>
+  <button class="nav" data-page="equipment"><span class="ico">◈</span> Equipment</button>
+  <button class="nav" data-page="library"><span class="ico">▤</span> Library</button>
+  <div class="nav-label">Store</div>
+  <button class="nav" data-page="shop"><span class="ico">🛍</span> Shop <span class="nav-badge">SOON</span></button>
   <div class="nav-label">Personal</div>
   <button class="nav" data-page="achievements"><span class="ico">🏆</span> Achievements</button>
-  <button class="nav" data-page="profile"><span class="ico">◉</span> My Profile</button>
+  <button class="nav" data-page="profile"><span class="ico">◉</span> Profile</button>
   <div class="sidebar-bottom">
     <button class="nav" id="themeBtn"><span class="ico">◐</span> Appearance</button>
     <button class="nav" id="exportBtn"><span class="ico">⇩</span> Export Data</button>
@@ -277,20 +579,19 @@ tr:last-child td{border-bottom:0}
   </div>
   <div class="top-actions">
     <div class="search-wrap">
-      <input id="globalSearch" placeholder="Search or press ⌘K" aria-label="Search">
+      <input id="globalSearch" placeholder="Search..." aria-label="Search">
       <span class="search-kbd">⌘K</span>
     </div>
-    <button class="icon-btn" id="quickTheme" title="Appearance" aria-label="Appearance">◐</button>
-    <button class="icon-btn" id="quickProfile" title="Profile" aria-label="Profile">◉</button>
+    <button class="icon-btn" id="quickTheme" title="Appearance">◐</button>
+    <button class="icon-btn" id="quickProfile" title="Profile">◉</button>
   </div>
 </header>
 
 <div class="content">
 
-<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
   <div class="page-heading">
-    <div><div class="eyebrow">Performance Overview</div><h1>Good to see you, <span id="welcomeName">Athlete</span>.</h1><div class="subtitle">Your training environment. Your progress. Your next level.</div></div>
+    <div><div class="eyebrow">Performance Overview</div><h1>Welcome back, <span id="welcomeName">Athlete</span>.</h1><div class="subtitle">Your training environment. Your progress. Your next level.</div></div>
     <button class="btn primary" onclick="showPage('training')">＋ Log Session</button>
   </div>
   <div class="hero">
@@ -308,25 +609,25 @@ tr:last-child td{border-bottom:0}
     <div class="card"><div class="stat-top"><span class="stat-label">Matches</span><span class="stat-icon">⚑</span></div><div class="stat-value" id="statMatches">0</div><div class="stat-foot">Tracked match records</div></div>
     <div class="card"><div class="stat-top"><span class="stat-label">Win Rate</span><span class="stat-icon">↗</span></div><div class="stat-value" id="statWin">—</div><div class="stat-foot">Based on match records</div></div>
   </div>
-  <div class="grid dashboard-grid two-col" style="grid-template-columns:1.6fr 1fr">
+  <div class="grid two-col" style="grid-template-columns:1.6fr 1fr;margin-bottom:15px">
     <div class="card">
       <div class="section-title"><h3>Weekly Training Target</h3><span id="weeklyLabel">0 / 5 sessions</span></div>
       <div style="display:flex;align-items:center;gap:18px">
-        <div style="flex:1"><div style="font-size:22px;font-weight:800" id="weeklyPercent">0%</div><div class="muted" style="font-size:11px;color:var(--muted)">Weekly completion</div><div class="progress-line"><span id="weeklyBar" style="width:0%"></span></div><div style="font-size:10px;color:var(--muted)">Target: 5 sessions per week</div></div>
+        <div style="flex:1"><div style="font-size:22px;font-weight:800" id="weeklyPercent">0%</div><div style="font-size:11px;color:var(--muted)">Weekly completion</div><div class="progress-line"><span id="weeklyBar" style="width:0%"></span></div><div style="font-size:10px;color:var(--muted)">Target: 5 sessions per week</div></div>
         <div style="font-size:46px">🎯</div>
       </div>
     </div>
     <div class="card">
       <div class="section-title"><h3>Quick Access</h3><span>Tools</span></div>
-      <div class="grid two-col" style="gap:8px">
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">
         <button class="btn sm" onclick="showPage('training')">◷ Timer</button>
-        <button class="btn sm" onclick="showPage('matches')">⚑ New Match</button>
+        <button class="btn sm" onclick="showPage('matches')">⚑ Match</button>
         <button class="btn sm" onclick="showPage('tactics')">⌖ Tactics</button>
-        <button class="btn sm" onclick="showPage('aiadvisor')">🤖 AI Advisor</button>
+        <button class="btn sm" onclick="showPage('aiadvisor')">🤖 AI</button>
       </div>
     </div>
   </div>
-  <div class="grid two-col" style="margin-top:15px">
+  <div class="grid two-col">
     <div class="card">
       <div class="section-title"><h3>Recent Activity</h3><span>Your Log</span></div>
       <div id="recentActivity" class="activity-list"><div class="empty">Your activity will appear here.</div></div>
@@ -338,7 +639,6 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- ACADEMY -->
 <section class="page" id="academy">
   <div class="page-heading"><div><div class="eyebrow">Education & Development</div><h1>Table Tennis Academy</h1><div class="subtitle">Structured learning paths for every part of your game.</div></div><span class="pill">6 PATHS</span></div>
   <div class="grid course-grid" id="courseGrid"></div>
@@ -348,7 +648,6 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- TRAINING -->
 <section class="page" id="training">
   <div class="page-heading"><div><div class="eyebrow">Practice Management</div><h1>Training Center</h1><div class="subtitle">Plan sessions, track consistency and make every practice count.</div></div></div>
   <div class="grid two-col">
@@ -373,7 +672,7 @@ tr:last-child td{border-bottom:0}
     <div class="card">
       <div class="section-title"><h3>Random Drill Generator</h3><span>Quick Practice</span></div>
       <div style="font-size:17px;font-weight:800;margin:18px 0 10px" id="drillName">Ready for a new challenge?</div>
-      <p style="color:var(--muted);line-height:1.7;font-size:12px;margin:0 0 14px" id="drillDesc">Generate a practice drill based on common table-tennis training methods.</p>
+      <p style="color:var(--muted);line-height:1.7;font-size:12px;margin:0 0 14px" id="drillDesc">Generate a practice drill.</p>
       <button class="btn primary" id="newDrill">Generate Drill ↻</button>
     </div>
     <div class="card">
@@ -392,11 +691,10 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- PLANNER -->
 <section class="page" id="planner">
   <div class="page-heading"><div><div class="eyebrow">Training Planner</div><h1>Weekly Plan</h1><div class="subtitle">Plan your week, build routines and stay consistent.</div></div></div>
   <div class="card">
-    <div class="section-title"><h3>Weekly Grid</h3><span>Click to add</span></div>
+    <div class="section-title"><h3>Weekly Grid</h3><span>Click + Add</span></div>
     <div id="plannerGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px"></div>
   </div>
   <div class="card" style="margin-top:15px">
@@ -407,7 +705,6 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- ANALYTICS -->
 <section class="page" id="analytics">
   <div class="page-heading"><div><div class="eyebrow">Data & Insights</div><h1>Performance Analytics</h1><div class="subtitle">Understand your development through your own recorded data.</div></div></div>
   <div class="grid stats">
@@ -421,12 +718,11 @@ tr:last-child td{border-bottom:0}
     <div class="card"><div class="section-title"><h3>Match Summary</h3><span>Win/Loss</span></div><div id="matchSummary" style="font-size:13px;line-height:2.2">No match data yet.</div></div>
   </div>
   <div class="card" style="margin-top:15px">
-    <div class="section-title"><h3>Streak & Achievement</h3><span>Momentum</span></div>
+    <div class="section-title"><h3>Streak & Momentum</h3><span>Progress</span></div>
     <div id="streakDisplay" style="font-size:13px;line-height:2"></div>
   </div>
 </section>
 
-<!-- MATCHES -->
 <section class="page" id="matches">
   <div class="page-heading"><div><div class="eyebrow">Competition</div><h1>Match Center</h1><div class="subtitle">Record results and build a personal competition history.</div></div></div>
   <div class="grid two-col">
@@ -456,7 +752,6 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- TACTICS -->
 <section class="page" id="tactics">
   <div class="page-heading"><div><div class="eyebrow">Tactical Development</div><h1>Tactics Lab</h1><div class="subtitle">Explore court positioning and plan tactical patterns.</div></div></div>
   <div class="grid two-col">
@@ -480,7 +775,7 @@ tr:last-child td{border-bottom:0}
   </div>
   <div class="card" style="margin-top:15px">
     <div class="section-title"><h3>Serve Planner</h3><span>Service</span></div>
-    <div class="grid three-col">
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px">
       <div class="field"><label>Spin</label><select id="serveSpin"><option>Backspin</option><option>Topspin</option><option>Sidespin</option><option>No-spin</option><option>Mixed</option></select></div>
       <div class="field"><label>Placement</label><select id="servePlace"><option>Short to forehand</option><option>Short to backhand</option><option>Long to backhand</option><option>Long to forehand</option><option>Wide to body</option></select></div>
       <div class="field"><label>Goal</label><select id="serveGoal"><option>Force weak return</option><option>Limit options</option><option>Create opening</option><option>Take initiative</option></select></div>
@@ -490,7 +785,6 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- RULES -->
 <section class="page" id="rules">
   <div class="page-heading"><div><div class="eyebrow">Game Knowledge</div><h1>Rules & Strategy</h1><div class="subtitle">A practical reference for competitive table tennis.</div></div></div>
   <div class="grid two-col">
@@ -504,7 +798,7 @@ tr:last-child td{border-bottom:0}
   <div class="card" style="margin-top:15px">
     <div class="section-title"><h3>Knowledge Check</h3><span>Quiz</span></div>
     <div id="quizArea">
-      <div style="color:var(--muted);font-size:11px;margin-bottom:12px" id="quizProgress">QUESTION 1 OF 5</div>
+      <div style="color:var(--muted);font-size:11px;margin-bottom:12px" id="quizProgress">QUESTION 1 OF 7</div>
       <h3 id="quizQuestion">How many points to win a game?</h3>
       <div id="quizOptions"></div>
       <div id="quizFeedback" style="color:var(--muted);font-size:11px;margin:12px 0"></div>
@@ -513,19 +807,20 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- AI ADVISOR -->
 <section class="page" id="aiadvisor">
-  <div class="page-heading"><div><div class="eyebrow">Smart Recommendation Engine</div><h1>Racket AI Advisor</h1><div class="subtitle">Personalized blade & rubber recommendations based on your playing style, level, and budget.</div></div><span class="pill blue">AI POWERED</span></div>
+  <div class="page-heading"><div><div class="eyebrow">Smart Recommendation Engine</div><h1>Racket AI Advisor</h1><div class="subtitle">Deep compatibility analysis across 50+ products. Personalized to your exact playing profile.</div></div><span class="pill blue">AI v2.0</span></div>
   <div class="grid two-col">
     <div class="card">
       <div class="section-title"><h3>Your Profile</h3><span>Inputs</span></div>
       <div class="field"><label>Playing Style</label><select id="aiStyle"><option value="offensive">Offensive / Close-to-table attacker</option><option value="looper">Two-wing looper</option><option value="allround">All-round player</option><option value="defensive">Defensive / Chopper</option><option value="counter">Counter-attacker</option></select></div>
       <div class="field"><label>Level</label><select id="aiLevel"><option value="beginner">Beginner (0-2 years)</option><option value="intermediate">Intermediate (2-5 years)</option><option value="advanced">Advanced (5-10 years)</option><option value="pro">Competitive / Pro</option></select></div>
-      <div class="field"><label>Priority</label><select id="aiPriority"><option value="control">Control & Consistency</option><option value="speed">Speed & Power</option><option value="spin">Spin Generation</option><option value="balance">Balanced</option><option value="durability">Durability & Longevity</option></select></div>
-      <div class="field"><label>Budget (USD)</label><select id="aiBudget"><option value="low">Under $100</option><option value="mid">$100 - $200</option><option value="high">$200 - $350</option><option value="premium">$350+</option></select></div>
-      <div class="field"><label>Dominant Hand</label><select id="aiHand"><option>Right</option><option>Left</option></select></div>
-      <div class="field"><label>Grip Preference</label><select id="aiGrip"><option>Shakehand</option><option>Penhold</option></select></div>
-      <button class="btn primary" id="generateRec" style="width:100%;margin-top:6px">🤖 Generate Recommendation</button>
+      <div class="field"><label>Priority</label><select id="aiPriority"><option value="control">Control & Consistency</option><option value="speed">Speed & Power</option><option value="spin">Spin Generation</option><option value="balance">Balanced Performance</option><option value="durability">Durability & Value</option></select></div>
+      <div class="field"><label>Budget Range</label><select id="aiBudget"><option value="low">Under $100 (Entry)</option><option value="mid">$100 - $200 (Mid-range)</option><option value="high">$200 - $350 (High-end)</option><option value="premium">$350+ (Premium)</option></select></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><label>Hand</label><select id="aiHand"><option>Right</option><option>Left</option></select></div>
+        <div class="field"><label>Grip</label><select id="aiGrip"><option>Shakehand</option><option>Penhold</option></select></div>
+      </div>
+      <button class="btn primary" id="generateRec" style="width:100%;margin-top:6px">🤖 Generate Smart Recommendation</button>
     </div>
     <div class="card">
       <div class="section-title"><h3>Recommendation</h3><span>Output</span></div>
@@ -534,7 +829,7 @@ tr:last-child td{border-bottom:0}
   </div>
   <div class="card" style="margin-top:15px">
     <div class="section-title"><h3>AI Online (Optional)</h3><span>Advanced</span></div>
-    <p style="color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 12px">Connect to OpenAI or Gemini for natural-language explanations. The offline engine already provides strong recommendations without any API key.</p>
+    <p style="color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 12px">Connect to OpenAI or Gemini for natural-language explanations. Offline engine already provides strong recommendations without any API key.</p>
     <div class="form-grid">
       <div class="field"><label>Provider</label><select id="aiProvider"><option value="offline">Offline (Built-in)</option><option value="openai">OpenAI (GPT)</option><option value="gemini">Google Gemini</option></select></div>
       <div class="field"><label>API Key</label><input id="aiApiKey" type="password" placeholder="sk-..." autocomplete="off"></div>
@@ -543,7 +838,6 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- EQUIPMENT -->
 <section class="page" id="equipment">
   <div class="page-heading"><div><div class="eyebrow">Gear & Materials</div><h1>Equipment Studio</h1><div class="subtitle">Understand the components that shape your game.</div></div></div>
   <div class="grid course-grid">
@@ -568,13 +862,12 @@ tr:last-child td{border-bottom:0}
     <div class="section-title"><h3>Product Catalog</h3><span id="catalogCount">50 items</span></div>
     <div class="form-grid" style="margin-bottom:12px">
       <div class="field"><label>Search</label><input id="catalogSearch" placeholder="Search products..."></div>
-      <div class="field"><label>Category</label><select id="catalogFilter"><option value="all">All</option><option value="blade">Blades</option><option value="rubber">Rubbers</option></select></div>
+      <div class="field"><label>Category</label><select id="catalogFilter"><option value="all">All Products</option><option value="blade">Blades</option><option value="rubber">Rubbers</option></select></div>
     </div>
-    <div id="catalogList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px"></div>
+    <div class="catalog-grid" id="catalogList"></div>
   </div>
 </section>
 
-<!-- LIBRARY -->
 <section class="page" id="library">
   <div class="page-heading"><div><div class="eyebrow">Personal Knowledge Base</div><h1>Knowledge Library</h1><div class="subtitle">Save ideas, review concepts, test memory.</div></div></div>
   <div class="grid two-col">
@@ -602,13 +895,43 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- ACHIEVEMENTS -->
+<section class="page" id="shop">
+  <div class="page-heading"><div><div class="eyebrow">Official Store</div><h1>DANESH SPIN Shop</h1><div class="subtitle">Premium table tennis equipment, curated by experts.</div></div><span class="pill gold">COMING SOON</span></div>
+  <div class="shop-hero">
+    <div class="shop-content">
+      <div class="shop-badge">⚡ LAUNCHING SOON</div>
+      <h2 class="shop-title">Coming<br>Soon</h2>
+      <p class="shop-subtitle">We're building the ultimate table tennis equipment store. Curated blades, rubbers, and accessories from the world's best brands — with AI-powered recommendations personalized to your playing style.</p>
+      <div class="shop-features">
+        <div class="shop-feature">
+          <div class="shop-feature-icon">🎯</div>
+          <div class="shop-feature-title">Curated Selection</div>
+          <div class="shop-feature-desc">Hand-picked by experts</div>
+        </div>
+        <div class="shop-feature">
+          <div class="shop-feature-icon">🤖</div>
+          <div class="shop-feature-title">AI Advisor</div>
+          <div class="shop-feature-desc">Personalized matches</div>
+        </div>
+        <div class="shop-feature">
+          <div class="shop-feature-icon">🚚</div>
+          <div class="shop-feature-title">Fast Shipping</div>
+          <div class="shop-feature-desc">Worldwide delivery</div>
+        </div>
+      </div>
+      <div class="shop-notify">
+        <input id="shopNotifyEmail" type="email" placeholder="Enter your email for launch updates">
+        <button onclick="notifyShopLaunch()">Notify Me</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="page" id="achievements">
   <div class="page-heading"><div><div class="eyebrow">Milestones</div><h1>Achievements</h1><div class="subtitle">Track your milestones and stay motivated.</div></div><span class="pill gold" id="achievementCount">0 / 12</span></div>
   <div id="achievementGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px"></div>
 </section>
 
-<!-- PROFILE -->
 <section class="page" id="profile">
   <div class="page-heading"><div><div class="eyebrow">Personal Settings</div><h1>My Profile</h1><div class="subtitle">Manage your profile and preferences.</div></div></div>
   <div class="grid two-col">
@@ -622,12 +945,12 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="card">
       <div class="section-title"><h3>Data & Privacy</h3><span>Control</span></div>
-      <p style="color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 12px">Your data is stored in this browser (IndexedDB with localStorage fallback). It is not uploaded anywhere unless you enable the AI online feature.</p>
+      <p style="color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 12px">Your data is stored locally (IndexedDB with localStorage fallback). It is not uploaded anywhere unless you enable the AI online feature.</p>
       <button class="btn" style="width:100%;margin:6px 0" id="profileExport">Export Backup (JSON)</button>
       <button class="btn" style="width:100%;margin:6px 0" id="importBtn">Import Backup</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
       <button class="btn danger" style="width:100%;margin:6px 0" id="clearData">Clear All Data</button>
-      <div style="color:var(--muted);font-size:10px;margin-top:14px">DANESH SPIN PRO · v3.0</div>
+      <div style="color:var(--muted);font-size:10px;margin-top:14px">DANESH SPIN PRO · v3.1</div>
     </div>
   </div>
 </section>
@@ -653,11 +976,10 @@ tr:last-child td{border-bottom:0}
 
 <script>
 /* ============================================================
-   DANESH SPIN PRO - Core Engine
-   Part 1: Store, Products DB, Offline AI, Utilities
+   DANESH SPIN PRO v3.1
+   Part 1: Core + Products (USD only) + Enhanced AI Engine
    ============================================================ */
-
-const APP_VERSION = "3.0";
+const APP_VERSION = "3.1";
 const KEY = "daneshSpinPro_v2";
 const IDB_NAME = "DaneshSpinDB";
 const IDB_STORE = "state";
@@ -666,7 +988,6 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => (Date.now().toString(36) + Math.random().toString(36).slice(2, 9));
 
-/* ---------- DEFAULT STATE ---------- */
 const defaults = {
   version: APP_VERSION,
   profile: { name: "Athlete", level: "Intermediate", years: 1, goal: "" },
@@ -674,49 +995,32 @@ const defaults = {
   saved: [], reflection: { strength: "", improve: "" }, style: {},
   aiSettings: { provider: "offline", apiKey: "" },
   weeklyFocus: "", achievements: [],
-  planner: {},
+  planner: {}, shopNotifications: [],
   settings: { theme: "dark" }
 };
 
-/* ---------- STORE ---------- */
 const Store = {
   state: null,
   listeners: {},
   async init() {
     const persisted = await this.load();
     this.state = migrate(persisted || structuredClone(defaults));
-    this.emit("init");
     return this.state;
   },
   async load() {
-    try {
-      if ("indexedDB" in window) {
-        const data = await idbGet();
-        if (data) return data;
-      }
-    } catch (e) {}
+    try { if ("indexedDB" in window) { const d = await idbGet(); if (d) return d; } } catch (e) {}
     try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; }
   },
   async save() {
-    try {
-      if ("indexedDB" in window) { await idbSet(this.state); }
-    } catch (e) {}
+    try { if ("indexedDB" in window) { await idbSet(this.state); } } catch (e) {}
     try { localStorage.setItem(KEY, JSON.stringify(this.state)); } catch (e) {}
   },
-  get(key) { return this.state[key]; },
-  set(key, value) {
-    this.state[key] = value;
-    this.save();
-    this.emit("change:" + key, value);
-    this.emit("change", key);
-  },
-  on(event, fn) { (this.listeners[event] ||= []).push(fn); },
-  emit(event, payload) {
-    (this.listeners[event] || []).forEach(fn => { try { fn(payload); } catch (e) { console.error(e); } });
-  }
+  get(k) { return this.state[k]; },
+  set(k, v) { this.state[k] = v; this.save(); this.emit("change:" + k, v); this.emit("change", k); },
+  on(e, fn) { (this.listeners[e] ||= []).push(fn); },
+  emit(e, p) { (this.listeners[e] || []).forEach(fn => { try { fn(p); } catch (err) { console.error(err); } }); }
 };
 
-/* ---------- IDB helpers ---------- */
 function idbOpen() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(IDB_NAME, 1);
@@ -734,29 +1038,24 @@ async function idbGet() {
     req.onerror = () => reject(req.error);
   });
 }
-async function idbSet(value) {
+async function idbSet(v) {
   const db = await idbOpen();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(IDB_STORE, "readwrite");
-    tx.objectStore(IDB_STORE).put(value, "state");
+    tx.objectStore(IDB_STORE).put(v, "state");
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
 }
 
-/* ---------- MIGRATION ---------- */
 function migrate(old) {
   const out = structuredClone(defaults);
   if (!old) return out;
   Object.keys(defaults).forEach(k => {
     if (old[k] !== undefined && typeof defaults[k] !== "object") out[k] = old[k];
-    else if (old[k] !== undefined && typeof defaults[k] === "object" && !Array.isArray(defaults[k])) {
-      out[k] = { ...defaults[k], ...old[k] };
-    } else if (Array.isArray(defaults[k]) && Array.isArray(old[k])) {
-      out[k] = old[k];
-    }
+    else if (old[k] !== undefined && typeof defaults[k] === "object" && !Array.isArray(defaults[k])) out[k] = { ...defaults[k], ...old[k] };
+    else if (Array.isArray(defaults[k]) && Array.isArray(old[k])) out[k] = old[k];
   });
-  /* ensure ids for legacy items */
   ["trainings","matches","gear","notes","tactics","serves"].forEach(arr => {
     out[arr] = (out[arr] || []).map(x => x.id ? x : ({ ...x, id: uid() }));
   });
@@ -765,153 +1064,211 @@ function migrate(old) {
 }
 
 /* ============================================================
-   PRODUCT DATABASE - 50 real products (25 blades + 25 rubbers)
-   Prices in Toman (IRR) and USD (approx)
+   PRODUCT DATABASE - 50 products, USD ONLY
    ============================================================ */
 const PRODUCTS = [
-  /* ---------- BLADES (25) ---------- */
-  { id:"b01", cat:"blade", name:"Butterfly Viscaria", brand:"Butterfly", speed:92, control:85, spin:88, stiffness:"Off", weight:"87g", priceUSD:180, priceToman:9000000, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Legendary carbon blade. Great balance of power and control." },
-  { id:"b02", cat:"blade", name:"Butterfly Timo Boll ALC", brand:"Butterfly", speed:88, control:90, spin:88, stiffness:"Off-", weight:"85g", priceUSD:170, priceToman:8500000, ideal:["looper","allround"], level:["intermediate","advanced","pro"], notes:"ALC carbon. Forgiving, versatile, popular pro pick." },
-  { id:"b03", cat:"blade", name:"Butterfly Garaydia ZLC", brand:"Butterfly", speed:95, control:82, spin:90, stiffness:"Off+", weight:"88g", priceUSD:270, priceToman:13500000, ideal:["offensive"], level:["advanced","pro"], notes:"High power ZL carbon. Fast and aggressive." },
-  { id:"b04", cat:"blade", name:"Butterfly SK Carbon", brand:"Butterfly", speed:94, control:80, spin:87, stiffness:"Off+", weight:"86g", priceUSD:220, priceToman:11000000, ideal:["offensive","counter"], level:["advanced","pro"], notes:"Hinoki + carbon. Explosive speed." },
-  { id:"b05", cat:"blade", name:"Butterfly Innerforce Layer ALC", brand:"Butterfly", speed:86, control:92, spin:89, stiffness:"Off-", weight:"88g", priceUSD:200, priceToman:10000000, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Inner carbon for feel + control." },
-  { id:"b06", cat:"blade", name:"Butterfly Harimoto Innerforce ALC", brand:"Butterfly", speed:87, control:91, spin:90, stiffness:"Off-", weight:"88g", priceUSD:210, priceToman:10500000, ideal:["looper","counter"], level:["advanced","pro"], notes:"Spin-oriented inner carbon." },
-  { id:"b07", cat:"blade", name:"Stiga Clipper Wood", brand:"Stiga", speed:85, control:88, spin:80, stiffness:"Off-", weight:"90g", priceUSD:70, priceToman:3500000, ideal:["allround","offensive"], level:["beginner","intermediate"], notes:"Classic 7-ply all-wood. Value king." },
-  { id:"b08", cat:"blade", name:"Stiga Infinity VPS V", brand:"Stiga", speed:89, control:87, spin:85, stiffness:"Off", weight:"85g", priceUSD:110, priceToman:5500000, ideal:["looper","offensive"], level:["intermediate","advanced"], notes:"Diamond-touch surface. Good spin." },
-  { id:"b09", cat:"blade", name:"Stiga Carbonado 145", brand:"Stiga", speed:93, control:84, spin:88, stiffness:"Off+", weight:"87g", priceUSD:200, priceToman:10000000, ideal:["offensive"], level:["advanced","pro"], notes:"Textreme carbon. Fast, spinny." },
-  { id:"b10", cat:"blade", name:"Stiga Nostalgic Offensive", brand:"Stiga", speed:90, control:86, spin:84, stiffness:"Off", weight:"88g", priceUSD:120, priceToman:6000000, ideal:["offensive","allround"], level:["intermediate","advanced"], notes:"Classic wood feel with modern speed." },
-  { id:"b11", cat:"blade", name:"Tibhar Samsonov Force Pro", brand:"Tibhar", speed:87, control:89, spin:86, stiffness:"Off-", weight:"85g", priceUSD:90, priceToman:4500000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Control-oriented 7-ply." },
-  { id:"b12", cat:"blade", name:"Tibhar Kinetic Speed", brand:"Tibhar", speed:90, control:85, spin:86, stiffness:"Off", weight:"87g", priceUSD:120, priceToman:6000000, ideal:["offensive","counter"], level:["advanced"], notes:"Fast, direct blade." },
-  { id:"b13", cat:"blade", name:"Tibhar Stratus Power Wood", brand:"Tibhar", speed:84, control:92, spin:83, stiffness:"All+", weight:"86g", priceUSD:55, priceToman:2750000, ideal:["allround"], level:["beginner","intermediate"], notes:"Great control for developing players." },
-  { id:"b14", cat:"blade", name:"Yasaka Ma Lin Extra Offensive", brand:"Yasaka", speed:91, control:85, spin:88, stiffness:"Off", weight:"88g", priceUSD:130, priceToman:6500000, ideal:["looper","offensive"], level:["advanced"], notes:"Penhold-friendly, spin strong." },
-  { id:"b15", cat:"blade", name:"Yasaka Sweden Extra", brand:"Yasaka", speed:80, control:95, spin:78, stiffness:"All", weight:"84g", priceUSD:45, priceToman:2250000, ideal:["allround","defensive"], level:["beginner","intermediate"], notes:"Classic all-round, very forgiving." },
-  { id:"b16", cat:"blade", name:"Donic Waldner Senso Carbon", brand:"Donic", speed:87, control:90, spin:85, stiffness:"Off-", weight:"86g", priceUSD:100, priceToman:5000000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Carbon feel with wood control." },
-  { id:"b17", cat:"blade", name:"Donic Ovtcharov True Carbon", brand:"Donic", speed:93, control:83, spin:87, stiffness:"Off+", weight:"88g", priceUSD:180, priceToman:9000000, ideal:["offensive","counter"], level:["advanced","pro"], notes:"Powerful carbon blade." },
-  { id:"b18", cat:"blade", name:"Donic Persson Powerplay", brand:"Donic", speed:84, control:90, spin:82, stiffness:"Off-", weight:"86g", priceUSD:60, priceToman:3000000, ideal:["allround"], level:["beginner","intermediate"], notes:"All-round classic." },
-  { id:"b19", cat:"blade", name:"Nittaku Acoustic", brand:"Nittaku", speed:86, control:94, spin:85, stiffness:"Off-", weight:"88g", priceUSD:140, priceToman:7000000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Superb feel, popular among pros." },
-  { id:"b20", cat:"blade", name:"Nittaku Violin", brand:"Nittaku", speed:88, control:92, spin:87, stiffness:"Off", weight:"88g", priceUSD:160, priceToman:8000000, ideal:["looper","allround"], level:["advanced"], notes:"Exquisite wood feel." },
-  { id:"b21", cat:"blade", name:"Nittaku Barwell Fleet", brand:"Nittaku", speed:89, control:88, spin:88, stiffness:"Off", weight:"87g", priceUSD:170, priceToman:8500000, ideal:["offensive","looper"], level:["advanced","pro"], notes:"Aggressive carbon feel." },
-  { id:"b22", cat:"blade", name:"Xiom Hugo HAL", brand:"Xiom", speed:92, control:86, spin:88, stiffness:"Off", weight:"86g", priceUSD:150, priceToman:7500000, ideal:["offensive","looper"], level:["advanced"], notes:"Hinoki-composite blade." },
-  { id:"b23", cat:"blade", name:"Xiom Ice Cream AZXi", brand:"Xiom", speed:93, control:84, spin:87, stiffness:"Off+", weight:"88g", priceUSD:220, priceToman:11000000, ideal:["offensive"], level:["pro"], notes:"Pro-level performance." },
-  { id:"b24", cat:"blade", name:"Xiom Strato", brand:"Xiom", speed:88, control:88, spin:85, stiffness:"Off", weight:"86g", priceUSD:110, priceToman:5500000, ideal:["allround","offensive"], level:["intermediate","advanced"], notes:"Balanced all-round blade." },
-  { id:"b25", cat:"blade", name:"Andro Treiber K", brand:"Andro", speed:89, control:86, spin:86, stiffness:"Off", weight:"86g", priceUSD:130, priceToman:6500000, ideal:["offensive","counter"], level:["advanced"], notes:"Carbon blade with feedback." },
+  /* BLADES (25) */
+  { id:"b01", cat:"blade", name:"Butterfly Viscaria", brand:"Butterfly", speed:92, control:85, spin:88, stiffness:"Off", weight:"87g", priceUSD:180, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Legendary carbon blade. Great balance of power and control." },
+  { id:"b02", cat:"blade", name:"Butterfly Timo Boll ALC", brand:"Butterfly", speed:88, control:90, spin:88, stiffness:"Off-", weight:"85g", priceUSD:170, ideal:["looper","allround"], level:["intermediate","advanced","pro"], notes:"ALC carbon. Forgiving, versatile, popular pro pick." },
+  { id:"b03", cat:"blade", name:"Butterfly Garaydia ZLC", brand:"Butterfly", speed:95, control:82, spin:90, stiffness:"Off+", weight:"88g", priceUSD:270, ideal:["offensive"], level:["advanced","pro"], notes:"High power ZL carbon. Fast and aggressive." },
+  { id:"b04", cat:"blade", name:"Butterfly SK Carbon", brand:"Butterfly", speed:94, control:80, spin:87, stiffness:"Off+", weight:"86g", priceUSD:220, ideal:["offensive","counter"], level:["advanced","pro"], notes:"Hinoki + carbon. Explosive speed." },
+  { id:"b05", cat:"blade", name:"Butterfly Innerforce Layer ALC", brand:"Butterfly", speed:86, control:92, spin:89, stiffness:"Off-", weight:"88g", priceUSD:200, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Inner carbon for feel + control." },
+  { id:"b06", cat:"blade", name:"Butterfly Harimoto Innerforce ALC", brand:"Butterfly", speed:87, control:91, spin:90, stiffness:"Off-", weight:"88g", priceUSD:210, ideal:["looper","counter"], level:["advanced","pro"], notes:"Spin-oriented inner carbon." },
+  { id:"b07", cat:"blade", name:"Stiga Clipper Wood", brand:"Stiga", speed:85, control:88, spin:80, stiffness:"Off-", weight:"90g", priceUSD:70, ideal:["allround","offensive"], level:["beginner","intermediate"], notes:"Classic 7-ply all-wood. Value king." },
+  { id:"b08", cat:"blade", name:"Stiga Infinity VPS V", brand:"Stiga", speed:89, control:87, spin:85, stiffness:"Off", weight:"85g", priceUSD:110, ideal:["looper","offensive"], level:["intermediate","advanced"], notes:"Diamond-touch surface. Good spin." },
+  { id:"b09", cat:"blade", name:"Stiga Carbonado 145", brand:"Stiga", speed:93, control:84, spin:88, stiffness:"Off+", weight:"87g", priceUSD:200, ideal:["offensive"], level:["advanced","pro"], notes:"Textreme carbon. Fast, spinny." },
+  { id:"b10", cat:"blade", name:"Stiga Nostalgic Offensive", brand:"Stiga", speed:90, control:86, spin:84, stiffness:"Off", weight:"88g", priceUSD:120, ideal:["offensive","allround"], level:["intermediate","advanced"], notes:"Classic wood feel with modern speed." },
+  { id:"b11", cat:"blade", name:"Tibhar Samsonov Force Pro", brand:"Tibhar", speed:87, control:89, spin:86, stiffness:"Off-", weight:"85g", priceUSD:90, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Control-oriented 7-ply." },
+  { id:"b12", cat:"blade", name:"Tibhar Kinetic Speed", brand:"Tibhar", speed:90, control:85, spin:86, stiffness:"Off", weight:"87g", priceUSD:120, ideal:["offensive","counter"], level:["advanced"], notes:"Fast, direct blade." },
+  { id:"b13", cat:"blade", name:"Tibhar Stratus Power Wood", brand:"Tibhar", speed:84, control:92, spin:83, stiffness:"All+", weight:"86g", priceUSD:55, ideal:["allround"], level:["beginner","intermediate"], notes:"Great control for developing players." },
+  { id:"b14", cat:"blade", name:"Yasaka Ma Lin Extra Offensive", brand:"Yasaka", speed:91, control:85, spin:88, stiffness:"Off", weight:"88g", priceUSD:130, ideal:["looper","offensive"], level:["advanced"], notes:"Penhold-friendly, spin strong." },
+  { id:"b15", cat:"blade", name:"Yasaka Sweden Extra", brand:"Yasaka", speed:80, control:95, spin:78, stiffness:"All", weight:"84g", priceUSD:45, ideal:["allround","defensive"], level:["beginner","intermediate"], notes:"Classic all-round, very forgiving." },
+  { id:"b16", cat:"blade", name:"Donic Waldner Senso Carbon", brand:"Donic", speed:87, control:90, spin:85, stiffness:"Off-", weight:"86g", priceUSD:100, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Carbon feel with wood control." },
+  { id:"b17", cat:"blade", name:"Donic Ovtcharov True Carbon", brand:"Donic", speed:93, control:83, spin:87, stiffness:"Off+", weight:"88g", priceUSD:180, ideal:["offensive","counter"], level:["advanced","pro"], notes:"Powerful carbon blade." },
+  { id:"b18", cat:"blade", name:"Donic Persson Powerplay", brand:"Donic", speed:84, control:90, spin:82, stiffness:"Off-", weight:"86g", priceUSD:60, ideal:["allround"], level:["beginner","intermediate"], notes:"All-round classic." },
+  { id:"b19", cat:"blade", name:"Nittaku Acoustic", brand:"Nittaku", speed:86, control:94, spin:85, stiffness:"Off-", weight:"88g", priceUSD:140, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Superb feel, popular among pros." },
+  { id:"b20", cat:"blade", name:"Nittaku Violin", brand:"Nittaku", speed:88, control:92, spin:87, stiffness:"Off", weight:"88g", priceUSD:160, ideal:["looper","allround"], level:["advanced"], notes:"Exquisite wood feel." },
+  { id:"b21", cat:"blade", name:"Nittaku Barwell Fleet", brand:"Nittaku", speed:89, control:88, spin:88, stiffness:"Off", weight:"87g", priceUSD:170, ideal:["offensive","looper"], level:["advanced","pro"], notes:"Aggressive carbon feel." },
+  { id:"b22", cat:"blade", name:"Xiom Hugo HAL", brand:"Xiom", speed:92, control:86, spin:88, stiffness:"Off", weight:"86g", priceUSD:150, ideal:["offensive","looper"], level:["advanced"], notes:"Hinoki-composite blade." },
+  { id:"b23", cat:"blade", name:"Xiom Ice Cream AZXi", brand:"Xiom", speed:93, control:84, spin:87, stiffness:"Off+", weight:"88g", priceUSD:220, ideal:["offensive"], level:["pro"], notes:"Pro-level performance." },
+  { id:"b24", cat:"blade", name:"Xiom Strato", brand:"Xiom", speed:88, control:88, spin:85, stiffness:"Off", weight:"86g", priceUSD:110, ideal:["allround","offensive"], level:["intermediate","advanced"], notes:"Balanced all-round blade." },
+  { id:"b25", cat:"blade", name:"Andro Treiber K", brand:"Andro", speed:89, control:86, spin:86, stiffness:"Off", weight:"86g", priceUSD:130, ideal:["offensive","counter"], level:["advanced"], notes:"Carbon blade with feedback." },
 
-  /* ---------- RUBBERS (25) ---------- */
-  { id:"r01", cat:"rubber", name:"Butterfly Tenergy 05", brand:"Butterfly", speed:92, control:85, spin:98, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, priceToman:4250000, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Iconic spin monster. High arc topspin." },
-  { id:"r02", cat:"rubber", name:"Butterfly Tenergy 64", brand:"Butterfly", speed:94, control:83, spin:94, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, priceToman:4250000, ideal:["offensive"], level:["advanced","pro"], notes:"Faster than 05, lower arc." },
-  { id:"r03", cat:"rubber", name:"Butterfly Tenergy 80", brand:"Butterfly", speed:93, control:85, spin:95, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, priceToman:4250000, ideal:["looper","counter"], level:["advanced","pro"], notes:"Balanced attack rubber." },
-  { id:"r04", cat:"rubber", name:"Butterfly Dignics 05", brand:"Butterfly", speed:93, control:88, spin:99, hardness:"Hard", thickness:"2.1mm", priceUSD:100, priceToman:5000000, ideal:["looper","offensive"], level:["pro"], notes:"Next-gen top-end spin." },
-  { id:"r05", cat:"rubber", name:"Butterfly Dignics 09C", brand:"Butterfly", speed:90, control:92, spin:98, hardness:"Hard", thickness:"2.1mm", priceUSD:100, priceToman:5000000, ideal:["allround","looper"], level:["advanced","pro"], notes:"Tacky surface hybrid." },
-  { id:"r06", cat:"rubber", name:"Butterfly Rozena", brand:"Butterfly", speed:85, control:92, spin:88, hardness:"Medium", thickness:"2.1mm", priceUSD:45, priceToman:2250000, ideal:["allround","looper"], level:["beginner","intermediate"], notes:"Best beginner Tenergy-style." },
-  { id:"r07", cat:"rubber", name:"Butterfly Sriver", brand:"Butterfly", speed:75, control:95, spin:72, hardness:"Soft", thickness:"2.1mm", priceUSD:35, priceToman:1750000, ideal:["allround","defensive"], level:["beginner"], notes:"Timeless classic for learning." },
-  { id:"r08", cat:"rubber", name:"Stiga Mantra H", brand:"Stiga", speed:88, control:88, spin:90, hardness:"Hard", thickness:"2.0mm", priceUSD:50, priceToman:2500000, ideal:["looper","offensive"], level:["intermediate","advanced"], notes:"Hard sponge, spin strong." },
-  { id:"r09", cat:"rubber", name:"Stiga Mantra M", brand:"Stiga", speed:86, control:90, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:48, priceToman:2400000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced Mantra." },
-  { id:"r10", cat:"rubber", name:"Stiga DNA Pro H", brand:"Stiga", speed:89, control:87, spin:90, hardness:"Hard", thickness:"2.1mm", priceUSD:70, priceToman:3500000, ideal:["offensive","looper"], level:["advanced"], notes:"Offensive DNA series." },
-  { id:"r11", cat:"rubber", name:"Stiga DNA Pro M", brand:"Stiga", speed:87, control:89, spin:88, hardness:"Medium", thickness:"2.1mm", priceUSD:65, priceToman:3250000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced DNA." },
-  { id:"r12", cat:"rubber", name:"Tibhar Evolution MX-P", brand:"Tibhar", speed:90, control:86, spin:90, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:60, priceToman:3000000, ideal:["looper","offensive"], level:["advanced"], notes:"Excellent spin/price." },
-  { id:"r13", cat:"rubber", name:"Tibhar Evolution MX-S", brand:"Tibhar", speed:88, control:90, spin:91, hardness:"Hard", thickness:"2.1mm", priceUSD:62, priceToman:3100000, ideal:["looper","allround"], level:["advanced"], notes:"Spinnier than MX-P." },
-  { id:"r14", cat:"rubber", name:"Tibhar Evolution EL-P", brand:"Tibhar", speed:85, control:92, spin:87, hardness:"Medium", thickness:"2.0mm", priceUSD:55, priceToman:2750000, ideal:["allround","looper"], level:["intermediate"], notes:"Forgiving evolution." },
-  { id:"r15", cat:"rubber", name:"Tibhar Genius Optimum", brand:"Tibhar", speed:84, control:90, spin:86, hardness:"Medium", thickness:"2.0mm", priceUSD:45, priceToman:2250000, ideal:["allround"], level:["beginner","intermediate"], notes:"Value all-round." },
-  { id:"r16", cat:"rubber", name:"Yasaka Rakza 7", brand:"Yasaka", speed:87, control:90, spin:89, hardness:"Medium", thickness:"2.1mm", priceUSD:48, priceToman:2400000, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Hybrid spin + control." },
-  { id:"r17", cat:"rubber", name:"Yasaka Rakza 9", brand:"Yasaka", speed:89, control:87, spin:91, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:52, priceToman:2600000, ideal:["looper","offensive"], level:["advanced"], notes:"Faster Rakza." },
-  { id:"r18", cat:"rubber", name:"Yasaka Mark V", brand:"Yasaka", speed:80, control:94, spin:80, hardness:"Medium", thickness:"2.0mm", priceUSD:38, priceToman:1900000, ideal:["allround","defensive"], level:["beginner","intermediate"], notes:"Classic for all levels." },
-  { id:"r19", cat:"rubber", name:"Donic Bluefire M1", brand:"Donic", speed:88, control:88, spin:90, hardness:"Hard", thickness:"2.0mm", priceUSD:52, priceToman:2600000, ideal:["looper","offensive"], level:["advanced"], notes:"Blue sponge, spin strong." },
-  { id:"r20", cat:"rubber", name:"Donic Bluefire M2", brand:"Donic", speed:86, control:90, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:50, priceToman:2500000, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced bluefire." },
-  { id:"r21", cat:"rubber", name:"Donic Baracuda", brand:"Donic", speed:84, control:92, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:42, priceToman:2100000, ideal:["allround","looper"], level:["intermediate"], notes:"Tacky hybrid value." },
-  { id:"r22", cat:"rubber", name:"Donic Acuda S2", brand:"Donic", speed:86, control:90, spin:87, hardness:"Medium", thickness:"2.0mm", priceUSD:45, priceToman:2250000, ideal:["allround"], level:["intermediate"], notes:"All-round performer." },
-  { id:"r23", cat:"rubber", name:"Xiom Omega VII Pro", brand:"Xiom", speed:92, control:86, spin:93, hardness:"Hard", thickness:"2.1mm", priceUSD:65, priceToman:3250000, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Hyper-elastic topsheet." },
-  { id:"r24", cat:"rubber", name:"Xiom Vega Pro", brand:"Xiom", speed:88, control:89, spin:90, hardness:"Medium-Hard", thickness:"2.0mm", priceUSD:45, priceToman:2250000, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Value Xiom attack." },
-  { id:"r25", cat:"rubber", name:"Xiom Vega Europe", brand:"Xiom", speed:84, control:92, spin:86, hardness:"Soft", thickness:"2.0mm", priceUSD:42, priceToman:2100000, ideal:["allround"], level:["beginner","intermediate"], notes:"Soft, forgiving." }
+  /* RUBBERS (25) */
+  { id:"r01", cat:"rubber", name:"Butterfly Tenergy 05", brand:"Butterfly", speed:92, control:85, spin:98, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Iconic spin monster. High arc topspin." },
+  { id:"r02", cat:"rubber", name:"Butterfly Tenergy 64", brand:"Butterfly", speed:94, control:83, spin:94, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["offensive"], level:["advanced","pro"], notes:"Faster than 05, lower arc." },
+  { id:"r03", cat:"rubber", name:"Butterfly Tenergy 80", brand:"Butterfly", speed:93, control:85, spin:95, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["looper","counter"], level:["advanced","pro"], notes:"Balanced attack rubber." },
+  { id:"r04", cat:"rubber", name:"Butterfly Dignics 05", brand:"Butterfly", speed:93, control:88, spin:99, hardness:"Hard", thickness:"2.1mm", priceUSD:100, ideal:["looper","offensive"], level:["pro"], notes:"Next-gen top-end spin." },
+  { id:"r05", cat:"rubber", name:"Butterfly Dignics 09C", brand:"Butterfly", speed:90, control:92, spin:98, hardness:"Hard", thickness:"2.1mm", priceUSD:100, ideal:["allround","looper"], level:["advanced","pro"], notes:"Tacky surface hybrid." },
+  { id:"r06", cat:"rubber", name:"Butterfly Rozena", brand:"Butterfly", speed:85, control:92, spin:88, hardness:"Medium", thickness:"2.1mm", priceUSD:45, ideal:["allround","looper"], level:["beginner","intermediate"], notes:"Best beginner Tenergy-style." },
+  { id:"r07", cat:"rubber", name:"Butterfly Sriver", brand:"Butterfly", speed:75, control:95, spin:72, hardness:"Soft", thickness:"2.1mm", priceUSD:35, ideal:["allround","defensive"], level:["beginner"], notes:"Timeless classic for learning." },
+  { id:"r08", cat:"rubber", name:"Stiga Mantra H", brand:"Stiga", speed:88, control:88, spin:90, hardness:"Hard", thickness:"2.0mm", priceUSD:50, ideal:["looper","offensive"], level:["intermediate","advanced"], notes:"Hard sponge, spin strong." },
+  { id:"r09", cat:"rubber", name:"Stiga Mantra M", brand:"Stiga", speed:86, control:90, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:48, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced Mantra." },
+  { id:"r10", cat:"rubber", name:"Stiga DNA Pro H", brand:"Stiga", speed:89, control:87, spin:90, hardness:"Hard", thickness:"2.1mm", priceUSD:70, ideal:["offensive","looper"], level:["advanced"], notes:"Offensive DNA series." },
+  { id:"r11", cat:"rubber", name:"Stiga DNA Pro M", brand:"Stiga", speed:87, control:89, spin:88, hardness:"Medium", thickness:"2.1mm", priceUSD:65, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced DNA." },
+  { id:"r12", cat:"rubber", name:"Tibhar Evolution MX-P", brand:"Tibhar", speed:90, control:86, spin:90, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:60, ideal:["looper","offensive"], level:["advanced"], notes:"Excellent spin/price." },
+  { id:"r13", cat:"rubber", name:"Tibhar Evolution MX-S", brand:"Tibhar", speed:88, control:90, spin:91, hardness:"Hard", thickness:"2.1mm", priceUSD:62, ideal:["looper","allround"], level:["advanced"], notes:"Spinnier than MX-P." },
+  { id:"r14", cat:"rubber", name:"Tibhar Evolution EL-P", brand:"Tibhar", speed:85, control:92, spin:87, hardness:"Medium", thickness:"2.0mm", priceUSD:55, ideal:["allround","looper"], level:["intermediate"], notes:"Forgiving evolution." },
+  { id:"r15", cat:"rubber", name:"Tibhar Genius Optimum", brand:"Tibhar", speed:84, control:90, spin:86, hardness:"Medium", thickness:"2.0mm", priceUSD:45, ideal:["allround"], level:["beginner","intermediate"], notes:"Value all-round." },
+  { id:"r16", cat:"rubber", name:"Yasaka Rakza 7", brand:"Yasaka", speed:87, control:90, spin:89, hardness:"Medium", thickness:"2.1mm", priceUSD:48, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Hybrid spin + control." },
+  { id:"r17", cat:"rubber", name:"Yasaka Rakza 9", brand:"Yasaka", speed:89, control:87, spin:91, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:52, ideal:["looper","offensive"], level:["advanced"], notes:"Faster Rakza." },
+  { id:"r18", cat:"rubber", name:"Yasaka Mark V", brand:"Yasaka", speed:80, control:94, spin:80, hardness:"Medium", thickness:"2.0mm", priceUSD:38, ideal:["allround","defensive"], level:["beginner","intermediate"], notes:"Classic for all levels." },
+  { id:"r19", cat:"rubber", name:"Donic Bluefire M1", brand:"Donic", speed:88, control:88, spin:90, hardness:"Hard", thickness:"2.0mm", priceUSD:52, ideal:["looper","offensive"], level:["advanced"], notes:"Blue sponge, spin strong." },
+  { id:"r20", cat:"rubber", name:"Donic Bluefire M2", brand:"Donic", speed:86, control:90, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:50, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced bluefire." },
+  { id:"r21", cat:"rubber", name:"Donic Baracuda", brand:"Donic", speed:84, control:92, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:42, ideal:["allround","looper"], level:["intermediate"], notes:"Tacky hybrid value." },
+  { id:"r22", cat:"rubber", name:"Donic Acuda S2", brand:"Donic", speed:86, control:90, spin:87, hardness:"Medium", thickness:"2.0mm", priceUSD:45, ideal:["allround"], level:["intermediate"], notes:"All-round performer." },
+  { id:"r23", cat:"rubber", name:"Xiom Omega VII Pro", brand:"Xiom", speed:92, control:86, spin:93, hardness:"Hard", thickness:"2.1mm", priceUSD:65, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Hyper-elastic topsheet." },
+  { id:"r24", cat:"rubber", name:"Xiom Vega Pro", brand:"Xiom", speed:88, control:89, spin:90, hardness:"Medium-Hard", thickness:"2.0mm", priceUSD:45, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Value Xiom attack." },
+  { id:"r25", cat:"rubber", name:"Xiom Vega Europe", brand:"Xiom", speed:84, control:92, spin:86, hardness:"Soft", thickness:"2.0mm", priceUSD:42, ideal:["allround"], level:["beginner","intermediate"], notes:"Soft, forgiving." }
 ];
 
 /* ============================================================
-   OFFLINE AI ENGINE - Racket Recommendation
-   Rule-based scoring engine
+   AI ENGINE v2.0 - Enhanced Recommendation Logic
+   Multi-dimensional scoring, blade-rubber compatibility, warnings
    ============================================================ */
 const AIEngine = {
-  /* weights by level */
   levelWeights: {
-    beginner: { control: 5, spin: 2, speed: 1, durability: 3 },
-    intermediate: { control: 4, spin: 3, speed: 3, durability: 2 },
-    advanced: { control: 3, spin: 4, speed: 4, durability: 2 },
-    pro: { control: 2, spin: 5, speed: 5, durability: 1 }
+    beginner:     { control: 5, spin: 2, speed: 1, durability: 4, forgiveness: 5 },
+    intermediate: { control: 4, spin: 3, speed: 3, durability: 3, forgiveness: 4 },
+    advanced:     { control: 3, spin: 4, speed: 4, durability: 2, forgiveness: 3 },
+    pro:          { control: 2, spin: 5, speed: 5, durability: 1, forgiveness: 2 }
   },
   priorityWeights: {
-    control: { control: 6, spin: 2, speed: 1, durability: 3 },
-    speed: { control: 1, spin: 2, speed: 6, durability: 2 },
-    spin: { control: 2, spin: 6, speed: 2, durability: 2 },
-    balance: { control: 3, spin: 3, speed: 3, durability: 3 },
-    durability: { control: 3, spin: 2, speed: 2, durability: 6 }
+    control:    { control: 6, spin: 2, speed: 1, durability: 3, forgiveness: 4 },
+    speed:      { control: 1, spin: 2, speed: 6, durability: 2, forgiveness: 1 },
+    spin:       { control: 2, spin: 6, speed: 2, durability: 2, forgiveness: 2 },
+    balance:    { control: 3, spin: 3, speed: 3, durability: 3, forgiveness: 3 },
+    durability: { control: 3, spin: 2, speed: 2, durability: 6, forgiveness: 3 }
   },
-  budgetRange: {
-    low: [0, 100], mid: [100, 200], high: [200, 350], premium: [350, 9999]
+  budgetRange: { low:[0,100], mid:[100,200], high:[200,350], premium:[350,9999] },
+
+  /* forgiveness score derived from control & level */
+  getForgiveness(p) {
+    if (p.cat === "blade") return p.control;
+    return (p.control + 100 - p.speed) / 2;
   },
 
   scoreProduct(p, input, weights) {
-    let score = 0, maxScore = 0;
-    /* control / spin / speed contributions */
-    ["control", "spin", "speed"].forEach(k => {
+    let score = 0, max = 0;
+    ["control","spin","speed"].forEach(k => {
       const w = weights[k] || 0;
       score += (p[k] || 0) * w;
-      maxScore += 100 * w;
+      max += 100 * w;
     });
-    /* level fit */
-    if (p.level && p.level.includes(input.level)) { score += 40; maxScore += 40; }
-    /* style fit */
-    if (p.ideal && p.ideal.includes(input.style)) { score += 50; maxScore += 50; }
-    /* budget fit */
-    const [min, max] = this.budgetRange[input.budget];
-    if (p.priceUSD >= min && p.priceUSD <= max) { score += 60; maxScore += 60; }
-    else if (p.priceUSD < min) { score += 20; maxScore += 60; }
-    /* durability approximated for rubbers: value per USD */
-    if (weights.durability) {
-      const value = (p.control + p.spin) / Math.max(1, p.priceUSD / 10);
-      score += Math.min(value, 40) * weights.durability;
-      maxScore += 40 * weights.durability;
+    /* forgiveness */
+    const fw = weights.forgiveness || 0;
+    if (fw) {
+      score += this.getForgiveness(p) * fw;
+      max += 100 * fw;
     }
-    return Math.round((score / Math.max(1, maxScore)) * 100);
+    /* durability approximated */
+    const dw = weights.durability || 0;
+    if (dw) {
+      const value = (p.control + p.spin) / Math.max(1, p.priceUSD / 10);
+      score += Math.min(value, 40) * dw;
+      max += 40 * dw;
+    }
+    /* level fit bonus */
+    if (p.level && p.level.includes(input.level)) { score += 50; max += 50; }
+    /* style fit bonus */
+    if (p.ideal && p.ideal.includes(input.style)) { score += 60; max += 60; }
+    /* budget fit */
+    const [min, maxB] = this.budgetRange[input.budget];
+    if (p.priceUSD >= min && p.priceUSD <= maxB) { score += 70; max += 70; }
+    else if (p.priceUSD < min) { score += 25; max += 70; }
+    return Math.round((score / Math.max(1, max)) * 100);
+  },
+
+  /* compatibility between blade & rubber */
+  compatibility(blade, rubber, input) {
+    let compat = 80;
+    /* offensive blade + hard rubber = good for advanced, bad for beginner */
+    if (blade.speed > 90 && rubber.speed > 88) {
+      compat += input.level === "beginner" || input.level === "intermediate" ? -25 : 10;
+    }
+    /* defensive/control blade + soft rubber = good for beginner */
+    if (blade.control > 90 && rubber.control > 90) {
+      compat += input.level === "beginner" ? 15 : 5;
+    }
+    /* looper style prefers spin-heavy rubber */
+    if (input.style === "looper" && rubber.spin > 90) compat += 12;
+    /* defensive prefers control rubber */
+    if (input.style === "defensive" && rubber.control > 90) compat += 15;
+    return Math.max(20, Math.min(100, compat));
+  },
+
+  /* Generate warnings for setups that may be too advanced */
+  warnings(blade, fh, bh, input) {
+    const warns = [];
+    const totalSpeed = (blade.speed + fh.speed + bh.speed) / 3;
+    if (input.level === "beginner" && totalSpeed > 88) {
+      warns.push("This setup is quite fast for a beginner. Consider a slower blade or softer rubbers to develop control first.");
+    }
+    if (input.level === "intermediate" && totalSpeed > 92) {
+      warns.push("This is an advanced setup. Expect a learning curve while adapting to the speed.");
+    }
+    if (input.style === "defensive" && blade.speed > 85) {
+      warns.push("Defensive players typically prefer slower, more controlled blades for chopping.");
+    }
+    if (fh.hardness === "Hard" && input.level === "beginner") {
+      warns.push("Hard rubbers can be demanding for beginners. Softer alternatives will help build fundamentals.");
+    }
+    return warns;
   },
 
   recommend(input) {
-    const weights = { ...this.levelWeights[input.level] };
+    const w = { ...this.levelWeights[input.level] };
     const pw = this.priorityWeights[input.priority];
-    Object.keys(pw).forEach(k => weights[k] = (weights[k] || 0) + pw[k]);
+    Object.keys(pw).forEach(k => w[k] = (w[k] || 0) + pw[k]);
 
-    const blades = PRODUCTS.filter(p => p.cat === "blade").map(p => ({ ...p, match: this.scoreProduct(p, input, weights) })).sort((a, b) => b.match - a.match);
-    const rubbers = PRODUCTS.filter(p => p.cat === "rubber").map(p => ({ ...p, match: this.scoreProduct(p, input, weights) })).sort((a, b) => b.match - a.match);
+    const scoredBlades = PRODUCTS.filter(p => p.cat === "blade")
+      .map(p => ({ ...p, match: this.scoreProduct(p, input, w) }))
+      .sort((a, b) => b.match - a.match);
+    const scoredRubbers = PRODUCTS.filter(p => p.cat === "rubber")
+      .map(p => ({ ...p, match: this.scoreProduct(p, input, w) }))
+      .sort((a, b) => b.match - a.match);
 
-    const bestBlade = blades[0];
-    const fhRubber = rubbers.find(r => r.ideal.includes(input.style) || r.ideal.includes("looper")) || rubbers[0];
-    const bhRubber = rubbers.filter(r => r.id !== fhRubber.id)[0];
+    const blade = scoredBlades[0];
+    /* pick FH rubber: prefer ideal style match */
+    const fh = scoredRubbers.find(r => r.ideal.includes(input.style)) || scoredRubbers[0];
+    /* pick BH rubber: different from FH, prefer balanced */
+    const bh = scoredRubbers.find(r => r.id !== fh.id && r.control >= 85) || scoredRubbers.find(r => r.id !== fh.id);
 
-    return {
-      blade: bestBlade,
-      forehand: fhRubber,
-      backhand: bhRubber,
-      alternatives: {
-        blades: blades.slice(1, 4),
-        rubbers: rubbers.slice(1, 4)
-      },
-      reason: this.buildReason(bestBlade, fhRubber, bhRubber, input),
-      totalUSD: bestBlade.priceUSD + fhRubber.priceUSD + bhRubber.priceUSD,
-      totalToman: bestBlade.priceToman + fhRubber.priceToman + bhRubber.priceToman
+    const compatFH = this.compatibility(blade, fh, input);
+    const compatBH = this.compatibility(blade, bh, input);
+    const overall = Math.round((blade.match + fh.match + bh.match) / 3);
+    const confidence = Math.min(99, overall + (input.level !== "beginner" ? 5 : -3));
+
+    const warns = this.warnings(blade, fh, bh, input);
+    const reason = this.buildReason(blade, fh, bh, input, overall);
+
+    const alts = {
+      blades: scoredBlades.slice(1, 5),
+      rubbers: scoredRubbers.slice(1, 6)
     };
+
+    const total = blade.priceUSD + fh.priceUSD + bh.priceUSD;
+    return { blade, forehand: fh, backhand: bh, compatFH, compatBH, overall, confidence, warnings: warns, reason, alternatives: alts, totalUSD: total };
   },
 
-  buildReason(blade, fh, bh, input) {
-    const styleNames = { offensive: "an offensive close-to-table attacker", looper: "a two-wing looper", allround: "an all-round player", defensive: "a defensive player", counter: "a counter-attacker" };
+  buildReason(blade, fh, bh, input, overall) {
+    const styleNames = {
+      offensive: "an offensive close-to-table attacker",
+      looper: "a two-wing looper",
+      allround: "an all-round player",
+      defensive: "a defensive/chopper player",
+      counter: "a counter-attacker"
+    };
+    const levelNames = { beginner: "beginner", intermediate: "intermediate", advanced: "advanced", pro: "competitive" };
     const priorityNames = { control: "control and consistency", speed: "speed and power", spin: "spin generation", balance: "balanced performance", durability: "durability and value" };
-    return `Because you're ${styleNames[input.style]} at ${input.level} level, prioritizing ${priorityNames[input.priority]}, we recommend the ${blade.brand} ${blade.name} (${blade.match}% match) with ${fh.brand} ${fh.name} on forehand and ${bh.brand} ${bh.name} on backhand. This setup balances ${input.priority} with the characteristics of your playing style.`;
+    return `You are ${styleNames[input.style]} at ${levelNames[input.level]} level, prioritizing ${priorityNames[input.priority]}. After analyzing 50+ products across speed, control, spin, forgiveness and price, this setup scored ${overall}% compatibility. The ${blade.brand} ${blade.name} (${blade.match}% match) provides an ideal foundation, paired with ${fh.brand} ${fh.name} on forehand and ${bh.brand} ${bh.name} on backhand.`;
   },
 
-  formatPrice(p) {
-    return `$${p.priceUSD} · ${(p.priceToman / 1000000).toFixed(1)}M T`;
-  }
+  formatPrice(p) { return `$${p.priceUSD}`; }
 };
-                                                                                                                                                                                                                            
-/* ============================================================
-   DANESH SPIN PRO - Part 2
-   Renderers, UI, AI Online, Achievements, Planner, Command Palette
+  /* ============================================================
+   DANESH SPIN PRO v3.1 - Part 2
+   Renderers, UI, Shop, AI Output, Boot
    ============================================================ */
 
 /* ---------- TOAST ---------- */
@@ -931,6 +1288,8 @@ function openModal(title, html) {
   $("modalOverlay").classList.add("open");
 }
 function closeModal() { $("modalOverlay").classList.remove("open"); }
+window.openModal = openModal;
+window.closeModal = closeModal;
 $("modalClose").onclick = closeModal;
 $("modalOverlay").onclick = e => { if (e.target.id === "modalOverlay") closeModal(); };
 
@@ -939,7 +1298,7 @@ function showPage(id) {
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
   document.querySelectorAll(".nav[data-page]").forEach(n => n.classList.toggle("active", n.dataset.page === id));
   const nav = document.querySelector('.nav[data-page="' + id + '"]');
-  $("crumb").textContent = nav ? nav.textContent.replace(/[^\w\s&]/g, "").trim() : id;
+  $("crumb").textContent = nav ? nav.textContent.replace(/[^\w\s&]/g, "").replace(/\s+/g, " ").trim() : id;
   $("sidebar").classList.remove("open");
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (id === "analytics") renderAnalytics();
@@ -947,7 +1306,9 @@ function showPage(id) {
   if (id === "planner") renderPlanner();
   if (id === "equipment") renderCatalog();
   if (id === "aiadvisor") loadAISettings();
+  if (id === "shop") renderShopState();
 }
+window.showPage = showPage;
 document.querySelectorAll(".nav[data-page]").forEach(n => n.addEventListener("click", () => showPage(n.dataset.page)));
 $("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
 
@@ -955,6 +1316,7 @@ $("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
 function toggleTheme() {
   document.body.classList.toggle("light");
   const isLight = document.body.classList.contains("light");
+  localStorage.setItem("dsTheme", isLight ? "light" : "dark");
   Store.set("settings", { ...Store.get("settings"), theme: isLight ? "light" : "dark" });
 }
 $("themeBtn").onclick = toggleTheme;
@@ -963,7 +1325,7 @@ if (localStorage.getItem("dsTheme") === "light") document.body.classList.add("li
 $("quickProfile").onclick = () => showPage("profile");
 
 /* ---------- HELPERS ---------- */
-function fmtDate(d) { return new Date(d).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" }); }
+const fmtDate = d => new Date(d).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" });
 function weekCount() {
   const now = new Date(), start = new Date(now);
   start.setDate(now.getDate() - 6); start.setHours(0, 0, 0, 0);
@@ -980,10 +1342,10 @@ function matchStats() {
   const wins = m.filter(x => x.result === "WIN").length;
   return { total: m.length, wins, losses: m.length - wins, rate: m.length ? Math.round(wins / m.length * 100) : null };
 }
-function totalMinutes() { return Store.get("trainings").reduce((s, t) => s + Number(t.duration || 0), 0); }
+const totalMinutes = () => Store.get("trainings").reduce((s, t) => s + Number(t.duration || 0), 0);
 
 /* ============================================================
-   DASHBOARD & ACTIVITY
+   DASHBOARD
    ============================================================ */
 function renderDashboard() {
   const p = Store.get("profile");
@@ -991,8 +1353,7 @@ function renderDashboard() {
   $("miniName").textContent = p.name || "Athlete";
   $("avatarMini").textContent = (p.name || "A").charAt(0).toUpperCase();
 
-  const mins = totalMinutes();
-  $("statHours").textContent = (mins / 60).toFixed(1) + "h";
+  $("statHours").textContent = (totalMinutes() / 60).toFixed(1) + "h";
   $("statSessions").textContent = Store.get("trainings").length;
   $("statMatches").textContent = Store.get("matches").length;
   const ms = matchStats();
@@ -1004,7 +1365,8 @@ function renderDashboard() {
   $("weeklyPercent").textContent = pct + "%";
   $("weeklyBar").style.width = pct + "%";
 
-  renderActivity(); renderWeekChart("weekChart");
+  renderActivity();
+  renderWeekChart("weekChart");
 }
 
 function renderActivity() {
@@ -1055,17 +1417,11 @@ $("saveTraining").onclick = () => {
   if (!duration || duration < 1 || duration > 600) return toast("Enter a valid duration.", "error");
   if (!intensity || intensity < 1 || intensity > 10) return toast("Intensity must be 1-10.", "error");
   const list = Store.get("trainings").slice();
-  list.push({
-    id: uid(),
-    type: $("trainType").value,
-    duration, intensity,
-    notes: $("trainNotes").value.trim(),
-    date: new Date().toISOString()
-  });
+  list.push({ id: uid(), type: $("trainType").value, duration, intensity, notes: $("trainNotes").value.trim(), date: new Date().toISOString() });
   Store.set("trainings", list);
   $("trainNotes").value = "";
   toast("Training session saved.");
-  checkAchievements();
+  renderDashboard(); renderTraining(); checkAchievements();
 };
 
 /* ============================================================
@@ -1096,27 +1452,21 @@ $("saveMatch").onclick = () => {
   if (a === b) return toast("A match cannot end in a tie.", "error");
   if (a < 0 || b < 0) return toast("Enter valid scores.", "error");
   const list = Store.get("matches").slice();
-  list.push({
-    id: uid(), opponent, score: a + " - " + b,
-    format: $("matchFormat").value,
-    result: a > b ? "WIN" : "LOSS",
-    notes: $("matchNotes").value.trim(),
-    date: new Date().toISOString()
-  });
+  list.push({ id: uid(), opponent, score: a + " - " + b, format: $("matchFormat").value, result: a > b ? "WIN" : "LOSS", notes: $("matchNotes").value.trim(), date: new Date().toISOString() });
   Store.set("matches", list);
   $("matchOpponent").value = ""; $("matchNotes").value = "";
   toast("Match result saved.");
-  checkAchievements();
+  renderDashboard(); renderMatches(); checkAchievements();
 };
 
 /* ============================================================
-   GENERIC DELETE
+   DELETE
    ============================================================ */
 function deleteRecord(type, id) {
   if (!confirm("Delete this record?")) return;
-  const list = Store.get(type).filter(x => x.id !== id);
-  Store.set(type, list);
+  Store.set(type, Store.get(type).filter(x => x.id !== id));
   toast("Record deleted.");
+  fullRender();
 }
 window.deleteRecord = deleteRecord;
 
@@ -1141,6 +1491,7 @@ $("addGear").onclick = () => {
   Store.set("gear", list);
   $("gearName").value = ""; $("gearModel").value = "";
   toast("Equipment added.");
+  renderGear(); checkAchievements();
 };
 
 function renderCatalog() {
@@ -1152,16 +1503,16 @@ function renderCatalog() {
   );
   $("catalogCount").textContent = items.length + " items";
   $("catalogList").innerHTML = items.map(p => `
-    <div class="card" style="padding:14px;cursor:pointer" onclick="openProduct('${p.id}')">
+    <div class="product-card" onclick="openProduct('${p.id}')">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
         <span class="pill ${p.cat === "blade" ? "" : "blue"}">${p.cat.toUpperCase()}</span>
         <small style="color:var(--muted);font-size:10px">${p.brand}</small>
       </div>
-      <b style="font-size:13px">${esc(p.name)}</b>
-      <div style="display:flex;gap:8px;margin-top:6px;font-size:10px;color:var(--muted)">
+      <b style="font-size:13px;display:block;line-height:1.4">${esc(p.name)}</b>
+      <div class="product-stats">
         <span>SPD ${p.speed}</span><span>CTL ${p.control}</span><span>SPN ${p.spin}</span>
       </div>
-      <div style="margin-top:8px;font-size:11px;color:var(--accent);font-weight:700">${AIEngine.formatPrice(p)}</div>
+      <div class="product-price">${AIEngine.formatPrice(p)}</div>
     </div>`).join("") || '<div class="empty">No products found.</div>';
 }
 
@@ -1177,48 +1528,71 @@ function openProduct(id) {
       ${p.hardness ? `<div><b>Hardness:</b> ${p.hardness}</div>` : ""}
       ${p.weight ? `<div><b>Weight:</b> ${p.weight}</div>` : ""}
       ${p.thickness ? `<div><b>Thickness:</b> ${p.thickness}</div>` : ""}
-      <div style="margin-top:10px;color:var(--accent);font-size:14px;font-weight:700">${AIEngine.formatPrice(p)}</div>
-      <p style="color:var(--muted);margin-top:10px">${esc(p.notes)}</p>
+      <div style="margin-top:10px;color:var(--accent);font-size:16px;font-weight:800;font-family:var(--font-mono)">${AIEngine.formatPrice(p)}</div>
+      <p style="color:var(--muted);margin-top:10px;line-height:1.8">${esc(p.notes)}</p>
+      <div style="margin-top:12px;font-size:11px;color:var(--muted)">
+        <b>Ideal for:</b> ${p.ideal.join(", ")}<br>
+        <b>Level:</b> ${p.level.join(", ")}
+      </div>
     </div>
   `);
 }
 window.openProduct = openProduct;
-$("catalogSearch") && ($("catalogSearch").oninput = renderCatalog);
-$("catalogFilter") && ($("catalogFilter").onchange = renderCatalog);
+if ($("catalogSearch")) $("catalogSearch").oninput = renderCatalog;
+if ($("catalogFilter")) $("catalogFilter").onchange = renderCatalog;
 
 /* ============================================================
-   AI ADVISOR
+   AI ADVISOR - Enhanced Output
    ============================================================ */
 function renderRecommendation(rec, input) {
   const productCard = (p, label) => `
-    <div class="card" style="padding:13px;background:var(--panel2);margin-top:9px">
+    <div class="card" style="padding:13px;background:var(--panel2);margin-top:9px;border-color:var(--line2)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
         <span class="pill ${p.cat === "blade" ? "" : "blue"}">${label}</span>
         <span class="pill gold">${p.match}% MATCH</span>
       </div>
-      <b>${esc(p.brand)} ${esc(p.name)}</b>
-      <div style="display:flex;gap:8px;margin-top:5px;font-size:10px;color:var(--muted)">
+      <b style="font-size:13px">${esc(p.brand)} ${esc(p.name)}</b>
+      <div style="display:flex;gap:10px;margin-top:6px;font-size:10px;color:var(--muted)">
         <span>SPD ${p.speed}</span><span>CTL ${p.control}</span><span>SPN ${p.spin}</span>
       </div>
-      <div style="margin-top:6px;color:var(--accent);font-weight:700;font-size:11px">${AIEngine.formatPrice(p)}</div>
+      <div style="margin-top:8px;color:var(--accent);font-weight:800;font-size:13px;font-family:var(--font-mono)">${AIEngine.formatPrice(p)}</div>
     </div>`;
 
+  const warnsHTML = rec.warnings.length ? `
+    <div style="background:#3a2926;border:1px solid #7a443e;border-radius:10px;padding:12px;margin-top:12px;font-size:11px;line-height:1.7">
+      <b style="color:var(--danger);display:block;margin-bottom:4px">⚠️ Things to know</b>
+      ${rec.warnings.map(w => `<div>• ${esc(w)}</div>`).join("")}
+    </div>` : "";
+
   $("aiOutput").innerHTML = `
+    <div style="display:flex;gap:10px;margin-bottom:14px">
+      <div style="flex:1;background:linear-gradient(135deg,#253526,#1a241d);border:1px solid var(--line2);border-radius:10px;padding:11px;text-align:center">
+        <div style="font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:3px">OVERALL MATCH</div>
+        <div style="font-size:22px;font-weight:800;color:var(--accent)">${rec.overall}%</div>
+      </div>
+      <div style="flex:1;background:linear-gradient(135deg,#253443,#1a2430);border:1px solid var(--line2);border-radius:10px;padding:11px;text-align:center">
+        <div style="font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:3px">CONFIDENCE</div>
+        <div style="font-size:22px;font-weight:800;color:var(--blue)">${rec.confidence}%</div>
+      </div>
+    </div>
     <div style="color:var(--text);font-size:12px;line-height:1.8;margin-bottom:12px">${esc(rec.reason)}</div>
     ${productCard(rec.blade, "BLADE")}
     ${productCard(rec.forehand, "FOREHAND RUBBER")}
+    <div style="font-size:10px;color:var(--muted);margin:6px 0 0 4px">Blade + FH compatibility: <b style="color:var(--accent)">${rec.compatFH}%</b></div>
     ${productCard(rec.backhand, "BACKHAND RUBBER")}
-    <div style="margin-top:14px;padding:12px;background:#26372b;border-radius:10px;border:1px solid #536d45">
+    <div style="font-size:10px;color:var(--muted);margin:6px 0 0 4px">Blade + BH compatibility: <b style="color:var(--accent)">${rec.compatBH}%</b></div>
+    ${warnsHTML}
+    <div style="margin-top:14px;padding:12px;background:linear-gradient(135deg,#26372b,#1c2820);border-radius:10px;border:1px solid #536d45">
       <div style="font-size:10px;color:var(--muted);margin-bottom:4px">TOTAL ESTIMATED PRICE</div>
-      <div style="font-size:16px;font-weight:800;color:var(--accent)">$${rec.totalUSD} · ${(rec.totalToman / 1000000).toFixed(1)}M Toman</div>
+      <div style="font-size:18px;font-weight:800;color:var(--accent);font-family:var(--font-mono)">$${rec.totalUSD}</div>
     </div>
     <details style="margin-top:14px">
       <summary style="cursor:pointer;color:var(--accent);font-size:12px;font-weight:700">View alternatives →</summary>
       <div style="margin-top:9px">
         <div style="font-size:11px;color:var(--muted);margin-bottom:5px">Alternative blades:</div>
-        ${rec.alternatives.blades.map(b => `<div style="font-size:11px;padding:5px 0">• ${esc(b.brand)} ${esc(b.name)} — ${b.match}% · $${b.priceUSD}</div>`).join("")}
+        ${rec.alternatives.blades.map(b => `<div style="font-size:11px;padding:5px 0;border-bottom:1px solid var(--line)">• ${esc(b.brand)} ${esc(b.name)} — ${b.match}% · $${b.priceUSD}</div>`).join("")}
         <div style="font-size:11px;color:var(--muted);margin:9px 0 5px">Alternative rubbers:</div>
-        ${rec.alternatives.rubbers.map(r => `<div style="font-size:11px;padding:5px 0">• ${esc(r.brand)} ${esc(r.name)} — ${r.match}% · $${r.priceUSD}</div>`).join("")}
+        ${rec.alternatives.rubbers.map(r => `<div style="font-size:11px;padding:5px 0;border-bottom:1px solid var(--line)">• ${esc(r.brand)} ${esc(r.name)} — ${r.match}% · $${r.priceUSD}</div>`).join("")}
       </div>
     </details>
     <button class="btn" style="width:100%;margin-top:12px" onclick="saveRecommendation()">💾 Save Recommendation</button>
@@ -1236,19 +1610,18 @@ async function generateRecommendation() {
     hand: $("aiHand").value,
     grip: $("aiGrip").value
   };
-  $("aiOutput").innerHTML = '<div style="color:var(--muted);font-size:12px">Analyzing your profile...</div>';
+  $("aiOutput").innerHTML = '<div style="color:var(--muted);font-size:12px;text-align:center;padding:20px">🤖 Analyzing 50+ products across 8 dimensions...</div>';
   const provider = Store.get("aiSettings").provider;
   const apiKey = Store.get("aiSettings").apiKey;
 
   const offline = AIEngine.recommend(input);
   if (provider === "offline" || !apiKey) {
-    setTimeout(() => { renderRecommendation(offline, input); toast("Recommendation generated."); }, 400);
+    setTimeout(() => { renderRecommendation(offline, input); toast("Recommendation generated."); }, 500);
     return;
   }
 
-  /* Online AI call (optional) */
   try {
-    const prompt = `You are a table tennis equipment expert. A player has: style=${input.style}, level=${input.level}, priority=${input.priority}, budget=${input.budget} (${AIEngine.budgetRange[input.budget][0]}-${AIEngine.budgetRange[input.budget][1]} USD), dominant hand=${input.hand}, grip=${input.grip}. Give a concise recommendation (max 120 words) explaining the ideal blade and rubbers for this player, mentioning specific models from Butterfly, Stiga, Tibhar, Yasaka, Donic, Xiom, Nittaku.`;
+    const prompt = `You are a table tennis equipment expert. Player profile: style=${input.style}, level=${input.level}, priority=${input.priority}, budget=${input.budget} ($${AIEngine.budgetRange[input.budget][0]}-${AIEngine.budgetRange[input.budget][1]}), hand=${input.hand}, grip=${input.grip}. The offline engine recommends: blade=${offline.blade.brand} ${offline.blade.name}, forehand=${offline.forehand.brand} ${offline.forehand.name}, backhand=${offline.backhand.brand} ${offline.backhand.name}. Give a 100-word explanation of why this setup fits them, mentioning their style and level. Be specific and encouraging.`;
     let text = "";
     if (provider === "openai") {
       const res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -1267,31 +1640,24 @@ async function generateRecommendation() {
       const json = await res.json();
       text = json.candidates?.[0]?.content?.parts?.[0]?.text || "";
     }
+    renderRecommendation(offline, input);
     if (text) {
-      renderRecommendation(offline, input);
-      $("aiOutput").insertAdjacentHTML("afterbegin", `<div style="background:#253443;border:1px solid #3e5670;border-radius:10px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.7"><b style="color:var(--blue)">🤖 AI Explanation:</b><br>${esc(text)}</div>`);
-      toast("AI enhanced recommendation generated.");
-    } else {
-      renderRecommendation(offline, input);
+      $("aiOutput").insertAdjacentHTML("afterbegin", `<div style="background:linear-gradient(135deg,#253443,#1a2430);border:1px solid #3e5670;border-radius:10px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.7"><b style="color:var(--blue);display:block;margin-bottom:4px">🤖 AI Expert Explanation</b>${esc(text)}</div>`);
+      toast("AI-enhanced recommendation ready.");
     }
   } catch (e) {
     renderRecommendation(offline, input);
-    toast("AI online failed, using offline engine.", "error");
+    toast("Online AI failed. Using offline engine.", "error");
   }
 }
 $("generateRec").onclick = generateRecommendation;
 
 function saveRecommendation() {
   if (!window._lastRec) return toast("Generate a recommendation first.", "error");
-  const list = Store.get("saved") || [];
-  const note = {
-    id: uid(),
-    title: "AI Racket: " + window._lastRec.blade.name,
-    body: window._lastRec.reason,
-    date: new Date().toISOString()
-  };
+  const note = { id: uid(), title: "AI Racket: " + window._lastRec.blade.name, body: window._lastRec.reason, date: new Date().toISOString() };
   Store.set("notes", [...Store.get("notes"), note]);
   toast("Recommendation saved to notes.");
+  renderNotes(); checkAchievements();
 }
 window.saveRecommendation = saveRecommendation;
 
@@ -1322,6 +1688,7 @@ $("saveTactic").onclick = () => {
   Store.set("tactics", list);
   $("tacticNotes").value = "";
   toast("Tactical note saved.");
+  renderTactics();
 };
 
 function renderTactics() {
@@ -1337,6 +1704,7 @@ $("saveServe").onclick = () => {
   list.push({ id: uid(), spin: $("serveSpin").value, place: $("servePlace").value, goal: $("serveGoal").value });
   Store.set("serves", list);
   toast("Serve pattern saved.");
+  renderServes();
 };
 
 function renderServes() {
@@ -1377,16 +1745,16 @@ function openLesson(name) {
   $("lessonContent").innerHTML = `
     <div class="eyebrow">LEARNING PATH</div>
     <h2 style="font-size:20px;margin:8px 0">${esc(name)}</h2>
-    <p style="color:var(--muted);font-size:12px;line-height:1.9">This learning path is designed to help you understand the principles, practice fundamentals and apply concepts during real rallies.</p>
+    <p style="color:var(--muted);font-size:12px;line-height:1.9">This learning path helps you understand the principles, practice fundamentals and apply concepts during real rallies.</p>
     <h3 style="font-size:14px;margin-top:14px">Recommended study structure</h3>
     <ol style="color:var(--muted);font-size:12px;line-height:2.2">
       <li>Understand the key concepts and terminology.</li>
-      <li>Observe the technique and identify its main components.</li>
+      <li>Observe the technique and identify its components.</li>
       <li>Practice slowly with emphasis on consistency.</li>
       <li>Increase variation and difficulty progressively.</li>
       <li>Apply the skill in match-like situations.</li>
     </ol>
-    <button class="btn primary" style="margin-top:8px" onclick="bookmarkLesson('${esc(name)}')">☆ Save This Path</button>
+    <button class="btn primary" style="margin-top:8px" onclick="bookmarkLesson('${esc(name).replace(/'/g, "\\'")}')">☆ Save This Path</button>
   `;
 }
 window.openLesson = openLesson;
@@ -1406,7 +1774,7 @@ function renderSaved() {
       <div class="activity-info"><b>${esc(s)}</b><small>Saved learning path</small></div>
       <button class="btn danger sm" onclick="removeSaved(${i})">×</button>
     </div>`).join("") : "No saved paths yet.";
-  $("savedCount") && ($("savedCount").textContent = saved.length);
+  if ($("savedCount")) $("savedCount").textContent = saved.length;
 }
 function removeSaved(i) {
   const saved = Store.get("saved").slice();
@@ -1428,13 +1796,14 @@ $("saveNote").onclick = () => {
   Store.set("notes", list);
   $("noteTitle").value = ""; $("noteBody").value = "";
   toast("Note saved.");
+  renderNotes(); checkAchievements();
 };
 
 function renderNotes() {
   $("notesList").innerHTML = Store.get("notes").length ? Store.get("notes").slice().reverse().map(n => `
     <div class="card" style="padding:12px;margin-top:8px;background:var(--panel2)">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <b>${esc(n.title)}</b>
+        <b style="font-size:12px">${esc(n.title)}</b>
         <button class="btn danger sm" onclick="deleteRecord('notes','${n.id}')">×</button>
       </div>
       <p style="color:var(--muted);font-size:11px;white-space:pre-wrap;margin:6px 0 0">${esc(n.body)}</p>
@@ -1488,7 +1857,7 @@ const QUESTIONS = [
   { q: "What is topspin?", o: ["Forward rotation", "Backward rotation", "No rotation", "Sideways"], a: 0, e: "Topspin is forward rotation." },
   { q: "Purpose of ready position?", o: ["To rest", "To prepare for next shot", "To serve", "To finish rally"], a: 1, e: "Balanced ready position helps respond efficiently." },
   { q: "What happens at 10–10?", o: ["Game ends", "Service changes every point", "One point more", "Change rackets"], a: 1, e: "At deuce, service changes every point until 2-point lead." },
-  { q: "Which grip is most common?", o: ["Penhold", "Shakehand", "Both equal", "Neither"], a: 1, e: "Shakehand is the most common grip worldwide." },
+  { q: "Which grip is most common?", o: ["Penhold", "Shakehand", "Both equal", "Neither"], a: 1, e: "Shakehand is the most common grip." },
   { q: "In doubles, how is the serve made?", o: ["Anywhere", "Diagonally", "Center only", "To the left"], a: 1, e: "Doubles serves must be diagonal." }
 ];
 
@@ -1512,8 +1881,9 @@ function renderQuiz() {
 $("nextQuestion").onclick = () => {
   if (!qAnswered) return toast("Choose an answer first.", "error");
   if (qIndex === QUESTIONS.length - 1) {
-    toast(`Quiz complete! Score: ${qScore}/${QUESTIONS.length}`);
-    openModal("Quiz Complete", `<div style="text-align:center;padding:20px"><div style="font-size:48px;margin-bottom:10px">${qScore >= 5 ? "🏆" : "🎯"}</div><h2>${qScore} / ${QUESTIONS.length}</h2><p style="color:var(--muted)">${qScore >= 6 ? "Excellent!" : qScore >= 4 ? "Good work!" : "Keep practicing!"}</p><button class="btn primary" onclick="closeModal();qIndex=0;qScore=0;renderQuiz()">Restart</button></div>`);
+    Store.set("quizCompleted", true);
+    checkAchievements();
+    openModal("Quiz Complete", `<div style="text-align:center;padding:20px"><div style="font-size:48px;margin-bottom:10px">${qScore >= 5 ? "🏆" : "🎯"}</div><h2 style="margin:0;font-family:var(--font-head)">${qScore} / ${QUESTIONS.length}</h2><p style="color:var(--muted)">${qScore >= 6 ? "Excellent!" : qScore >= 4 ? "Good work!" : "Keep practicing!"}</p><button class="btn primary" onclick="closeModal();qIndex=0;qScore=0;renderQuiz()">Restart</button></div>`);
     qIndex = 0; qScore = 0;
   } else qIndex++;
   renderQuiz();
@@ -1543,26 +1913,25 @@ document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => {
 function beep() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const osc = ctx.createOscillator(); const gain = ctx.createGain();
     osc.connect(gain); gain.connect(ctx.destination);
     osc.frequency.value = 880; gain.gain.value = 0.1;
-    osc.start(); setTimeout(() => { osc.stop(); }, 250);
+    osc.start(); setTimeout(() => osc.stop(), 250);
   } catch (e) {}
 }
 
 /* ============================================================
-   DRILL GENERATOR
+   DRILLS
    ============================================================ */
 const DRILLS = [
-  ["Forehand consistency", "Rally diagonally with controlled forehand strokes. Focus on consistent contact point."],
+  ["Forehand consistency", "Rally diagonally with controlled forehand strokes. Focus on a consistent contact point."],
   ["Backhand placement", "Practice backhand control aimed at different table areas."],
   ["Serve variation", "Alternate serves with different lengths and spins."],
   ["Footwork sequence", "Move between forehand and backhand positions maintaining balance."],
   ["Short-ball control", "Practice controlled short touches and placement."],
   ["Counterattack practice", "Respond to moderate topspin with controlled counterattacks."],
-  ["Falkenberg drill", "Backhand from backhand corner, forehand from middle, forehand from forehand corner."],
-  ["Random placement", "Partner places ball randomly; react quickly and recover to ready position."],
+  ["Falkenberg drill", "Backhand from BH corner, forehand from middle, forehand from FH corner."],
+  ["Random placement", "Partner places ball randomly; react quickly and recover."],
   ["Serve + third ball", "Serve, opponent returns, attack with third ball."],
   ["Pivot drill", "Backhand from middle then pivot for forehand."]
 ];
@@ -1627,7 +1996,7 @@ function checkAchievements() {
   });
   if (newUnlocks.length) {
     Store.set("achievements", unlocked);
-    newUnlocks.forEach(a => toast(`🏆 Achievement: ${a.title}`, ""));
+    newUnlocks.forEach(a => toast(`🏆 Achievement: ${a.title}`));
   }
 }
 
@@ -1637,11 +2006,13 @@ function renderAchievements() {
   $("achievementGrid").innerHTML = ACHIEVEMENTS.map(a => {
     const done = unlocked.includes(a.id);
     return `
-      <div class="card" style="padding:16px;${done ? "border-color:var(--accent);background:linear-gradient(135deg,#253526,#1a241d)" : "opacity:.65"}">
+      <div class="card" style="padding:16px;${done ? "border-color:var(--accent);background:linear-gradient(135deg,#253526,#1a241d)" : "opacity:.6"}">
         <div style="font-size:36px;text-align:center;margin-bottom:8px">${a.icon}</div>
         <h3 style="margin:0 0 5px;font-size:13px;text-align:center">${a.title}</h3>
         <p style="color:var(--muted);font-size:11px;text-align:center;margin:0;line-height:1.6">${a.desc}</p>
-        ${done ? '<div style="text-align:center;margin-top:8px"><span class="pill">✓ UNLOCKED</span></div>' : '<div style="text-align:center;margin-top:8px"><span class="pill blue">LOCKED</span></div>'}
+        <div style="text-align:center;margin-top:8px">
+          <span class="pill ${done ? "" : "blue"}">${done ? "✓ UNLOCKED" : "LOCKED"}</span>
+        </div>
       </div>`;
   }).join("");
 }
@@ -1657,8 +2028,12 @@ function renderPlanner() {
     return `
       <div class="card" style="padding:10px;min-height:140px">
         <div style="font-size:11px;font-weight:800;color:var(--accent);margin-bottom:7px">${d.toUpperCase()}</div>
-        ${items.map((it, i) => `<div style="font-size:10px;padding:5px 6px;background:var(--panel2);border-radius:6px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center"><span>${esc(it)}</span><button onclick="removePlannerItem('${d}',${i})" style="color:var(--danger);font-size:12px;cursor:pointer">×</button></div>`).join("")}
-        <button class="btn sm" style="width:100%;margin-top:5px;font-size:10px" onclick="addPlannerItem('${d}')">+ Add</button>
+        ${items.map((it, i) => `
+          <div style="font-size:10px;padding:5px 6px;background:var(--panel2);border-radius:6px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:4px">
+            <span style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(it)}</span>
+            <button onclick="removePlannerItem('${d}',${i})" style="color:var(--danger);font-size:13px;line-height:1">×</button>
+          </div>`).join("")}
+        <button class="btn sm" style="width:100%;margin-top:5px;font-size:10px;padding:4px" onclick="addPlannerItem('${d}')">+ Add</button>
       </div>`;
   }).join("");
   $("weeklyFocus").value = Store.get("weeklyFocus") || "";
@@ -1688,6 +2063,31 @@ $("saveWeeklyFocus").onclick = () => {
   $("weeklyFocusSaved").textContent = "Focus saved: " + $("weeklyFocus").value.trim();
   toast("Weekly focus saved.");
 };
+
+/* ============================================================
+   SHOP - Coming Soon
+   ============================================================ */
+function renderShopState() {
+  const notes = Store.get("shopNotifications") || [];
+  if (notes.length) {
+    const el = $("shopNotifyEmail");
+    if (el) el.placeholder = `Already subscribed (${notes.length} email${notes.length > 1 ? "s" : ""})`;
+  }
+}
+
+function notifyShopLaunch() {
+  const email = $("shopNotifyEmail").value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return toast("Please enter a valid email address.", "error");
+  }
+  const list = Store.get("shopNotifications").slice();
+  if (list.includes(email)) return toast("You're already on the list!", "error");
+  list.push(email);
+  Store.set("shopNotifications", list);
+  $("shopNotifyEmail").value = "";
+  toast("🎉 You're on the launch list! We'll notify you.");
+}
+window.notifyShopLaunch = notifyShopLaunch;
 
 /* ============================================================
    PROFILE
@@ -1737,7 +2137,7 @@ $("importFile").onchange = async e => {
   e.target.value = "";
 };
 $("clearData").onclick = () => {
-  if (!confirm("This will permanently clear all DANESH SPIN data. Continue?")) return;
+  if (!confirm("This will permanently clear all data. Continue?")) return;
   Store.state = structuredClone(defaults);
   Store.save();
   fullRender();
@@ -1745,38 +2145,24 @@ $("clearData").onclick = () => {
 };
 
 /* ============================================================
-   GLOBAL SEARCH
+   GLOBAL SEARCH & COMMAND PALETTE
    ============================================================ */
-$("globalSearch").oninput = e => {
-  const q = e.target.value.toLowerCase().trim();
-  if (!q) return;
-  /* Search commands first */
-  const matches = searchAll(q);
-  if (matches.length) {
-    openCmdPaletteWithResults(matches);
-  }
-};
-
 function searchAll(q) {
   const results = [];
-  /* Pages */
-  const pages = ["dashboard", "academy", "training", "planner", "analytics", "matches", "tactics", "rules", "aiadvisor", "equipment", "library", "achievements", "profile"];
+  const pages = ["dashboard","academy","training","planner","analytics","matches","tactics","rules","aiadvisor","equipment","library","shop","achievements","profile"];
   pages.forEach(p => {
     if (p.includes(q)) results.push({ type: "page", label: p.charAt(0).toUpperCase() + p.slice(1), action: () => showPage(p), icon: "▦" });
   });
-  /* Products */
   PRODUCTS.forEach(pr => {
     if (pr.name.toLowerCase().includes(q) || pr.brand.toLowerCase().includes(q)) {
-      results.push({ type: "product", label: pr.name, sub: pr.brand, action: () => openProduct(pr.id), icon: pr.cat === "blade" ? "🏓" : "◉" });
+      results.push({ type: "product", label: pr.name, sub: pr.brand + " · $" + pr.priceUSD, action: () => openProduct(pr.id), icon: pr.cat === "blade" ? "🏓" : "◉" });
     }
   });
-  /* Notes */
   Store.get("notes").forEach(n => {
     if (n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q)) {
       results.push({ type: "note", label: n.title, sub: n.body.slice(0, 40), action: () => showPage("library"), icon: "▤" });
     }
   });
-  /* Terms */
   TERMS.forEach(t => {
     if (t[0].toLowerCase().includes(q)) {
       results.push({ type: "term", label: t[0], sub: t[1].slice(0, 50), action: () => showPage("library"), icon: "◈" });
@@ -1785,14 +2171,10 @@ function searchAll(q) {
   return results.slice(0, 12);
 }
 
-/* ============================================================
-   COMMAND PALETTE
-   ============================================================ */
 const CMD_OVERLAY = $("cmdOverlay");
 const CMD_INPUT = $("cmdInput");
 const CMD_RESULTS = $("cmdResults");
-let cmdActiveIndex = 0;
-let cmdCurrentResults = [];
+let cmdActiveIndex = 0, cmdCurrentResults = [];
 
 function openCmdPalette() {
   CMD_OVERLAY.classList.add("open");
@@ -1802,12 +2184,6 @@ function openCmdPalette() {
 }
 function closeCmdPalette() { CMD_OVERLAY.classList.remove("open"); }
 
-function openCmdPaletteWithResults(results) {
-  cmdCurrentResults = results;
-  CMD_OVERLAY.classList.add("open");
-  renderCmdResultList(results);
-}
-
 function renderCmdResults(q) {
   const query = q.toLowerCase().trim();
   const commands = [
@@ -1816,13 +2192,13 @@ function renderCmdResults(q) {
     { label: "Log Training Session", action: () => showPage("training"), icon: "◷", sub: "Action" },
     { label: "Add Match", action: () => showPage("matches"), icon: "⚑", sub: "Action" },
     { label: "Weekly Planner", action: () => showPage("planner"), icon: "▤", sub: "Page" },
+    { label: "Shop (Coming Soon)", action: () => showPage("shop"), icon: "🛍", sub: "Store" },
     { label: "Achievements", action: () => showPage("achievements"), icon: "🏆", sub: "Page" },
     { label: "Analytics", action: () => showPage("analytics"), icon: "▥", sub: "Page" },
     { label: "Equipment Studio", action: () => showPage("equipment"), icon: "◈", sub: "Page" },
     { label: "Export Backup", action: exportData, icon: "⇩", sub: "Action" },
     { label: "Toggle Theme", action: toggleTheme, icon: "◐", sub: "Action" }
   ];
-  /* Merge dynamic search */
   let results = query ? searchAll(query) : commands;
   if (query) results = [...commands.filter(c => c.label.toLowerCase().includes(query)), ...results];
   cmdCurrentResults = results.slice(0, 12);
@@ -1830,10 +2206,7 @@ function renderCmdResults(q) {
 }
 
 function renderCmdResultList(list) {
-  if (!list.length) {
-    CMD_RESULTS.innerHTML = '<div class="empty">No results.</div>';
-    return;
-  }
+  if (!list.length) { CMD_RESULTS.innerHTML = '<div class="empty">No results.</div>'; return; }
   cmdActiveIndex = 0;
   CMD_RESULTS.innerHTML = list.map((r, i) => `
     <div class="cmd-item ${i === 0 ? "active" : ""}" data-index="${i}">
@@ -1866,14 +2239,21 @@ function updateCmdActive() {
 }
 CMD_OVERLAY.onclick = e => { if (e.target.id === "cmdOverlay") closeCmdPalette(); };
 
-/* Keyboard shortcut Cmd+K / Ctrl+K */
 document.addEventListener("keydown", e => {
-  if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-    e.preventDefault();
-    openCmdPalette();
-  }
+  if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); openCmdPalette(); }
   if (e.key === "Escape") { closeCmdPalette(); closeModal(); }
 });
+
+$("globalSearch").oninput = e => {
+  const q = e.target.value.toLowerCase().trim();
+  if (!q) return;
+  const matches = searchAll(q);
+  if (matches.length) {
+    cmdCurrentResults = matches;
+    CMD_OVERLAY.classList.add("open");
+    renderCmdResultList(matches);
+  }
+};
 
 /* ============================================================
    FULL RENDER
@@ -1896,15 +2276,12 @@ function fullRender() {
   renderAchievements();
   renderPlanner();
   renderCatalog();
+  renderShopState();
   fillProfile();
   loadAISettings();
   checkAchievements();
 }
-
-/* Listen to store changes */
-Store.on("change", () => {
-  /* selective re-render based on key */
-});
+window.fullRender = fullRender;
 
 /* ============================================================
    BOOT
@@ -1916,4 +2293,4 @@ Store.on("change", () => {
 })();
 </script>
 </body>
-</html>                                                                                                                                                                                                                                           
+</html>
