@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080c09">
-<meta name="description" content="DANESH SPIN PRO — Table Tennis Performance Academy.">
 <title>DANESH SPIN PRO — Table Tennis Performance Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,21 +38,20 @@ button,input,textarea,select{font:inherit;color:inherit;font-family:inherit}
 button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
 ::selection{background:var(--accent-soft);color:var(--accent)}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:10px;border:2px solid var(--bg)}
-::-webkit-scrollbar-thumb:hover{background:var(--border-3)}
 
-.intro{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .8s var(--ease),visibility .8s;opacity:1;visibility:visible}
+/* INTRO */
+.intro{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .8s var(--ease),visibility .8s}
 .intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .intro::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(200,245,105,.15),transparent 50%),radial-gradient(circle at 70% 60%,rgba(127,179,244,.1),transparent 50%);animation:introPulse 6s ease-in-out infinite}
 @keyframes introPulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
 .intro-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,245,105,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,105,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at center,black 30%,transparent 75%);-webkit-mask-image:radial-gradient(circle at center,black 30%,transparent 75%);animation:gridMove 20s linear infinite}
 @keyframes gridMove{from{background-position:0 0}to{background-position:60px 60px}}
 .intro-content{position:relative;z-index:2;max-width:820px;padding:40px 32px;text-align:center}
-.intro-logo{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a1308;font-family:var(--font-display);font-weight:800;font-size:32px;letter-spacing:-2px;margin-bottom:28px;box-shadow:0 20px 60px var(--accent-glow),0 0 0 1px rgba(255,255,255,.06) inset;animation:logoEntry 1s var(--ease-spring) both;position:relative}
+.intro-logo{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a1308;font-family:var(--font-display);font-weight:800;font-size:32px;letter-spacing:-2px;margin-bottom:28px;box-shadow:0 20px 60px var(--accent-glow);animation:logoEntry 1s var(--ease-spring) both;position:relative}
 .intro-logo::after{content:"";position:absolute;inset:-8px;border-radius:28px;border:1px solid var(--accent);opacity:.3;animation:logoRing 2s ease-out infinite}
 @keyframes logoRing{0%{transform:scale(.9);opacity:.5}100%{transform:scale(1.25);opacity:0}}
 @keyframes logoEntry{from{opacity:0;transform:scale(.6) rotate(-15deg)}to{opacity:1;transform:scale(1) rotate(0)}}
@@ -71,13 +69,12 @@ img{max-width:100%;display:block}
 .intro-enter.show{opacity:1;transform:translateY(0)}
 .intro-enter:hover{transform:translateY(-2px);box-shadow:0 22px 60px var(--accent-glow)}
 
+/* APP */
 .app{min-height:100vh;opacity:0;transition:opacity .6s var(--ease)}
 .app.ready{opacity:1}
 .sidebar{width:260px;position:fixed;inset:0 auto 0 0;background:linear-gradient(180deg,var(--surface-1),#0a100c);border-right:1px solid var(--border);padding:22px 14px;display:flex;flex-direction:column;z-index:20;transition:transform .3s var(--ease);overflow-y:auto}
-.sidebar::-webkit-scrollbar{width:4px}
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 24px;margin-bottom:6px;border-bottom:1px solid var(--border)}
 .brand-mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a1308;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:19px;letter-spacing:-1px;box-shadow:var(--sh-accent);flex-shrink:0}
-.brand-text{min-width:0}
 .brand-name{font-family:var(--font-display);font-size:15px;font-weight:800;letter-spacing:1.2px;line-height:1.1}
 .brand-sub{font-size:8.5px;color:var(--muted);letter-spacing:2px;margin-top:4px;font-weight:600}
 .nav-label{font-size:9.5px;color:var(--muted-2);letter-spacing:1.8px;font-weight:800;padding:16px 12px 8px;text-transform:uppercase}
@@ -98,11 +95,10 @@ img{max-width:100%;display:block}
 .breadcrumb strong{color:var(--text);font-weight:700}
 .top-actions{display:flex;align-items:center;gap:9px}
 .icon-btn{border:1px solid var(--border-2);background:var(--surface-2);color:var(--text-2);border-radius:var(--r-sm);width:38px;height:38px;display:grid;place-items:center;transition:var(--dur-fast);font-size:14px;flex-shrink:0}
-.icon-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface-3);transform:translateY(-1px)}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface-3)}
 .search-wrap{position:relative;display:flex;align-items:center}
-.search-wrap input{width:220px;background:var(--surface-2);border:1px solid var(--border-2);color:var(--text);padding:10px 14px;border-radius:var(--r-sm);outline:none;font-size:12px;padding-right:52px;transition:var(--dur-fast)}
-.search-wrap input::placeholder{color:var(--muted)}
-.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow-2);background:var(--surface-3)}
+.search-wrap input{width:220px;background:var(--surface-2);border:1px solid var(--border-2);color:var(--text);padding:10px 14px;border-radius:var(--r-sm);outline:none;font-size:12px;padding-right:52px}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow-2)}
 .search-kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--muted);background:var(--surface-4);padding:2px 6px;border-radius:5px;border:1px solid var(--border-2);font-family:var(--font-mono);pointer-events:none;font-weight:600}
 .content{max-width:1500px;margin:0 auto;padding:28px 32px 60px}
 .page{display:none}
@@ -114,21 +110,17 @@ h1{font-family:var(--font-display);font-size:clamp(24px,3vw,32px);letter-spacing
 h2{font-family:var(--font-display);font-weight:700}
 h3{font-family:var(--font-display);font-weight:600}
 .subtitle{color:var(--muted);font-size:13px;line-height:1.6;max-width:600px}
-.btn{border:1px solid var(--border-2);border-radius:var(--r-sm);background:var(--surface-2);color:var(--text);padding:10px 16px;font-weight:700;font-size:12px;transition:var(--dur-fast);display:inline-flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap;line-height:1.2;letter-spacing:.2px;position:relative;overflow:hidden}
+.btn{border:1px solid var(--border-2);border-radius:var(--r-sm);background:var(--surface-2);color:var(--text);padding:10px 16px;font-weight:700;font-size:12px;transition:var(--dur-fast);display:inline-flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap;line-height:1.2}
 .btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface-3);transform:translateY(-1px)}
-.btn:active{transform:translateY(0) scale(.98)}
 .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a1308;border-color:transparent;box-shadow:var(--sh-accent)}
 .btn.primary:hover{color:#0a1308;box-shadow:var(--sh-accent-lg);transform:translateY(-2px)}
 .btn.danger{color:var(--danger);border-color:rgba(241,118,105,.25)}
-.btn.danger:hover{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
-.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
-.btn.ghost:hover{background:var(--surface-3);color:var(--text);border-color:transparent}
+.btn.danger:hover{background:var(--danger-soft);border-color:var(--danger)}
 .btn.sm{padding:6px 11px;font-size:11px;border-radius:var(--r-xs)}
-.btn.lg{padding:13px 22px;font-size:13px;border-radius:var(--r-md)}
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 .grid{display:grid;gap:16px}
 .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
-.card{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;box-shadow:var(--sh-sm);transition:border-color var(--dur-fast),transform var(--dur-fast)}
+.card{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;box-shadow:var(--sh-sm);transition:border-color var(--dur-fast)}
 .card:hover{border-color:var(--border-2)}
 .card.stat-card{padding:18px;position:relative;overflow:hidden}
 .card.stat-card::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border-3),transparent)}
@@ -142,7 +134,7 @@ h3{font-family:var(--font-display);font-weight:600}
 .negative{color:var(--danger)}
 .hero{min-height:230px;position:relative;overflow:hidden;background:linear-gradient(115deg,#1a2d20 0%,#0d1a13 50%,#152a1c 100%);border:1px solid var(--border-2);border-radius:var(--r-xl);padding:32px;display:flex;align-items:center;margin-bottom:18px;box-shadow:var(--sh-lg)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 25%,var(--accent-glow-2),transparent 55%);pointer-events:none}
-.hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(200,245,105,.14);right:4%;top:-120px;box-shadow:0 0 0 36px rgba(200,245,105,.018),0 0 0 76px rgba(200,245,105,.012),inset 0 0 80px rgba(200,245,105,.04);pointer-events:none;animation:heroOrbit 20s linear infinite}
+.hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(200,245,105,.14);right:4%;top:-120px;box-shadow:0 0 0 36px rgba(200,245,105,.018),0 0 0 76px rgba(200,245,105,.012);pointer-events:none;animation:heroOrbit 20s linear infinite}
 @keyframes heroOrbit{to{transform:rotate(360deg)}}
 .hero-content{max-width:560px;position:relative;z-index:1}
 .hero-tag{font-size:10px;letter-spacing:2.4px;color:var(--accent);font-weight:800;display:inline-flex;align-items:center;gap:8px}
@@ -153,36 +145,35 @@ h3{font-family:var(--font-display);font-weight:600}
 .hero-art{position:absolute;right:8%;font-size:120px;opacity:.13;transform:rotate(-15deg);filter:blur(.5px);animation:heroArt 8s ease-in-out infinite}
 @keyframes heroArt{0%,100%{transform:rotate(-15deg) translateY(0)}50%{transform:rotate(-12deg) translateY(-12px)}}
 .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
-.section-title h3{font-size:14px;margin:0;font-weight:700;letter-spacing:-.2px}
+.section-title h3{font-size:14px;margin:0;font-weight:700}
 .section-title span{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;font-weight:700}
 .progress-line{height:7px;background:var(--surface-4);border-radius:var(--r-full);overflow:hidden;margin:10px 0}
-.progress-line span{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:var(--r-full);transition:width .6s var(--ease);box-shadow:0 0 12px var(--accent-glow)}
+.progress-line span{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:var(--r-full);transition:width .6s var(--ease)}
 .activity-list{display:flex;flex-direction:column;gap:12px}
 .activity{display:flex;align-items:center;gap:11px}
 .activity-icon{width:38px;height:38px;border-radius:10px;background:var(--surface-3);border:1px solid var(--border-2);display:grid;place-items:center;flex-shrink:0;font-size:15px}
 .activity-info{flex:1;min-width:0}
-.activity-info b{font-size:12.5px;display:block;font-weight:600;line-height:1.3}
+.activity-info b{font-size:12.5px;display:block;font-weight:600}
 .activity-info small{color:var(--muted);font-size:10.5px}
 .activity-time{font-size:10px;color:var(--muted);white-space:nowrap;font-family:var(--font-mono);font-weight:500}
 .course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .course-card{transition:transform var(--dur),border-color var(--dur),box-shadow var(--dur);cursor:pointer;padding:16px}
 .course-card:hover{transform:translateY(-4px);border-color:var(--border-3);box-shadow:var(--sh-lg)}
 .course-cover{height:110px;border-radius:var(--r-md);margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative;overflow:hidden;border:1px solid var(--border-2)}
-.course-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.06),transparent 60%);pointer-events:none}
 .cover-a{background:linear-gradient(135deg,#25452f,#132318)}
 .cover-b{background:linear-gradient(135deg,#3d3a28,#1e1d14)}
 .cover-c{background:linear-gradient(135deg,#22374a,#0f1a22)}
 .cover-d{background:linear-gradient(135deg,#4a302c,#1f1312)}
 .cover-e{background:linear-gradient(135deg,#362d4a,#181320)}
 .cover-f{background:linear-gradient(135deg,#2f4038,#131f18)}
-.course-card h3{font-size:14.5px;margin:0 0 6px;font-weight:700;letter-spacing:-.3px}
+.course-card h3{font-size:14.5px;margin:0 0 6px;font-weight:700}
 .course-card p{font-size:11.5px;color:var(--muted);line-height:1.6;min-height:36px;margin:0}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .field label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.8px;text-transform:uppercase}
-.field input,.field select,.field textarea{width:100%;background:var(--surface-1);border:1px solid var(--border-2);border-radius:var(--r-sm);color:var(--text);padding:11px 13px;outline:none;font-size:13px;transition:var(--dur-fast)}
+.field input,.field select,.field textarea{width:100%;background:var(--surface-1);border:1px solid var(--border-2);border-radius:var(--r-sm);color:var(--text);padding:11px 13px;outline:none;font-size:13px}
 .field textarea{min-height:82px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow-2);background:var(--surface-2)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow-2)}
 .table-wrap{overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--border)}
 table{width:100%;border-collapse:collapse;min-width:500px}
 th{text-align:left;font-size:10px;color:var(--muted);font-weight:700;padding:12px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.8px;background:var(--surface-1)}
@@ -193,7 +184,6 @@ tr:hover td{background:rgba(200,245,105,.025)}
 .pill.warn{background:var(--danger-soft);color:var(--danger)}
 .pill.gold{background:var(--gold-soft);color:var(--gold)}
 .pill.blue{background:var(--blue-soft);color:var(--blue)}
-.pill.purple{background:var(--purple-soft);color:var(--purple)}
 .bar-chart{height:160px;display:flex;align-items:flex-end;gap:10px;padding-top:20px}
 .bar{flex:1;background:linear-gradient(180deg,var(--surface-4),var(--surface-2));border-radius:var(--r-xs) var(--r-xs) 0 0;position:relative;min-width:12px;transition:height .5s var(--ease);border:1px solid var(--border-2);border-bottom:0}
 .bar.active{background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 0 20px var(--accent-glow);border-color:var(--accent)}
@@ -202,72 +192,61 @@ tr:hover td{background:rgba(200,245,105,.025)}
 .timer-display{font-family:var(--font-mono);font-size:64px;font-weight:700;text-align:center;letter-spacing:4px;margin:24px 0;color:var(--accent);text-shadow:0 0 30px var(--accent-glow)}
 .timer-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
 .timer-presets{display:flex;justify-content:center;gap:7px;margin-top:16px;flex-wrap:wrap}
-.quiz-option{display:block;width:100%;text-align:left;padding:13px 16px;margin:7px 0;background:var(--surface-1);border:1px solid var(--border-2);border-radius:var(--r-sm);color:var(--text);font-size:13px;transition:var(--dur-fast);font-weight:500}
-.quiz-option:hover{border-color:var(--accent);background:var(--surface-2);transform:translateX(3px)}
+.quiz-option{display:block;width:100%;text-align:left;padding:13px 16px;margin:7px 0;background:var(--surface-1);border:1px solid var(--border-2);border-radius:var(--r-sm);color:var(--text);font-size:13px;font-weight:500}
+.quiz-option:hover{border-color:var(--accent);background:var(--surface-2)}
 .quiz-option.correct{border-color:var(--accent);background:linear-gradient(135deg,rgba(200,245,105,.1),transparent);color:var(--accent)}
 .quiz-option.wrong{border-color:var(--danger);background:linear-gradient(135deg,var(--danger-soft),transparent);color:var(--danger)}
-.flashcard{min-height:190px;display:grid;place-items:center;text-align:center;border-radius:var(--r-lg);background:linear-gradient(140deg,var(--surface-3),var(--surface-1));border:1px solid var(--border-2);padding:26px;cursor:pointer;transition:var(--dur)}
-.flashcard:hover{border-color:var(--accent);transform:scale(1.015);box-shadow:var(--sh-md)}
+.flashcard{min-height:190px;display:grid;place-items:center;text-align:center;border-radius:var(--r-lg);background:linear-gradient(140deg,var(--surface-3),var(--surface-1));border:1px solid var(--border-2);padding:26px;cursor:pointer}
+.flashcard:hover{border-color:var(--accent)}
 .flashcard strong{font-size:23px;font-family:var(--font-display);display:block;font-weight:700}
 .flashcard small{color:var(--muted);margin-top:10px;display:block;font-size:12px;line-height:1.7}
 .court{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;background:linear-gradient(135deg,#2a5544,#1d3d31);padding:14px;border-radius:var(--r-md);max-width:480px;border:1px solid var(--border-2)}
-.court button{aspect-ratio:1.2;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);border-radius:var(--r-xs);color:white;font-size:11px;font-weight:600;transition:var(--dur-fast)}
-.court button:hover{background:rgba(255,255,255,.18)}
-.court button.selected{background:var(--accent);color:#15200e;font-weight:800;border-color:var(--accent);box-shadow:0 0 16px var(--accent-glow)}
-.toast{position:fixed;right:22px;bottom:22px;background:linear-gradient(135deg,var(--surface-3),var(--surface-2));color:var(--text);padding:14px 18px;border:1px solid var(--border-3);border-radius:var(--r-md);box-shadow:var(--sh-xl);z-index:200;opacity:0;transform:translateY(20px);transition:var(--dur);pointer-events:none;font-size:12.5px;max-width:340px;font-weight:500;display:flex;align-items:center;gap:10px}
+.court button{aspect-ratio:1.2;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);border-radius:var(--r-xs);color:white;font-size:11px;font-weight:600}
+.court button.selected{background:var(--accent);color:#15200e;font-weight:800;border-color:var(--accent)}
+.toast{position:fixed;right:22px;bottom:22px;background:linear-gradient(135deg,var(--surface-3),var(--surface-2));color:var(--text);padding:14px 18px;border:1px solid var(--border-3);border-radius:var(--r-md);box-shadow:var(--sh-xl);z-index:200;opacity:0;transform:translateY(20px);transition:var(--dur);pointer-events:none;font-size:12.5px;max-width:340px;font-weight:500}
 .toast.show{opacity:1;transform:translateY(0)}
 .toast.error{background:linear-gradient(135deg,rgba(58,38,36,.95),var(--surface-2));border-color:rgba(241,118,105,.5)}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:150;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
-.modal-overlay.open{display:flex;animation:fadeIn .2s}
-.modal{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border-2);border-radius:var(--r-xl);max-width:620px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:var(--sh-xl);animation:modalSlide .3s var(--ease-spring)}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes modalSlide{from{transform:translateY(30px) scale(.96);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.modal-overlay.open{display:flex}
+.modal{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border-2);border-radius:var(--r-xl);max-width:620px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:var(--sh-xl)}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.modal-head h3{margin:0;font-size:19px;font-weight:700;letter-spacing:-.3px}
+.modal-head h3{margin:0;font-size:19px;font-weight:700}
 .cmd-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;display:none;align-items:flex-start;justify-content:center;padding:12vh 20px 20px;backdrop-filter:blur(10px)}
-.cmd-overlay.open{display:flex;animation:fadeIn .2s}
-.cmd-box{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border-2);border-radius:var(--r-lg);max-width:580px;width:100%;box-shadow:var(--sh-xl);overflow:hidden;animation:modalSlide .25s var(--ease-spring)}
+.cmd-overlay.open{display:flex}
+.cmd-box{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border-2);border-radius:var(--r-lg);max-width:580px;width:100%;box-shadow:var(--sh-xl);overflow:hidden}
 .cmd-input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--border);padding:17px 20px;font-size:15px;outline:none;font-weight:500}
-.cmd-input::placeholder{color:var(--muted)}
 .cmd-results{max-height:400px;overflow-y:auto;padding:6px}
-.cmd-item{padding:11px 15px;border-radius:var(--r-sm);cursor:pointer;display:flex;align-items:center;gap:11px;font-size:13px;transition:var(--dur-fast);font-weight:500}
+.cmd-item{padding:11px 15px;border-radius:var(--r-sm);cursor:pointer;display:flex;align-items:center;gap:11px;font-size:13px;font-weight:500}
 .cmd-item:hover,.cmd-item.active{background:var(--accent-soft);color:var(--accent)}
 .cmd-item small{color:var(--muted);font-size:10px;margin-left:auto;font-family:var(--font-mono)}
 .empty{text-align:center;padding:28px;color:var(--muted);font-size:12px;line-height:1.7}
 .footer{text-align:center;color:var(--muted-2);font-size:10px;padding:32px 0 0;letter-spacing:.8px;font-weight:600}
 .catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px}
-.product-card{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border);border-radius:var(--r-md);padding:14px;cursor:pointer;transition:transform var(--dur),border-color var(--dur),box-shadow var(--dur);position:relative;overflow:hidden}
+.product-card{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border);border-radius:var(--r-md);padding:14px;cursor:pointer;position:relative;overflow:hidden}
 .product-card::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border-3),transparent)}
-.product-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--sh-lg),0 0 30px var(--accent-glow-2)}
+.product-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--sh-lg)}
 .product-price{color:var(--accent);font-weight:800;font-size:14px;margin-top:9px;font-family:var(--font-mono)}
 .product-stats{display:flex;gap:9px;margin-top:7px;font-size:10px;color:var(--muted);font-family:var(--font-mono);font-weight:500}
 .shop-hero{position:relative;min-height:540px;border-radius:var(--r-xl);background:linear-gradient(135deg,#101e16 0%,#080f0b 40%,#132a1c 100%);border:1px solid var(--border-2);padding:50px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;box-shadow:var(--sh-xl)}
 .shop-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,var(--accent-glow),transparent 45%),radial-gradient(circle at 80% 70%,var(--blue-soft),transparent 45%);pointer-events:none}
-.shop-hero::after{content:"";position:absolute;width:700px;height:700px;border-radius:50%;border:1px solid rgba(200,245,105,.1);top:-250px;right:-250px;box-shadow:0 0 0 70px rgba(200,245,105,.018),0 0 0 140px rgba(200,245,105,.012);pointer-events:none;animation:heroOrbit 30s linear infinite}
 .shop-content{position:relative;z-index:1;max-width:640px}
 .shop-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:var(--r-full);background:var(--gold-soft);color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;border:1px solid rgba(232,199,122,.3);margin-bottom:22px}
-.shop-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 2s ease-in-out infinite}
 .shop-title{font-family:var(--font-display);font-size:clamp(40px,7vw,68px);font-weight:800;letter-spacing:-2.5px;line-height:1;margin:0 0 18px;background:linear-gradient(135deg,#fff,var(--accent) 50%,#7fb83a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% 200%;animation:shimmer 5s ease-in-out infinite}
 @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .shop-subtitle{font-size:15px;color:var(--text-2);line-height:1.75;margin:0 0 32px;max-width:500px;margin-left:auto;margin-right:auto}
 .shop-features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;max-width:600px;width:100%}
-.shop-feature{background:rgba(255,255,255,.03);border:1px solid var(--border-2);border-radius:var(--r-md);padding:18px 14px;text-align:center;transition:var(--dur);backdrop-filter:blur(10px)}
-.shop-feature:hover{border-color:var(--accent);transform:translateY(-4px);background:var(--accent-soft);box-shadow:var(--sh-md)}
+.shop-feature{background:rgba(255,255,255,.03);border:1px solid var(--border-2);border-radius:var(--r-md);padding:18px 14px;text-align:center}
 .shop-feature-icon{font-size:28px;margin-bottom:10px;display:block}
 .shop-feature-title{font-size:12.5px;font-weight:800;color:var(--text);margin-bottom:5px}
 .shop-feature-desc{font-size:10.5px;color:var(--muted);line-height:1.5}
 .shop-notify{margin-top:36px;display:flex;gap:9px;max-width:440px;width:100%;position:relative;z-index:1}
-.shop-notify input{flex:1;background:rgba(0,0,0,.5);border:1px solid var(--border-2);border-radius:var(--r-sm);padding:13px 15px;color:var(--text);outline:none;font-size:13px;transition:var(--dur-fast)}
-.shop-notify input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow-2)}
-.shop-notify button{padding:13px 22px;border-radius:var(--r-sm);background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a1308;font-weight:800;font-size:12px;transition:var(--dur-fast);white-space:nowrap;box-shadow:var(--sh-accent)}
-.shop-notify button:hover{transform:translateY(-2px);box-shadow:var(--sh-accent-lg)}
+.shop-notify input{flex:1;background:rgba(0,0,0,.5);border:1px solid var(--border-2);border-radius:var(--r-sm);padding:13px 15px;color:var(--text);outline:none;font-size:13px}
+.shop-notify button{padding:13px 22px;border-radius:var(--r-sm);background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a1308;font-weight:800;font-size:12px;white-space:nowrap;box-shadow:var(--sh-accent)}
 body.light{--bg:#eef1ea;--surface-1:#fff;--surface-2:#fafcf8;--surface-3:#f1f5ed;--surface-4:#e8ede4;--border:#dbe1d7;--border-2:#c9d2c3;--border-3:#b3c0ad;--text:#1c2820;--text-2:#3a4a40;--muted:#6f7d72;--muted-2:#8a958e;--accent:#5a8f1f;--accent-2:#4a7a15;--accent-soft:rgba(90,143,31,.1);--accent-glow:rgba(90,143,31,.25);--accent-glow-2:rgba(90,143,31,.08)}
-body.light{background-image:none}
 body.light .sidebar{background:linear-gradient(180deg,#fbfdf9,#f4f7f0)}
 body.light .topbar{background:rgba(238,241,234,.85)}
 body.light .hero{background:linear-gradient(115deg,#2c4433,#1a2a1f 50%,#223022);color:#fff}
-body.light .hero p{color:#d2dfd3}
-body.light .hero h2{color:#fff}
+body.light .hero p,body.light .hero h2{color:#fff}
 body.light .nav{color:#657268}
 body.light .nav.active,body.light .nav:hover{color:var(--accent);background:var(--accent-soft)}
 body.light .field input,body.light .field select,body.light .field textarea,body.light .quiz-option{background:#f7f9f5;color:var(--text)}
@@ -276,34 +255,30 @@ body.light .cmd-box,body.light .modal{background:#fff}
 body.light .product-card{background:linear-gradient(135deg,#fff,#f7f9f5)}
 body.light .shop-hero{background:linear-gradient(135deg,#dbe8d4,#eef4ea 40%,#d4e2cc)}
 body.light .shop-title{background:linear-gradient(135deg,#1c2820,#4a6b2e 50%,#7fb83a);-webkit-background-clip:text;background-clip:text}
-body.light .shop-feature{background:rgba(0,0,0,.03);border-color:#c9d2c3}
-body.light .intro{background:var(--bg)}
-body.light .intro::before{background:radial-gradient(circle at 30% 40%,rgba(90,143,31,.2),transparent 50%),radial-gradient(circle at 70% 60%,rgba(127,179,244,.12),transparent 50%)}
-body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(90,143,31,.06) 1px,transparent 1px)}
 .mobile-menu{display:none}
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.course-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr!important}.shop-features{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.sidebar{transform:translateX(-100%);width:270px}.sidebar.open{transform:translateX(0);box-shadow:20px 0 60px rgba(0,0,0,.6)}.main{margin-left:0}.topbar{padding:0 16px;height:64px}.content{padding:20px 16px 45px}.mobile-menu{display:grid}.search-wrap input{width:130px;padding-right:14px}.search-kbd{display:none}.two-col,.three-col{grid-template-columns:1fr!important}.course-grid{grid-template-columns:1fr}.page-heading{flex-direction:column;align-items:flex-start;margin-bottom:20px}.hero h2{font-size:23px}.hero-art{right:0;font-size:80px;opacity:.1}.hero{padding:24px;min-height:auto}.shop-title{letter-spacing:-1.5px}.shop-hero{padding:40px 22px;min-height:480px}.shop-features{grid-template-columns:1fr;max-width:340px}.shop-notify{flex-direction:column}.intro-content{padding:30px 20px}.intro-skip{top:16px;right:16px;padding:8px 14px;font-size:11px}.timer-display{font-size:52px}}
-@media(max-width:430px){.stats{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px}.stat-value{font-size:24px}.search-wrap{display:none}.form-grid{grid-template-columns:1fr}.shop-title{letter-spacing:-1px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);width:270px}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{padding:0 16px;height:64px}.content{padding:20px 16px 45px}.mobile-menu{display:grid}.search-wrap input{width:130px;padding-right:14px}.search-kbd{display:none}.two-col,.three-col{grid-template-columns:1fr!important}.course-grid{grid-template-columns:1fr}.page-heading{flex-direction:column;align-items:flex-start;margin-bottom:20px}.hero h2{font-size:23px}.hero-art{right:0;font-size:80px;opacity:.1}.hero{padding:24px;min-height:auto}.shop-hero{padding:40px 22px;min-height:480px}.shop-features{grid-template-columns:1fr;max-width:340px}.shop-notify{flex-direction:column}.timer-display{font-size:52px}}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px}.stat-value{font-size:24px}.search-wrap{display:none}.form-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
 <div class="intro" id="intro">
   <div class="intro-grid"></div>
-  <button class="intro-skip" id="introSkip" type="button">Skip <span style="opacity:.6">→</span></button>
+  <button class="intro-skip" id="introSkip" type="button">Skip →</button>
   <div class="intro-content">
     <div class="intro-logo">DS</div>
     <div class="intro-line" id="introLine1"></div>
     <div class="intro-line" id="introLine2"></div>
-    <button class="intro-enter" id="introEnter" type="button">Enter the Academy <span>→</span></button>
+    <button class="intro-enter" id="introEnter" type="button">Enter the Academy →</button>
   </div>
   <div class="intro-progress"><div class="intro-progress-bar" id="introBar"></div></div>
 </div>
 
 <div class="app" id="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-mark">DS</div><div class="brand-text"><div class="brand-name">DANESH SPIN</div><div class="brand-sub">PRO · PERFORMANCE ACADEMY</div></div></div>
+  <div class="brand"><div class="brand-mark">DS</div><div><div class="brand-name">DANESH SPIN</div><div class="brand-sub">PRO · PERFORMANCE ACADEMY</div></div></div>
   <div class="nav-label">Workspace</div>
   <button class="nav active" data-page="dashboard"><span class="ico">▦</span> Overview</button>
   <button class="nav" data-page="academy"><span class="ico">◫</span> Academy</button>
@@ -337,9 +312,9 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
     <div class="breadcrumb">DANESH SPIN <span style="color:var(--muted-2)">/</span> <strong id="crumb">Overview</strong></div>
   </div>
   <div class="top-actions">
-    <div class="search-wrap"><input id="globalSearch" placeholder="Search..." aria-label="Search"><span class="search-kbd">⌘K</span></div>
-    <button class="icon-btn" id="quickTheme" title="Appearance" aria-label="Toggle theme">◐</button>
-    <button class="icon-btn" id="quickProfile" title="Profile" aria-label="Profile">◉</button>
+    <div class="search-wrap"><input id="globalSearch" placeholder="Search..."><span class="search-kbd">⌘K</span></div>
+    <button class="icon-btn" id="quickTheme">◐</button>
+    <button class="icon-btn" id="quickProfile">◉</button>
   </div>
 </header>
 
@@ -369,7 +344,7 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
     <div class="card">
       <div class="section-title"><h3>Weekly Training Target</h3><span id="weeklyLabel">0 / 5 sessions</span></div>
       <div style="display:flex;align-items:center;gap:18px">
-        <div style="flex:1"><div style="font-size:24px;font-weight:700;font-family:var(--font-display)" id="weeklyPercent">0%</div><div style="font-size:11px;color:var(--muted)">Weekly completion</div><div class="progress-line"><span id="weeklyBar" style="width:0%"></span></div><div style="font-size:10.5px;color:var(--muted)">Target: 5 sessions per week</div></div>
+        <div style="flex:1"><div style="font-size:24px;font-weight:700;font-family:var(--font-display)" id="weeklyPercent">0%</div><div style="font-size:11px;color:var(--muted)">Weekly completion</div><div class="progress-line"><span id="weeklyBar" style="width:0%"></span></div></div>
         <div style="font-size:48px;opacity:.9">🎯</div>
       </div>
     </div>
@@ -390,13 +365,13 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
 </section>
 
 <section class="page" id="academy">
-  <div class="page-heading"><div><div class="eyebrow">Education & Development</div><h1>Table Tennis Academy</h1><div class="subtitle">Structured learning paths for every part of your game.</div></div><span class="pill">6 PATHS</span></div>
+  <div class="page-heading"><div><div class="eyebrow">Education & Development</div><h1>Table Tennis Academy</h1><div class="subtitle">Structured learning paths.</div></div><span class="pill">6 PATHS</span></div>
   <div class="grid course-grid" id="courseGrid"></div>
-  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Lesson Workspace</h3><span>Study Area</span></div><div id="lessonContent" style="color:var(--muted);line-height:1.9">Select a learning path to open its lesson overview.</div></div>
+  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Lesson Workspace</h3><span>Study Area</span></div><div id="lessonContent" style="color:var(--muted);line-height:1.9">Select a learning path.</div></div>
 </section>
 
 <section class="page" id="training">
-  <div class="page-heading"><div><div class="eyebrow">Practice Management</div><h1>Training Center</h1><div class="subtitle">Plan sessions, track consistency and make every practice count.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Practice Management</div><h1>Training Center</h1><div class="subtitle">Plan sessions and make every practice count.</div></div></div>
   <div class="grid two-col">
     <div class="card">
       <div class="section-title"><h3>Practice Interval Timer</h3><span>Focus Tool</span></div>
@@ -411,18 +386,18 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
         <div class="field"><label>Duration (min)</label><input type="number" id="trainDuration" min="1" max="600" value="60"></div>
         <div class="field"><label>Intensity (1-10)</label><input type="number" id="trainIntensity" min="1" max="10" value="6"></div>
       </div>
-      <div class="field"><label>Session Notes</label><textarea id="trainNotes" placeholder="What did you work on today?"></textarea></div>
+      <div class="field"><label>Session Notes</label><textarea id="trainNotes" placeholder="What did you work on?"></textarea></div>
       <button class="btn primary" id="saveTraining">Save Session</button>
     </div>
   </div>
   <div class="grid two-col" style="margin-top:16px">
-    <div class="card"><div class="section-title"><h3>Random Drill Generator</h3><span>Quick Practice</span></div><div style="font-size:18px;font-weight:700;margin:18px 0 10px;font-family:var(--font-display)" id="drillName">Ready for a new challenge?</div><p style="color:var(--muted);line-height:1.7;font-size:12px;margin:0 0 14px" id="drillDesc">Generate a practice drill.</p><button class="btn primary" id="newDrill">Generate Drill ↻</button></div>
+    <div class="card"><div class="section-title"><h3>Random Drill</h3><span>Quick Practice</span></div><div style="font-size:18px;font-weight:700;margin:18px 0 10px;font-family:var(--font-display)" id="drillName">Ready?</div><p style="color:var(--muted);line-height:1.7;font-size:12px;margin:0 0 14px" id="drillDesc">Generate a drill.</p><button class="btn primary" id="newDrill">Generate ↻</button></div>
     <div class="card"><div class="section-title"><h3>Training Routine</h3><span>Structure</span></div>
       <div class="activity-list">
-        <div class="activity"><div class="activity-icon">🔥</div><div class="activity-info"><b>Warm-up</b><small>10 min · Mobility</small></div></div>
-        <div class="activity"><div class="activity-icon">🏓</div><div class="activity-info"><b>Technical drills</b><small>20 min · Stroke practice</small></div></div>
-        <div class="activity"><div class="activity-icon">↔</div><div class="activity-info"><b>Movement</b><small>15 min · Footwork</small></div></div>
-        <div class="activity"><div class="activity-icon">⚑</div><div class="activity-info"><b>Match simulation</b><small>15 min · Application</small></div></div>
+        <div class="activity"><div class="activity-icon">🔥</div><div class="activity-info"><b>Warm-up</b><small>10 min</small></div></div>
+        <div class="activity"><div class="activity-icon">🏓</div><div class="activity-info"><b>Technical drills</b><small>20 min</small></div></div>
+        <div class="activity"><div class="activity-icon">↔</div><div class="activity-info"><b>Movement</b><small>15 min</small></div></div>
+        <div class="activity"><div class="activity-icon">⚑</div><div class="activity-info"><b>Match simulation</b><small>15 min</small></div></div>
       </div>
     </div>
   </div>
@@ -430,13 +405,13 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
 </section>
 
 <section class="page" id="planner">
-  <div class="page-heading"><div><div class="eyebrow">Training Planner</div><h1>Weekly Plan</h1><div class="subtitle">Plan your week, build routines and stay consistent.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Training Planner</div><h1>Weekly Plan</h1><div class="subtitle">Plan your week.</div></div></div>
   <div class="card"><div class="section-title"><h3>Weekly Grid</h3><span>Click + Add</span></div><div id="plannerGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:9px"></div></div>
-  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Weekly Focus</h3><span>Theme</span></div><div class="field"><label>This Week's Main Focus</label><input id="weeklyFocus" placeholder="e.g. Improve serve consistency"></div><button class="btn primary" id="saveWeeklyFocus">Save Focus</button><p id="weeklyFocusSaved" style="color:var(--muted);font-size:11px;margin-top:10px"></p></div>
+  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Weekly Focus</h3><span>Theme</span></div><div class="field"><label>Main Focus</label><input id="weeklyFocus" placeholder="e.g. Improve serve"></div><button class="btn primary" id="saveWeeklyFocus">Save Focus</button><p id="weeklyFocusSaved" style="color:var(--muted);font-size:11px;margin-top:10px"></p></div>
 </section>
 
 <section class="page" id="analytics">
-  <div class="page-heading"><div><div class="eyebrow">Data & Insights</div><h1>Performance Analytics</h1><div class="subtitle">Understand your development through your own recorded data.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Data & Insights</div><h1>Performance Analytics</h1><div class="subtitle">Understand your development.</div></div></div>
   <div class="grid stats">
     <div class="card stat-card"><div class="stat-label">Total Minutes</div><div class="stat-value" id="analyticsMinutes">0</div></div>
     <div class="card stat-card"><div class="stat-label">Avg Session</div><div class="stat-value" id="averageSession">0m</div></div>
@@ -445,40 +420,40 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
   </div>
   <div class="grid two-col">
     <div class="card"><div class="section-title"><h3>Weekly Activity</h3><span>Last 7 Days</span></div><div class="bar-chart" id="analyticsChart"></div></div>
-    <div class="card"><div class="section-title"><h3>Match Summary</h3><span>Win/Loss</span></div><div id="matchSummary" style="font-size:13px;line-height:2.2">No match data yet.</div></div>
+    <div class="card"><div class="section-title"><h3>Match Summary</h3><span>Win/Loss</span></div><div id="matchSummary" style="font-size:13px;line-height:2.2">No data yet.</div></div>
   </div>
   <div class="card" style="margin-top:16px"><div class="section-title"><h3>Streak & Momentum</h3><span>Progress</span></div><div id="streakDisplay" style="font-size:13px;line-height:2"></div></div>
 </section>
 
 <section class="page" id="matches">
-  <div class="page-heading"><div><div class="eyebrow">Competition</div><h1>Match Center</h1><div class="subtitle">Record results and build a personal competition history.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Competition</div><h1>Match Center</h1><div class="subtitle">Record your results.</div></div></div>
   <div class="grid two-col">
     <div class="card">
-      <div class="section-title"><h3>Record a Match</h3><span>Match Log</span></div>
+      <div class="section-title"><h3>Record a Match</h3><span>Log</span></div>
       <div class="field"><label>Opponent</label><input id="matchOpponent" placeholder="Opponent name"></div>
       <div class="form-grid">
         <div class="field"><label>Your Score</label><input type="number" id="myScore" min="0" value="3"></div>
         <div class="field"><label>Opponent Score</label><input type="number" id="oppScore" min="0" value="1"></div>
       </div>
       <div class="field"><label>Format</label><select id="matchFormat"><option>Best of 5</option><option>Best of 7</option><option>Best of 3</option><option>Friendly</option></select></div>
-      <div class="field"><label>Notes</label><textarea id="matchNotes" placeholder="Key moments, tactics..."></textarea></div>
+      <div class="field"><label>Notes</label><textarea id="matchNotes" placeholder="Key moments..."></textarea></div>
       <button class="btn primary" id="saveMatch">Save Match</button>
     </div>
     <div class="card">
       <div class="section-title"><h3>Career Record</h3><span>Stats</span></div>
-      <div class="grid two-col"><div><div style="color:var(--muted);font-size:10px;letter-spacing:.8px">WINS</div><div class="stat-value positive" id="winsNum">0</div></div><div><div style="color:var(--muted);font-size:10px;letter-spacing:.8px">LOSSES</div><div class="stat-value negative" id="lossNum">0</div></div></div>
+      <div class="grid two-col"><div><div style="color:var(--muted);font-size:10px">WINS</div><div class="stat-value positive" id="winsNum">0</div></div><div><div style="color:var(--muted);font-size:10px">LOSSES</div><div class="stat-value negative" id="lossNum">0</div></div></div>
       <div class="progress-line" style="height:10px;margin-top:16px"><span id="winBar" style="width:0%"></span></div>
     </div>
   </div>
-  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Match History</h3><span>All Records</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Opponent</th><th>Score</th><th>Format</th><th>Result</th><th></th></tr></thead><tbody id="matchRows"></tbody></table></div></div>
+  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Match History</h3><span>Records</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Opponent</th><th>Score</th><th>Format</th><th>Result</th><th></th></tr></thead><tbody id="matchRows"></tbody></table></div></div>
 </section>
 
 <section class="page" id="tactics">
-  <div class="page-heading"><div><div class="eyebrow">Tactical Development</div><h1>Tactics Lab</h1><div class="subtitle">Explore court positioning and plan tactical patterns.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Tactical Development</div><h1>Tactics Lab</h1><div class="subtitle">Plan tactical patterns.</div></div></div>
   <div class="grid two-col">
     <div class="card">
       <div class="section-title"><h3>Table Positioning</h3><span>Interactive</span></div>
-      <p style="color:var(--muted);font-size:11px;line-height:1.7">Select a zone to mark your target.</p>
+      <p style="color:var(--muted);font-size:11px;line-height:1.7">Select a zone.</p>
       <div class="court" id="court">
         <button data-zone="Backhand wide">1</button><button data-zone="Backhand middle">2</button><button data-zone="Center">3</button><button data-zone="Forehand middle">4</button><button data-zone="Forehand wide">5</button><button data-zone="Wide angle">6</button>
         <button data-zone="Short backhand">7</button><button data-zone="Short middle">8</button><button data-zone="Short center">9</button><button data-zone="Short forehand">10</button><button data-zone="Deep forehand">11</button><button data-zone="Deep backhand">12</button>
@@ -489,7 +464,7 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
     <div class="card">
       <div class="section-title"><h3>Tactical Notes</h3><span>Strategy</span></div>
       <div class="field"><label>Scenario</label><select id="tacticScenario"><option>Against aggressive attacker</option><option>Against defender</option><option>Against strong server</option><option>Receiving short serves</option><option>Under pressure</option></select></div>
-      <div class="field"><label>Your Plan</label><textarea id="tacticNotes" placeholder="Write your tactical plan..."></textarea></div>
+      <div class="field"><label>Your Plan</label><textarea id="tacticNotes" placeholder="Write your plan..."></textarea></div>
       <button class="btn primary" id="saveTactic">Save Note</button>
       <div id="tacticList" style="margin-top:14px"></div>
     </div>
@@ -507,195 +482,191 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
 </section>
 
 <section class="page" id="rules">
-  <div class="page-heading"><div><div class="eyebrow">Game Knowledge</div><h1>Rules & Strategy</h1><div class="subtitle">A practical reference for competitive table tennis.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Game Knowledge</div><h1>Rules & Strategy</h1><div class="subtitle">Competitive reference.</div></div></div>
   <div class="grid two-col">
-    <div class="card"><div class="eyebrow">01 / Scoring</div><h3 style="margin:8px 0;font-size:15px">How scoring works</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">A game is played to 11 points, must win by 2. At 10–10, continue until 2-point lead.</p></div>
-    <div class="card"><div class="eyebrow">02 / Service</div><h3 style="margin:8px 0;font-size:15px">Legal service</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">Ball rests on open palm, thrown nearly vertically, struck as it falls.</p></div>
+    <div class="card"><div class="eyebrow">01 / Scoring</div><h3 style="margin:8px 0;font-size:15px">Scoring</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">Played to 11, must win by 2. At 10–10, continue until 2-point lead.</p></div>
+    <div class="card"><div class="eyebrow">02 / Service</div><h3 style="margin:8px 0;font-size:15px">Legal service</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">Ball on open palm, thrown nearly vertically.</p></div>
     <div class="card"><div class="eyebrow">03 / Rotation</div><h3 style="margin:8px 0;font-size:15px">Service rotation</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">Service changes every 2 points. At 10–10, every point.</p></div>
-    <div class="card"><div class="eyebrow">04 / Let</div><h3 style="margin:8px 0;font-size:15px">Let & replay</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">A rally may be replayed on qualifying interruptions.</p></div>
+    <div class="card"><div class="eyebrow">04 / Let</div><h3 style="margin:8px 0;font-size:15px">Let & replay</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">A rally may be replayed on interruptions.</p></div>
     <div class="card"><div class="eyebrow">05 / Doubles</div><h3 style="margin:8px 0;font-size:15px">Doubles rotation</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">Diagonal serve, alternate strokes.</p></div>
-    <div class="card"><div class="eyebrow">06 / Equipment</div><h3 style="margin:8px 0;font-size:15px">Racket requirements</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">Flat rigid blade, approved covering.</p></div>
+    <div class="card"><div class="eyebrow">06 / Equipment</div><h3 style="margin:8px 0;font-size:15px">Racket</h3><p style="color:var(--muted);line-height:1.9;font-size:12px;margin:0">Flat rigid blade, approved covering.</p></div>
   </div>
   <div class="card" style="margin-top:16px">
     <div class="section-title"><h3>Knowledge Check</h3><span>Quiz</span></div>
     <div id="quizArea">
       <div style="color:var(--muted);font-size:11px;margin-bottom:12px;font-family:var(--font-mono)" id="quizProgress">QUESTION 1 OF 7</div>
-      <h3 id="quizQuestion" style="font-size:16px">How many points to win a game?</h3>
+      <h3 id="quizQuestion" style="font-size:16px">How many points to win?</h3>
       <div id="quizOptions"></div>
       <div id="quizFeedback" style="color:var(--muted);font-size:11.5px;margin:12px 0"></div>
-      <button class="btn primary" id="nextQuestion">Next Question →</button>
+      <button class="btn primary" id="nextQuestion">Next →</button>
     </div>
   </div>
 </section>
 
 <section class="page" id="aiadvisor">
-  <div class="page-heading"><div><div class="eyebrow">Smart Recommendation Engine</div><h1>Racket AI Advisor</h1><div class="subtitle">Deep compatibility analysis across 50+ products. Personalized to your exact playing profile.</div></div><span class="pill blue">AI v3.0</span></div>
+  <div class="page-heading"><div><div class="eyebrow">Smart Recommendation Engine</div><h1>Racket AI Advisor</h1><div class="subtitle">Deep compatibility analysis across 50+ products.</div></div><span class="pill blue">AI v3.0</span></div>
   <div class="grid two-col">
     <div class="card">
       <div class="section-title"><h3>Your Profile</h3><span>Inputs</span></div>
       <div class="field"><label>Playing Style</label><select id="aiStyle"><option value="offensive">Offensive / Close-to-table attacker</option><option value="looper">Two-wing looper</option><option value="allround">All-round player</option><option value="defensive">Defensive / Chopper</option><option value="counter">Counter-attacker</option></select></div>
-      <div class="field"><label>Level</label><select id="aiLevel"><option value="beginner">Beginner (0-2 years)</option><option value="intermediate">Intermediate (2-5 years)</option><option value="advanced">Advanced (5-10 years)</option><option value="pro">Competitive / Pro</option></select></div>
-      <div class="field"><label>Priority</label><select id="aiPriority"><option value="control">Control & Consistency</option><option value="speed">Speed & Power</option><option value="spin">Spin Generation</option><option value="balance">Balanced Performance</option><option value="durability">Durability & Value</option></select></div>
-      <div class="field"><label>Budget Range</label><select id="aiBudget"><option value="low">Under $100 (Entry)</option><option value="mid">$100 - $200 (Mid-range)</option><option value="high">$200 - $350 (High-end)</option><option value="premium">$350+ (Premium)</option></select></div>
+      <div class="field"><label>Level</label><select id="aiLevel"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="pro">Pro</option></select></div>
+      <div class="field"><label>Priority</label><select id="aiPriority"><option value="control">Control</option><option value="speed">Speed</option><option value="spin">Spin</option><option value="balance">Balance</option><option value="durability">Durability</option></select></div>
+      <div class="field"><label>Budget</label><select id="aiBudget"><option value="low">Under $100</option><option value="mid">$100-$200</option><option value="high">$200-$350</option><option value="premium">$350+</option></select></div>
       <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
         <div class="field"><label>Hand</label><select id="aiHand"><option>Right</option><option>Left</option></select></div>
         <div class="field"><label>Grip</label><select id="aiGrip"><option>Shakehand</option><option>Penhold</option></select></div>
       </div>
-      <button class="btn primary" id="generateRec" style="width:100%;margin-top:6px">🤖 Generate Smart Recommendation</button>
+      <button class="btn primary" id="generateRec" style="width:100%;margin-top:6px">🤖 Generate</button>
     </div>
-    <div class="card"><div class="section-title"><h3>Recommendation</h3><span>Output</span></div><div id="aiOutput" style="color:var(--muted);font-size:12px;line-height:1.8">Fill the form and click Generate Recommendation.</div></div>
+    <div class="card"><div class="section-title"><h3>Recommendation</h3><span>Output</span></div><div id="aiOutput" style="color:var(--muted);font-size:12px;line-height:1.8">Fill the form and click Generate.</div></div>
   </div>
   <div class="card" style="margin-top:16px">
     <div class="section-title"><h3>AI Online (Optional)</h3><span>Advanced</span></div>
-    <p style="color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 12px">Connect to OpenAI or Gemini for natural-language explanations. The offline engine already provides strong recommendations without any API key.</p>
+    <p style="color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 12px">Offline engine works without any API key.</p>
     <div class="form-grid">
-      <div class="field"><label>Provider</label><select id="aiProvider"><option value="offline">Offline (Built-in)</option><option value="openai">OpenAI (GPT)</option><option value="gemini">Google Gemini</option></select></div>
-      <div class="field"><label>API Key</label><input id="aiApiKey" type="password" placeholder="sk-..." autocomplete="off"></div>
+      <div class="field"><label>Provider</label><select id="aiProvider"><option value="offline">Offline</option><option value="openai">OpenAI</option><option value="gemini">Gemini</option></select></div>
+      <div class="field"><label>API Key</label><input id="aiApiKey" type="password" placeholder="sk-..."></div>
     </div>
-    <button class="btn" id="saveAiSettings">Save Settings</button>
+    <button class="btn" id="saveAiSettings">Save</button>
   </div>
 </section>
 
 <section class="page" id="equipment">
-  <div class="page-heading"><div><div class="eyebrow">Gear & Materials</div><h1>Equipment Studio</h1><div class="subtitle">Understand the components that shape your game.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Gear & Materials</div><h1>Equipment Studio</h1><div class="subtitle">Understand components.</div></div></div>
   <div class="grid course-grid">
-    <div class="card"><div class="course-cover cover-a">🏓</div><h3>Blades</h3><p style="color:var(--muted);font-size:11px">Speed, control, stiffness, composition.</p><span class="pill">BLADE</span></div>
-    <div class="card"><div class="course-cover cover-b">◉</div><h3>Inverted Rubbers</h3><p style="color:var(--muted);font-size:11px">Most common, versatile.</p><span class="pill">RUBBER</span></div>
-    <div class="card"><div class="course-cover cover-c">〰</div><h3>Pips</h3><p style="color:var(--muted);font-size:11px">Different ball interactions.</p><span class="pill">RUBBER</span></div>
-    <div class="card"><div class="course-cover cover-d">⚪</div><h3>Balls</h3><p style="color:var(--muted);font-size:11px">Quality, consistency, rating.</p><span class="pill">BALLS</span></div>
-    <div class="card"><div class="course-cover cover-e">👟</div><h3>Footwear</h3><p style="color:var(--muted);font-size:11px">Grip, stability, comfort.</p><span class="pill">SHOES</span></div>
-    <div class="card"><div class="course-cover cover-f">🧴</div><h3>Maintenance</h3><p style="color:var(--muted);font-size:11px">Cleaning & storage care.</p><span class="pill">CARE</span></div>
+    <div class="card"><div class="course-cover cover-a">🏓</div><h3>Blades</h3><p style="color:var(--muted);font-size:11px">Speed, control, composition.</p><span class="pill">BLADE</span></div>
+    <div class="card"><div class="course-cover cover-b">◉</div><h3>Inverted Rubbers</h3><p style="color:var(--muted);font-size:11px">Versatile.</p><span class="pill">RUBBER</span></div>
+    <div class="card"><div class="course-cover cover-c">〰</div><h3>Pips</h3><p style="color:var(--muted);font-size:11px">Different interactions.</p><span class="pill">RUBBER</span></div>
+    <div class="card"><div class="course-cover cover-d">⚪</div><h3>Balls</h3><p style="color:var(--muted);font-size:11px">Quality.</p><span class="pill">BALLS</span></div>
+    <div class="card"><div class="course-cover cover-e">👟</div><h3>Footwear</h3><p style="color:var(--muted);font-size:11px">Grip, stability.</p><span class="pill">SHOES</span></div>
+    <div class="card"><div class="course-cover cover-f">🧴</div><h3>Maintenance</h3><p style="color:var(--muted);font-size:11px">Cleaning.</p><span class="pill">CARE</span></div>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>My Equipment Inventory</h3><span>Personal</span></div>
+    <div class="section-title"><h3>My Inventory</h3><span>Personal</span></div>
     <div class="form-grid">
-      <div class="field"><label>Item Name</label><input id="gearName" placeholder="e.g. Butterfly Viscaria"></div>
+      <div class="field"><label>Item Name</label><input id="gearName" placeholder="e.g. Viscaria"></div>
       <div class="field"><label>Category</label><select id="gearCategory"><option>Blade</option><option>Rubber</option><option>Ball</option><option>Shoes</option><option>Accessories</option></select></div>
     </div>
-    <div class="field"><label>Brand / Model</label><input id="gearModel" placeholder="Brand or model"></div>
-    <button class="btn primary" id="addGear">Add Equipment</button>
+    <div class="field"><label>Brand / Model</label><input id="gearModel" placeholder="Model"></div>
+    <button class="btn primary" id="addGear">Add</button>
     <div id="gearList" style="margin-top:14px"></div>
   </div>
   <div class="card" style="margin-top:16px">
     <div class="section-title"><h3>Product Catalog</h3><span id="catalogCount">50 items</span></div>
     <div class="form-grid" style="margin-bottom:12px">
-      <div class="field"><label>Search</label><input id="catalogSearch" placeholder="Search products..."></div>
-      <div class="field"><label>Category</label><select id="catalogFilter"><option value="all">All Products</option><option value="blade">Blades</option><option value="rubber">Rubbers</option></select></div>
+      <div class="field"><label>Search</label><input id="catalogSearch" placeholder="Search..."></div>
+      <div class="field"><label>Category</label><select id="catalogFilter"><option value="all">All</option><option value="blade">Blades</option><option value="rubber">Rubbers</option></select></div>
     </div>
     <div class="catalog-grid" id="catalogList"></div>
   </div>
 </section>
 
 <section class="page" id="library">
-  <div class="page-heading"><div><div class="eyebrow">Personal Knowledge Base</div><h1>Knowledge Library</h1><div class="subtitle">Save ideas, review concepts, test memory.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Knowledge Base</div><h1>Library</h1><div class="subtitle">Save ideas.</div></div></div>
   <div class="grid two-col">
-    <div class="card"><div class="section-title"><h3>Glossary</h3><span>Reference</span></div><div class="field"><input id="glossarySearch" placeholder="Search terms..."></div><div id="glossaryList" class="activity-list"></div></div>
-    <div class="card"><div class="section-title"><h3>Flashcards</h3><span>Memory</span></div><div class="flashcard" id="flashcard"><div><strong id="flashTerm">Topspin</strong><small id="flashDefinition">Click to reveal definition.</small></div></div><div style="display:flex;justify-content:center;gap:8px;margin-top:14px"><button class="btn sm" id="prevFlash">← Prev</button><button class="btn sm primary" id="flipFlash">Flip</button><button class="btn sm" id="nextFlash">Next →</button></div></div>
+    <div class="card"><div class="section-title"><h3>Glossary</h3><span>Reference</span></div><div class="field"><input id="glossarySearch" placeholder="Search..."></div><div id="glossaryList" class="activity-list"></div></div>
+    <div class="card"><div class="section-title"><h3>Flashcards</h3><span>Memory</span></div><div class="flashcard" id="flashcard"><div><strong id="flashTerm">Topspin</strong><small id="flashDefinition">Click to reveal.</small></div></div><div style="display:flex;justify-content:center;gap:8px;margin-top:14px"><button class="btn sm" id="prevFlash">← Prev</button><button class="btn sm primary" id="flipFlash">Flip</button><button class="btn sm" id="nextFlash">Next →</button></div></div>
   </div>
   <div class="card" style="margin-top:16px"><div class="section-title"><h3>Saved Paths</h3><span>Bookmarks</span></div><div id="savedLessons" style="color:var(--muted);font-size:12px">No saved paths yet.</div></div>
-  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Personal Notes</h3><span>Private</span></div><div class="field"><label>Title</label><input id="noteTitle" placeholder="Note title"></div><div class="field"><label>Body</label><textarea id="noteBody" placeholder="Write down an idea..."></textarea></div><button class="btn primary" id="saveNote">Save Note</button><div id="notesList" style="margin-top:14px"></div></div>
+  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Notes</h3><span>Private</span></div><div class="field"><label>Title</label><input id="noteTitle" placeholder="Title"></div><div class="field"><label>Body</label><textarea id="noteBody" placeholder="Content..."></textarea></div><button class="btn primary" id="saveNote">Save Note</button><div id="notesList" style="margin-top:14px"></div></div>
 </section>
 
 <section class="page" id="shop">
-  <div class="page-heading"><div><div class="eyebrow">Official Store</div><h1>DANESH SPIN Shop</h1><div class="subtitle">Premium table tennis equipment, curated by experts.</div></div><span class="pill gold">COMING SOON</span></div>
+  <div class="page-heading"><div><div class="eyebrow">Official Store</div><h1>DANESH SPIN Shop</h1><div class="subtitle">Premium equipment, curated by experts.</div></div><span class="pill gold">COMING SOON</span></div>
   <div class="shop-hero">
     <div class="shop-content">
       <div class="shop-badge">LAUNCHING SOON</div>
       <h2 class="shop-title">Coming<br>Soon</h2>
       <p class="shop-subtitle">We're building the ultimate table tennis equipment store. Curated blades, rubbers and accessories from the world's best brands — with AI-powered recommendations personalized to your playing style.</p>
       <div class="shop-features">
-        <div class="shop-feature"><span class="shop-feature-icon">🎯</span><div class="shop-feature-title">Curated Selection</div><div class="shop-feature-desc">Hand-picked by experts</div></div>
-        <div class="shop-feature"><span class="shop-feature-icon">🤖</span><div class="shop-feature-title">AI Advisor</div><div class="shop-feature-desc">Personalized matches</div></div>
-        <div class="shop-feature"><span class="shop-feature-icon">🚚</span><div class="shop-feature-title">Fast Shipping</div><div class="shop-feature-desc">Worldwide delivery</div></div>
+        <div class="shop-feature"><span class="shop-feature-icon">🎯</span><div class="shop-feature-title">Curated</div><div class="shop-feature-desc">Hand-picked</div></div>
+        <div class="shop-feature"><span class="shop-feature-icon">🤖</span><div class="shop-feature-title">AI Advisor</div><div class="shop-feature-desc">Personalized</div></div>
+        <div class="shop-feature"><span class="shop-feature-icon">🚚</span><div class="shop-feature-title">Fast Shipping</div><div class="shop-feature-desc">Worldwide</div></div>
       </div>
-      <div class="shop-notify"><input id="shopNotifyEmail" type="email" placeholder="Enter your email for launch updates"><button onclick="DS.notifyShopLaunch()" type="button">Notify Me</button></div>
+      <div class="shop-notify"><input id="shopNotifyEmail" type="email" placeholder="Enter your email"><button onclick="DS.notifyShopLaunch()" type="button">Notify Me</button></div>
     </div>
   </div>
 </section>
 
 <section class="page" id="achievements">
-  <div class="page-heading"><div><div class="eyebrow">Milestones</div><h1>Achievements</h1><div class="subtitle">Track your milestones and stay motivated.</div></div><span class="pill gold" id="achievementCount">0 / 12</span></div>
+  <div class="page-heading"><div><div class="eyebrow">Milestones</div><h1>Achievements</h1><div class="subtitle">Track your milestones.</div></div><span class="pill gold" id="achievementCount">0 / 12</span></div>
   <div id="achievementGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px"></div>
 </section>
 
 <section class="page" id="profile">
-  <div class="page-heading"><div><div class="eyebrow">Personal Settings</div><h1>My Profile</h1><div class="subtitle">Manage your profile and preferences.</div></div></div>
+  <div class="page-heading"><div><div class="eyebrow">Personal Settings</div><h1>My Profile</h1><div class="subtitle">Manage preferences.</div></div></div>
   <div class="grid two-col">
     <div class="card">
       <div class="section-title"><h3>Player Info</h3><span>Profile</span></div>
-      <div class="field"><label>Display Name</label><input id="profileName" placeholder="Your name"></div>
+      <div class="field"><label>Display Name</label><input id="profileName" placeholder="Name"></div>
       <div class="field"><label>Level</label><select id="profileLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Competitive</option></select></div>
       <div class="field"><label>Years Playing</label><input id="profileYears" type="number" min="0" max="80" value="1"></div>
-      <div class="field"><label>Main Goal</label><textarea id="profileGoal" placeholder="What do you want to achieve?"></textarea></div>
+      <div class="field"><label>Main Goal</label><textarea id="profileGoal" placeholder="Goal..."></textarea></div>
       <button class="btn primary" id="saveProfile">Save Profile</button>
     </div>
     <div class="card">
       <div class="section-title"><h3>Data & Privacy</h3><span>Control</span></div>
-      <p style="color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 12px">Your data is stored locally (IndexedDB with localStorage fallback). It is not uploaded anywhere unless you enable the AI online feature.</p>
-      <button class="btn" style="width:100%;margin:6px 0" id="profileExport">Export Backup (JSON)</button>
+      <p style="color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 12px">Data stored locally. Not uploaded unless AI online enabled.</p>
+      <button class="btn" style="width:100%;margin:6px 0" id="profileExport">Export Backup</button>
       <button class="btn" style="width:100%;margin:6px 0" id="importBtn">Import Backup</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
       <button class="btn danger" style="width:100%;margin:6px 0" id="clearData">Clear All Data</button>
-      <div style="color:var(--muted);font-size:10px;margin-top:14px;font-family:var(--font-mono)">DANESH SPIN PRO · v4.2</div>
+      <div style="color:var(--muted);font-size:10px;margin-top:14px;font-family:var(--font-mono)">DANESH SPIN PRO · v4.3</div>
     </div>
   </div>
 </section>
 
-<div class="footer">DANESH SPIN PRO · TABLE TENNIS PERFORMANCE ACADEMY · BUILT FOR BETTER PLAY</div>
+<div class="footer">DANESH SPIN PRO · TABLE TENNIS PERFORMANCE ACADEMY</div>
 </div>
 </main>
 </div>
 
 <div class="toast" id="toast"></div>
-<div class="modal-overlay" id="modalOverlay"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Title</h3><button class="icon-btn" id="modalClose" aria-label="Close">✕</button></div><div id="modalBody"></div></div></div>
-<div class="cmd-overlay" id="cmdOverlay"><div class="cmd-box"><input class="cmd-input" id="cmdInput" placeholder="Type a command or search..." autocomplete="off"><div class="cmd-results" id="cmdResults"></div></div></div>
+<div class="modal-overlay" id="modalOverlay"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Title</h3><button class="icon-btn" id="modalClose">✕</button></div><div id="modalBody"></div></div></div>
+<div class="cmd-overlay" id="cmdOverlay"><div class="cmd-box"><input class="cmd-input" id="cmdInput" placeholder="Search..." autocomplete="off"><div class="cmd-results" id="cmdResults"></div></div></div>
 
 <script>
 /* ============================================================
-   DANESH SPIN PRO v4.2
-   Fixed intro reliability + enhanced AI engine
+   DANESH SPIN PRO v4.3 — BULLETPROOF BUILD
    ============================================================ */
 (function(){
 "use strict";
 
-var APP_VERSION = "4.2";
+/* ============ SAFE STORAGE (never throws) ============ */
+var memStore = {};
+var safeLS = {
+  get: function(k){ try { return localStorage.getItem(k); } catch(e){ return memStore[k] || null; } },
+  set: function(k, v){ try { localStorage.setItem(k, v); } catch(e){ memStore[k] = v; } },
+  remove: function(k){ try { localStorage.removeItem(k); } catch(e){ delete memStore[k]; } }
+};
+
+var APP_VERSION = "4.3";
 var KEY = "daneshSpinPro_v2";
-var IDB_NAME = "DaneshSpinDB";
-var IDB_STORE = "state";
 var INTRO_SEEN_KEY = "dsIntroSeen";
 
-function $(id){ return document.getElementById(id); }
+function $(id){ try { return document.getElementById(id); } catch(e){ return null; } }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 9); }
 function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 
-/* ============================================================
-   INTRO SCRIPT
-   ============================================================ */
+/* ============ INTRO ============ */
 var IntroScript = [
   { line: 1, text: "Welcome to DANESH SPIN.", accentWords: ["DANESH", "SPIN."] },
   { line: 1, text: "The performance academy for table tennis players.", accentWords: [] },
   { line: 2, text: "Track your training. Analyze your matches.", accentWords: ["Analyze", "matches."] },
-  { line: 2, text: "Master your tactics. And let AI find the perfect racket.", accentWords: ["AI"] },
+  { line: 2, text: "Master your tactics. Let AI find your racket.", accentWords: ["AI"] },
   { line: 1, text: "This is your journey.", accentWords: ["journey."] },
   { line: 1, text: "This is your academy.", accentWords: ["your", "academy."] }
 ];
 
 var Intro = {
-  running: false,
-  skipped: false,
-  done: false,
-  bar: null,
+  running: false, skipped: false, done: false, bar: null,
   play: async function(){
     if (this.running || this.done) return;
-    var seen = null;
-    try { seen = localStorage.getItem(INTRO_SEEN_KEY); } catch(e){}
-    if (seen === "yes") { this.finish(true); return; }
+    if (safeLS.get(INTRO_SEEN_KEY) === "yes") { this.finish(true); return; }
     this.running = true;
     this.bar = $("introBar");
-    var line1 = $("introLine1");
-    var line2 = $("introLine2");
-    var enterBtn = $("introEnter");
+    var line1 = $("introLine1"), line2 = $("introLine2"), enterBtn = $("introEnter");
     if (!line1 || !line2 || !enterBtn) { this.finish(true); return; }
     var totalChars = IntroScript.reduce(function(s, x){ return s + x.text.length; }, 0);
     var charsTyped = 0;
@@ -707,18 +678,13 @@ var Intro = {
       var estimate = (elapsed / (totalChars * 42)) * 100;
       if (self.bar) self.bar.style.width = Math.min(90, estimate) + "%";
     }, 100);
-
     await sleep(900);
-
     for (var si = 0; si < IntroScript.length; si++) {
       if (this.skipped) break;
       var step = IntroScript[si];
       var target = step.line === 1 ? line1 : line2;
       var other = step.line === 1 ? line2 : line1;
-      if (other.textContent.trim()) {
-        other.style.opacity = "0";
-        await sleep(200);
-      }
+      if (other.textContent.trim()) { other.style.opacity = "0"; await sleep(200); }
       target.innerHTML = "";
       target.style.opacity = "1";
       var words = step.text.split(" ").map(function(w){
@@ -739,34 +705,25 @@ var Intro = {
         await sleep(30);
         span.classList.add("show");
         charsTyped += w.text.length;
-        if (this.bar) {
-          var pct = Math.min(90, (charsTyped / totalChars) * 100);
-          this.bar.style.width = pct + "%";
-        }
+        if (this.bar) { var pct = Math.min(90, (charsTyped / totalChars) * 100); this.bar.style.width = pct + "%"; }
         await sleep(140);
         cursor.remove();
       }
       await sleep(700);
     }
-
     clearInterval(ticker);
     if (this.skipped) return;
     if (this.bar) this.bar.style.width = "100%";
     await sleep(400);
     enterBtn.classList.add("show");
   },
-  skip: function(){
-    if (this.skipped || this.done) return;
-    this.skipped = true;
-    this.finish(true);
-  },
+  skip: function(){ if (this.skipped || this.done) return; this.skipped = true; this.finish(true); },
   finish: function(immediate){
     if (this.done) return;
     this.done = true;
     this.running = false;
-    try { localStorage.setItem(INTRO_SEEN_KEY, "yes"); } catch(e){}
-    var intro = $("intro");
-    var app = $("app");
+    safeLS.set(INTRO_SEEN_KEY, "yes");
+    var intro = $("intro"), app = $("app");
     if (intro) {
       intro.classList.add("hidden");
       if (immediate) intro.style.display = "none";
@@ -774,19 +731,12 @@ var Intro = {
     }
     if (app) app.classList.add("ready");
     var delay = immediate ? 50 : 900;
-    setTimeout(function(){
-      try { bootApp(); } catch(e){ console.error("Boot error:", e); }
-    }, delay);
+    setTimeout(function(){ try { bootApp(); } catch(e){ console.error("Boot error:", e); } }, delay);
   },
-  forceReplay: function(){
-    try { localStorage.removeItem(INTRO_SEEN_KEY); } catch(e){}
-    location.reload();
-  }
+  forceReplay: function(){ safeLS.remove(INTRO_SEEN_KEY); location.reload(); }
 };
 
-/* ============================================================
-   STORE
-   ============================================================ */
+/* ============ STORE ============ */
 var defaults = {
   version: APP_VERSION,
   profile: { name: "Athlete", level: "Intermediate", years: 1, goal: "" },
@@ -800,136 +750,97 @@ var defaults = {
 
 var Store = {
   state: null,
-  listeners: {},
-  init: async function(){
-    var persisted = await this.load();
-    this.state = migrate(persisted || JSON.parse(JSON.stringify(defaults)));
-    return this.state;
+  init: function(){
+    var persisted = null;
+    try { var raw = safeLS.get(KEY); if (raw) persisted = JSON.parse(raw); } catch(e){}
+    this.state = migrate(persisted);
   },
-  load: async function(){
-    try { if ("indexedDB" in window) { var d = await idbGet(); if (d) return d; } } catch(e){}
-    try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; }
-  },
-  save: async function(){
-    try { if ("indexedDB" in window) { await idbSet(this.state); } } catch(e){}
-    try { localStorage.setItem(KEY, JSON.stringify(this.state)); } catch(e){}
+  save: function(){
+    try { safeLS.set(KEY, JSON.stringify(this.state)); } catch(e){}
   },
   get: function(k){ return this.state[k]; },
-  set: function(k, v){ this.state[k] = v; this.save(); },
-  on: function(e, fn){ (this.listeners[e] = this.listeners[e] || []).push(fn); },
-  emit: function(e, p){ (this.listeners[e] || []).forEach(function(fn){ try { fn(p); } catch(err){ console.error(err); } }); }
+  set: function(k, v){ this.state[k] = v; this.save(); }
 };
-
-function idbOpen(){
-  return new Promise(function(resolve, reject){
-    var req = indexedDB.open(IDB_NAME, 1);
-    req.onupgradeneeded = function(e){ e.target.result.createObjectStore(IDB_STORE); };
-    req.onsuccess = function(e){ resolve(e.target.result); };
-    req.onerror = function(e){ reject(e.target.error); };
-  });
-}
-async function idbGet(){
-  var db = await idbOpen();
-  return new Promise(function(resolve, reject){
-    var tx = db.transaction(IDB_STORE, "readonly");
-    var req = tx.objectStore(IDB_STORE).get("state");
-    req.onsuccess = function(){ resolve(req.result); };
-    req.onerror = function(){ reject(req.error); };
-  });
-}
-async function idbSet(v){
-  var db = await idbOpen();
-  return new Promise(function(resolve, reject){
-    var tx = db.transaction(IDB_STORE, "readwrite");
-    tx.objectStore(IDB_STORE).put(v, "state");
-    tx.oncomplete = function(){ resolve(); };
-    tx.onerror = function(){ reject(tx.error); };
-  });
-}
 
 function migrate(old){
   var out = JSON.parse(JSON.stringify(defaults));
   if (!old) return out;
-  Object.keys(defaults).forEach(function(k){
-    if (old[k] !== undefined && typeof defaults[k] !== "object") out[k] = old[k];
-    else if (old[k] !== undefined && typeof defaults[k] === "object" && !Array.isArray(defaults[k])) out[k] = Object.assign({}, defaults[k], old[k]);
-    else if (Array.isArray(defaults[k]) && Array.isArray(old[k])) out[k] = old[k];
-  });
-  ["trainings","matches","gear","notes","tactics","serves"].forEach(function(arr){
-    out[arr] = (out[arr] || []).map(function(x){ return x.id ? x : Object.assign({}, x, { id: uid() }); });
-  });
+  try {
+    Object.keys(defaults).forEach(function(k){
+      if (old[k] !== undefined && typeof defaults[k] !== "object") out[k] = old[k];
+      else if (old[k] !== undefined && typeof defaults[k] === "object" && !Array.isArray(defaults[k])) out[k] = Object.assign({}, defaults[k], old[k]);
+      else if (Array.isArray(defaults[k]) && Array.isArray(old[k])) out[k] = old[k];
+    });
+    ["trainings","matches","gear","notes","tactics","serves"].forEach(function(arr){
+      out[arr] = (out[arr] || []).map(function(x){ return x.id ? x : Object.assign({}, x, { id: uid() }); });
+    });
+  } catch(e){ console.error("Migrate error:", e); }
   out.version = APP_VERSION;
   return out;
 }
 
-/* ============================================================
-   PRODUCTS DATABASE — 50 products
-   ============================================================ */
+/* ============ PRODUCTS ============ */
 var PRODUCTS = [
-  { id:"b01", cat:"blade", name:"Butterfly Viscaria", brand:"Butterfly", speed:92, control:85, spin:88, stiffness:"Off", weight:"87g", priceUSD:180, ideal:["looper","offensive"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"Legendary carbon blade. Great balance of power and control." },
-  { id:"b02", cat:"blade", name:"Butterfly Timo Boll ALC", brand:"Butterfly", speed:88, control:90, spin:88, stiffness:"Off-", weight:"85g", priceUSD:170, ideal:["looper","allround"], level:["intermediate","advanced","pro"], grip:["shakehand"], style:"carbon-control", notes:"ALC carbon. Forgiving, versatile, popular pro pick." },
-  { id:"b03", cat:"blade", name:"Butterfly Garaydia ZLC", brand:"Butterfly", speed:95, control:82, spin:90, stiffness:"Off+", weight:"88g", priceUSD:270, ideal:["offensive"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"High power ZL carbon. Fast and aggressive." },
-  { id:"b04", cat:"blade", name:"Butterfly SK Carbon", brand:"Butterfly", speed:94, control:80, spin:87, stiffness:"Off+", weight:"86g", priceUSD:220, ideal:["offensive","counter"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"Hinoki + carbon. Explosive speed." },
-  { id:"b05", cat:"blade", name:"Butterfly Innerforce Layer ALC", brand:"Butterfly", speed:86, control:92, spin:89, stiffness:"Off-", weight:"88g", priceUSD:200, ideal:["looper","allround"], level:["intermediate","advanced"], grip:["shakehand"], style:"carbon-control", notes:"Inner carbon for feel + control." },
-  { id:"b06", cat:"blade", name:"Butterfly Harimoto Innerforce ALC", brand:"Butterfly", speed:87, control:91, spin:90, stiffness:"Off-", weight:"88g", priceUSD:210, ideal:["looper","counter"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-control", notes:"Spin-oriented inner carbon." },
-  { id:"b07", cat:"blade", name:"Stiga Clipper Wood", brand:"Stiga", speed:85, control:88, spin:80, stiffness:"Off-", weight:"90g", priceUSD:70, ideal:["allround","offensive"], level:["beginner","intermediate"], grip:["shakehand","penhold"], style:"wood", notes:"Classic 7-ply all-wood. Value king." },
-  { id:"b08", cat:"blade", name:"Stiga Infinity VPS V", brand:"Stiga", speed:89, control:87, spin:85, stiffness:"Off", weight:"85g", priceUSD:110, ideal:["looper","offensive"], level:["intermediate","advanced"], grip:["shakehand"], style:"wood-carbon", notes:"Diamond-touch surface. Good spin." },
-  { id:"b09", cat:"blade", name:"Stiga Carbonado 145", brand:"Stiga", speed:93, control:84, spin:88, stiffness:"Off+", weight:"87g", priceUSD:200, ideal:["offensive"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"Textreme carbon. Fast, spinny." },
-  { id:"b10", cat:"blade", name:"Stiga Nostalgic Offensive", brand:"Stiga", speed:90, control:86, spin:84, stiffness:"Off", weight:"88g", priceUSD:120, ideal:["offensive","allround"], level:["intermediate","advanced"], grip:["shakehand","penhold"], style:"wood", notes:"Classic wood feel with modern speed." },
-  { id:"b11", cat:"blade", name:"Tibhar Samsonov Force Pro", brand:"Tibhar", speed:87, control:89, spin:86, stiffness:"Off-", weight:"85g", priceUSD:90, ideal:["allround","looper"], level:["intermediate","advanced"], grip:["shakehand"], style:"wood", notes:"Control-oriented 7-ply." },
-  { id:"b12", cat:"blade", name:"Tibhar Kinetic Speed", brand:"Tibhar", speed:90, control:85, spin:86, stiffness:"Off", weight:"87g", priceUSD:120, ideal:["offensive","counter"], level:["advanced"], grip:["shakehand"], style:"wood-carbon", notes:"Fast, direct blade." },
-  { id:"b13", cat:"blade", name:"Tibhar Stratus Power Wood", brand:"Tibhar", speed:84, control:92, spin:83, stiffness:"All+", weight:"86g", priceUSD:55, ideal:["allround"], level:["beginner","intermediate"], grip:["shakehand","penhold"], style:"wood", notes:"Great control for developing players." },
-  { id:"b14", cat:"blade", name:"Yasaka Ma Lin Extra Offensive", brand:"Yasaka", speed:91, control:85, spin:88, stiffness:"Off", weight:"88g", priceUSD:130, ideal:["looper","offensive"], level:["advanced"], grip:["penhold"], style:"wood", notes:"Penhold legend. Strong spin." },
-  { id:"b15", cat:"blade", name:"Yasaka Sweden Extra", brand:"Yasaka", speed:80, control:95, spin:78, stiffness:"All", weight:"84g", priceUSD:45, ideal:["allround","defensive"], level:["beginner","intermediate"], grip:["shakehand","penhold"], style:"wood", notes:"Classic all-round, very forgiving." },
-  { id:"b16", cat:"blade", name:"Donic Waldner Senso Carbon", brand:"Donic", speed:87, control:90, spin:85, stiffness:"Off-", weight:"86g", priceUSD:100, ideal:["allround","looper"], level:["intermediate","advanced"], grip:["shakehand"], style:"carbon-control", notes:"Carbon feel with wood control." },
-  { id:"b17", cat:"blade", name:"Donic Ovtcharov True Carbon", brand:"Donic", speed:93, control:83, spin:87, stiffness:"Off+", weight:"88g", priceUSD:180, ideal:["offensive","counter"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"Powerful carbon blade." },
-  { id:"b18", cat:"blade", name:"Donic Persson Powerplay", brand:"Donic", speed:84, control:90, spin:82, stiffness:"Off-", weight:"86g", priceUSD:60, ideal:["allround"], level:["beginner","intermediate"], grip:["shakehand"], style:"wood", notes:"All-round classic." },
-  { id:"b19", cat:"blade", name:"Nittaku Acoustic", brand:"Nittaku", speed:86, control:94, spin:85, stiffness:"Off-", weight:"88g", priceUSD:140, ideal:["allround","looper"], level:["intermediate","advanced"], grip:["shakehand"], style:"wood", notes:"Superb feel, popular among pros." },
-  { id:"b20", cat:"blade", name:"Nittaku Violin", brand:"Nittaku", speed:88, control:92, spin:87, stiffness:"Off", weight:"88g", priceUSD:160, ideal:["looper","allround"], level:["advanced"], grip:["shakehand"], style:"wood", notes:"Exquisite wood feel." },
-  { id:"b21", cat:"blade", name:"Nittaku Barwell Fleet", brand:"Nittaku", speed:89, control:88, spin:88, stiffness:"Off", weight:"87g", priceUSD:170, ideal:["offensive","looper"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"Aggressive carbon feel." },
-  { id:"b22", cat:"blade", name:"Xiom Hugo HAL", brand:"Xiom", speed:92, control:86, spin:88, stiffness:"Off", weight:"86g", priceUSD:150, ideal:["offensive","looper"], level:["advanced"], grip:["shakehand"], style:"carbon-off", notes:"Hinoki-composite blade." },
-  { id:"b23", cat:"blade", name:"Xiom Ice Cream AZXi", brand:"Xiom", speed:93, control:84, spin:87, stiffness:"Off+", weight:"88g", priceUSD:220, ideal:["offensive"], level:["pro"], grip:["shakehand"], style:"carbon-off", notes:"Pro-level performance." },
-  { id:"b24", cat:"blade", name:"Xiom Strato", brand:"Xiom", speed:88, control:88, spin:85, stiffness:"Off", weight:"86g", priceUSD:110, ideal:["allround","offensive"], level:["intermediate","advanced"], grip:["shakehand"], style:"wood-carbon", notes:"Balanced all-round blade." },
-  { id:"b25", cat:"blade", name:"Andro Treiber K", brand:"Andro", speed:89, control:86, spin:86, stiffness:"Off", weight:"86g", priceUSD:130, ideal:["offensive","counter"], level:["advanced"], grip:["shakehand"], style:"carbon-off", notes:"Carbon blade with feedback." },
-  { id:"r01", cat:"rubber", name:"Butterfly Tenergy 05", brand:"Butterfly", speed:92, control:85, spin:98, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Iconic spin monster. High arc topspin." },
-  { id:"r02", cat:"rubber", name:"Butterfly Tenergy 64", brand:"Butterfly", speed:94, control:83, spin:94, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["offensive"], level:["advanced","pro"], notes:"Faster than 05, lower arc." },
-  { id:"r03", cat:"rubber", name:"Butterfly Tenergy 80", brand:"Butterfly", speed:93, control:85, spin:95, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["looper","counter"], level:["advanced","pro"], notes:"Balanced attack rubber." },
-  { id:"r04", cat:"rubber", name:"Butterfly Dignics 05", brand:"Butterfly", speed:93, control:88, spin:99, hardness:"Hard", thickness:"2.1mm", priceUSD:100, ideal:["looper","offensive"], level:["pro"], notes:"Next-gen top-end spin." },
-  { id:"r05", cat:"rubber", name:"Butterfly Dignics 09C", brand:"Butterfly", speed:90, control:92, spin:98, hardness:"Hard", thickness:"2.1mm", priceUSD:100, ideal:["allround","looper"], level:["advanced","pro"], notes:"Tacky surface hybrid." },
-  { id:"r06", cat:"rubber", name:"Butterfly Rozena", brand:"Butterfly", speed:85, control:92, spin:88, hardness:"Medium", thickness:"2.1mm", priceUSD:45, ideal:["allround","looper"], level:["beginner","intermediate"], notes:"Best beginner Tenergy-style." },
-  { id:"r07", cat:"rubber", name:"Butterfly Sriver", brand:"Butterfly", speed:75, control:95, spin:72, hardness:"Soft", thickness:"2.1mm", priceUSD:35, ideal:["allround","defensive"], level:["beginner"], notes:"Timeless classic for learning." },
-  { id:"r08", cat:"rubber", name:"Stiga Mantra H", brand:"Stiga", speed:88, control:88, spin:90, hardness:"Hard", thickness:"2.0mm", priceUSD:50, ideal:["looper","offensive"], level:["intermediate","advanced"], notes:"Hard sponge, spin strong." },
+  { id:"b01", cat:"blade", name:"Butterfly Viscaria", brand:"Butterfly", speed:92, control:85, spin:88, stiffness:"Off", weight:"87g", priceUSD:180, ideal:["looper","offensive"], level:["advanced","pro"], grip:["shakehand"], notes:"Legendary carbon blade." },
+  { id:"b02", cat:"blade", name:"Butterfly Timo Boll ALC", brand:"Butterfly", speed:88, control:90, spin:88, stiffness:"Off-", weight:"85g", priceUSD:170, ideal:["looper","allround"], level:["intermediate","advanced","pro"], grip:["shakehand"], notes:"ALC carbon. Forgiving." },
+  { id:"b03", cat:"blade", name:"Butterfly Garaydia ZLC", brand:"Butterfly", speed:95, control:82, spin:90, stiffness:"Off+", weight:"88g", priceUSD:270, ideal:["offensive"], level:["advanced","pro"], grip:["shakehand"], notes:"High power ZL carbon." },
+  { id:"b04", cat:"blade", name:"Butterfly SK Carbon", brand:"Butterfly", speed:94, control:80, spin:87, stiffness:"Off+", weight:"86g", priceUSD:220, ideal:["offensive","counter"], level:["advanced","pro"], grip:["shakehand"], notes:"Explosive speed." },
+  { id:"b05", cat:"blade", name:"Butterfly Innerforce Layer ALC", brand:"Butterfly", speed:86, control:92, spin:89, stiffness:"Off-", weight:"88g", priceUSD:200, ideal:["looper","allround"], level:["intermediate","advanced"], grip:["shakehand"], notes:"Inner carbon feel." },
+  { id:"b06", cat:"blade", name:"Butterfly Harimoto Innerforce ALC", brand:"Butterfly", speed:87, control:91, spin:90, stiffness:"Off-", weight:"88g", priceUSD:210, ideal:["looper","counter"], level:["advanced","pro"], grip:["shakehand"], notes:"Spin-oriented carbon." },
+  { id:"b07", cat:"blade", name:"Stiga Clipper Wood", brand:"Stiga", speed:85, control:88, spin:80, stiffness:"Off-", weight:"90g", priceUSD:70, ideal:["allround","offensive"], level:["beginner","intermediate"], grip:["shakehand","penhold"], notes:"Classic 7-ply." },
+  { id:"b08", cat:"blade", name:"Stiga Infinity VPS V", brand:"Stiga", speed:89, control:87, spin:85, stiffness:"Off", weight:"85g", priceUSD:110, ideal:["looper","offensive"], level:["intermediate","advanced"], grip:["shakehand"], notes:"Diamond-touch surface." },
+  { id:"b09", cat:"blade", name:"Stiga Carbonado 145", brand:"Stiga", speed:93, control:84, spin:88, stiffness:"Off+", weight:"87g", priceUSD:200, ideal:["offensive"], level:["advanced","pro"], grip:["shakehand"], notes:"Textreme carbon." },
+  { id:"b10", cat:"blade", name:"Stiga Nostalgic Offensive", brand:"Stiga", speed:90, control:86, spin:84, stiffness:"Off", weight:"88g", priceUSD:120, ideal:["offensive","allround"], level:["intermediate","advanced"], grip:["shakehand","penhold"], notes:"Classic wood feel." },
+  { id:"b11", cat:"blade", name:"Tibhar Samsonov Force Pro", brand:"Tibhar", speed:87, control:89, spin:86, stiffness:"Off-", weight:"85g", priceUSD:90, ideal:["allround","looper"], level:["intermediate","advanced"], grip:["shakehand"], notes:"Control 7-ply." },
+  { id:"b12", cat:"blade", name:"Tibhar Kinetic Speed", brand:"Tibhar", speed:90, control:85, spin:86, stiffness:"Off", weight:"87g", priceUSD:120, ideal:["offensive","counter"], level:["advanced"], grip:["shakehand"], notes:"Fast direct blade." },
+  { id:"b13", cat:"blade", name:"Tibhar Stratus Power Wood", brand:"Tibhar", speed:84, control:92, spin:83, stiffness:"All+", weight:"86g", priceUSD:55, ideal:["allround"], level:["beginner","intermediate"], grip:["shakehand","penhold"], notes:"Great for developing." },
+  { id:"b14", cat:"blade", name:"Yasaka Ma Lin Extra Offensive", brand:"Yasaka", speed:91, control:85, spin:88, stiffness:"Off", weight:"88g", priceUSD:130, ideal:["looper","offensive"], level:["advanced"], grip:["penhold"], notes:"Penhold legend." },
+  { id:"b15", cat:"blade", name:"Yasaka Sweden Extra", brand:"Yasaka", speed:80, control:95, spin:78, stiffness:"All", weight:"84g", priceUSD:45, ideal:["allround","defensive"], level:["beginner","intermediate"], grip:["shakehand","penhold"], notes:"Very forgiving." },
+  { id:"b16", cat:"blade", name:"Donic Waldner Senso Carbon", brand:"Donic", speed:87, control:90, spin:85, stiffness:"Off-", weight:"86g", priceUSD:100, ideal:["allround","looper"], level:["intermediate","advanced"], grip:["shakehand"], notes:"Carbon + wood control." },
+  { id:"b17", cat:"blade", name:"Donic Ovtcharov True Carbon", brand:"Donic", speed:93, control:83, spin:87, stiffness:"Off+", weight:"88g", priceUSD:180, ideal:["offensive","counter"], level:["advanced","pro"], grip:["shakehand"], notes:"Powerful carbon." },
+  { id:"b18", cat:"blade", name:"Donic Persson Powerplay", brand:"Donic", speed:84, control:90, spin:82, stiffness:"Off-", weight:"86g", priceUSD:60, ideal:["allround"], level:["beginner","intermediate"], grip:["shakehand"], notes:"All-round classic." },
+  { id:"b19", cat:"blade", name:"Nittaku Acoustic", brand:"Nittaku", speed:86, control:94, spin:85, stiffness:"Off-", weight:"88g", priceUSD:140, ideal:["allround","looper"], level:["intermediate","advanced"], grip:["shakehand"], notes:"Superb feel." },
+  { id:"b20", cat:"blade", name:"Nittaku Violin", brand:"Nittaku", speed:88, control:92, spin:87, stiffness:"Off", weight:"88g", priceUSD:160, ideal:["looper","allround"], level:["advanced"], grip:["shakehand"], notes:"Exquisite wood." },
+  { id:"b21", cat:"blade", name:"Nittaku Barwell Fleet", brand:"Nittaku", speed:89, control:88, spin:88, stiffness:"Off", weight:"87g", priceUSD:170, ideal:["offensive","looper"], level:["advanced","pro"], grip:["shakehand"], notes:"Aggressive carbon." },
+  { id:"b22", cat:"blade", name:"Xiom Hugo HAL", brand:"Xiom", speed:92, control:86, spin:88, stiffness:"Off", weight:"86g", priceUSD:150, ideal:["offensive","looper"], level:["advanced"], grip:["shakehand"], notes:"Hinoki-composite." },
+  { id:"b23", cat:"blade", name:"Xiom Ice Cream AZXi", brand:"Xiom", speed:93, control:84, spin:87, stiffness:"Off+", weight:"88g", priceUSD:220, ideal:["offensive"], level:["pro"], grip:["shakehand"], notes:"Pro-level." },
+  { id:"b24", cat:"blade", name:"Xiom Strato", brand:"Xiom", speed:88, control:88, spin:85, stiffness:"Off", weight:"86g", priceUSD:110, ideal:["allround","offensive"], level:["intermediate","advanced"], grip:["shakehand"], notes:"Balanced." },
+  { id:"b25", cat:"blade", name:"Andro Treiber K", brand:"Andro", speed:89, control:86, spin:86, stiffness:"Off", weight:"86g", priceUSD:130, ideal:["offensive","counter"], level:["advanced"], grip:["shakehand"], notes:"Carbon with feedback." },
+  { id:"r01", cat:"rubber", name:"Butterfly Tenergy 05", brand:"Butterfly", speed:92, control:85, spin:98, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Iconic spin monster." },
+  { id:"r02", cat:"rubber", name:"Butterfly Tenergy 64", brand:"Butterfly", speed:94, control:83, spin:94, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["offensive"], level:["advanced","pro"], notes:"Faster, lower arc." },
+  { id:"r03", cat:"rubber", name:"Butterfly Tenergy 80", brand:"Butterfly", speed:93, control:85, spin:95, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["looper","counter"], level:["advanced","pro"], notes:"Balanced attack." },
+  { id:"r04", cat:"rubber", name:"Butterfly Dignics 05", brand:"Butterfly", speed:93, control:88, spin:99, hardness:"Hard", thickness:"2.1mm", priceUSD:100, ideal:["looper","offensive"], level:["pro"], notes:"Top-end spin." },
+  { id:"r05", cat:"rubber", name:"Butterfly Dignics 09C", brand:"Butterfly", speed:90, control:92, spin:98, hardness:"Hard", thickness:"2.1mm", priceUSD:100, ideal:["allround","looper"], level:["advanced","pro"], notes:"Tacky hybrid." },
+  { id:"r06", cat:"rubber", name:"Butterfly Rozena", brand:"Butterfly", speed:85, control:92, spin:88, hardness:"Medium", thickness:"2.1mm", priceUSD:45, ideal:["allround","looper"], level:["beginner","intermediate"], notes:"Best beginner Tenergy." },
+  { id:"r07", cat:"rubber", name:"Butterfly Sriver", brand:"Butterfly", speed:75, control:95, spin:72, hardness:"Soft", thickness:"2.1mm", priceUSD:35, ideal:["allround","defensive"], level:["beginner"], notes:"Timeless classic." },
+  { id:"r08", cat:"rubber", name:"Stiga Mantra H", brand:"Stiga", speed:88, control:88, spin:90, hardness:"Hard", thickness:"2.0mm", priceUSD:50, ideal:["looper","offensive"], level:["intermediate","advanced"], notes:"Hard sponge." },
   { id:"r09", cat:"rubber", name:"Stiga Mantra M", brand:"Stiga", speed:86, control:90, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:48, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced Mantra." },
-  { id:"r10", cat:"rubber", name:"Stiga DNA Pro H", brand:"Stiga", speed:89, control:87, spin:90, hardness:"Hard", thickness:"2.1mm", priceUSD:70, ideal:["offensive","looper"], level:["advanced"], notes:"Offensive DNA series." },
+  { id:"r10", cat:"rubber", name:"Stiga DNA Pro H", brand:"Stiga", speed:89, control:87, spin:90, hardness:"Hard", thickness:"2.1mm", priceUSD:70, ideal:["offensive","looper"], level:["advanced"], notes:"Offensive DNA." },
   { id:"r11", cat:"rubber", name:"Stiga DNA Pro M", brand:"Stiga", speed:87, control:89, spin:88, hardness:"Medium", thickness:"2.1mm", priceUSD:65, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced DNA." },
   { id:"r12", cat:"rubber", name:"Tibhar Evolution MX-P", brand:"Tibhar", speed:90, control:86, spin:90, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:60, ideal:["looper","offensive"], level:["advanced"], notes:"Excellent spin/price." },
-  { id:"r13", cat:"rubber", name:"Tibhar Evolution MX-S", brand:"Tibhar", speed:88, control:90, spin:91, hardness:"Hard", thickness:"2.1mm", priceUSD:62, ideal:["looper","allround"], level:["advanced"], notes:"Spinnier than MX-P." },
-  { id:"r14", cat:"rubber", name:"Tibhar Evolution EL-P", brand:"Tibhar", speed:85, control:92, spin:87, hardness:"Medium", thickness:"2.0mm", priceUSD:55, ideal:["allround","looper"], level:["intermediate"], notes:"Forgiving evolution." },
+  { id:"r13", cat:"rubber", name:"Tibhar Evolution MX-S", brand:"Tibhar", speed:88, control:90, spin:91, hardness:"Hard", thickness:"2.1mm", priceUSD:62, ideal:["looper","allround"], level:["advanced"], notes:"Spinnier MX-P." },
+  { id:"r14", cat:"rubber", name:"Tibhar Evolution EL-P", brand:"Tibhar", speed:85, control:92, spin:87, hardness:"Medium", thickness:"2.0mm", priceUSD:55, ideal:["allround","looper"], level:["intermediate"], notes:"Forgiving." },
   { id:"r15", cat:"rubber", name:"Tibhar Genius Optimum", brand:"Tibhar", speed:84, control:90, spin:86, hardness:"Medium", thickness:"2.0mm", priceUSD:45, ideal:["allround"], level:["beginner","intermediate"], notes:"Value all-round." },
-  { id:"r16", cat:"rubber", name:"Yasaka Rakza 7", brand:"Yasaka", speed:87, control:90, spin:89, hardness:"Medium", thickness:"2.1mm", priceUSD:48, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Hybrid spin + control." },
+  { id:"r16", cat:"rubber", name:"Yasaka Rakza 7", brand:"Yasaka", speed:87, control:90, spin:89, hardness:"Medium", thickness:"2.1mm", priceUSD:48, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Hybrid control." },
   { id:"r17", cat:"rubber", name:"Yasaka Rakza 9", brand:"Yasaka", speed:89, control:87, spin:91, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:52, ideal:["looper","offensive"], level:["advanced"], notes:"Faster Rakza." },
-  { id:"r18", cat:"rubber", name:"Yasaka Mark V", brand:"Yasaka", speed:80, control:94, spin:80, hardness:"Medium", thickness:"2.0mm", priceUSD:38, ideal:["allround","defensive"], level:["beginner","intermediate"], notes:"Classic for all levels." },
-  { id:"r19", cat:"rubber", name:"Donic Bluefire M1", brand:"Donic", speed:88, control:88, spin:90, hardness:"Hard", thickness:"2.0mm", priceUSD:52, ideal:["looper","offensive"], level:["advanced"], notes:"Blue sponge, spin strong." },
-  { id:"r20", cat:"rubber", name:"Donic Bluefire M2", brand:"Donic", speed:86, control:90, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:50, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced bluefire." },
-  { id:"r21", cat:"rubber", name:"Donic Baracuda", brand:"Donic", speed:84, control:92, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:42, ideal:["allround","looper"], level:["intermediate"], notes:"Tacky hybrid value." },
-  { id:"r22", cat:"rubber", name:"Donic Acuda S2", brand:"Donic", speed:86, control:90, spin:87, hardness:"Medium", thickness:"2.0mm", priceUSD:45, ideal:["allround"], level:["intermediate"], notes:"All-round performer." },
-  { id:"r23", cat:"rubber", name:"Xiom Omega VII Pro", brand:"Xiom", speed:92, control:86, spin:93, hardness:"Hard", thickness:"2.1mm", priceUSD:65, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Hyper-elastic topsheet." },
-  { id:"r24", cat:"rubber", name:"Xiom Vega Pro", brand:"Xiom", speed:88, control:89, spin:90, hardness:"Medium-Hard", thickness:"2.0mm", priceUSD:45, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Value Xiom attack." },
+  { id:"r18", cat:"rubber", name:"Yasaka Mark V", brand:"Yasaka", speed:80, control:94, spin:80, hardness:"Medium", thickness:"2.0mm", priceUSD:38, ideal:["allround","defensive"], level:["beginner","intermediate"], notes:"Classic for all." },
+  { id:"r19", cat:"rubber", name:"Donic Bluefire M1", brand:"Donic", speed:88, control:88, spin:90, hardness:"Hard", thickness:"2.0mm", priceUSD:52, ideal:["looper","offensive"], level:["advanced"], notes:"Blue sponge." },
+  { id:"r20", cat:"rubber", name:"Donic Bluefire M2", brand:"Donic", speed:86, control:90, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:50, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Balanced." },
+  { id:"r21", cat:"rubber", name:"Donic Baracuda", brand:"Donic", speed:84, control:92, spin:88, hardness:"Medium", thickness:"2.0mm", priceUSD:42, ideal:["allround","looper"], level:["intermediate"], notes:"Tacky hybrid." },
+  { id:"r22", cat:"rubber", name:"Donic Acuda S2", brand:"Donic", speed:86, control:90, spin:87, hardness:"Medium", thickness:"2.0mm", priceUSD:45, ideal:["allround"], level:["intermediate"], notes:"All-round." },
+  { id:"r23", cat:"rubber", name:"Xiom Omega VII Pro", brand:"Xiom", speed:92, control:86, spin:93, hardness:"Hard", thickness:"2.1mm", priceUSD:65, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Hyper-elastic." },
+  { id:"r24", cat:"rubber", name:"Xiom Vega Pro", brand:"Xiom", speed:88, control:89, spin:90, hardness:"Medium-Hard", thickness:"2.0mm", priceUSD:45, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Value Xiom." },
   { id:"r25", cat:"rubber", name:"Xiom Vega Europe", brand:"Xiom", speed:84, control:92, spin:86, hardness:"Soft", thickness:"2.0mm", priceUSD:42, ideal:["allround"], level:["beginner","intermediate"], notes:"Soft, forgiving." }
 ];
 
-/* ============================================================
-   AI ENGINE v3.0 — Deep multi-factor scoring
-   ============================================================ */
+/* ============ AI ENGINE v3.0 ============ */
 var AIEngine = {
-  /* Weights by level — hand-tuned */
   levelWeights: {
     beginner:     { control: 6, spin: 2, speed: 1, durability: 4, forgiveness: 6, consistency: 5 },
     intermediate: { control: 5, spin: 3, speed: 3, durability: 3, forgiveness: 4, consistency: 4 },
     advanced:     { control: 3, spin: 5, speed: 4, durability: 2, forgiveness: 3, consistency: 3 },
     pro:          { control: 2, spin: 6, speed: 6, durability: 1, forgiveness: 2, consistency: 2 }
   },
-  /* Weights by priority */
   priorityWeights: {
     control:    { control: 7, spin: 2, speed: 1, durability: 3, forgiveness: 5, consistency: 5 },
     speed:      { control: 1, spin: 2, speed: 7, durability: 2, forgiveness: 1, consistency: 2 },
@@ -937,154 +848,88 @@ var AIEngine = {
     balance:    { control: 4, spin: 3, speed: 3, durability: 3, forgiveness: 3, consistency: 3 },
     durability: { control: 3, spin: 2, speed: 2, durability: 7, forgiveness: 3, consistency: 3 }
   },
-  /* Budget windows */
   budgetRange: { low: [0, 100], mid: [100, 200], high: [200, 350], premium: [350, 9999] },
-
-  /* Rubber hardness preference by level */
   hardnessPref: {
     beginner: ["Soft", "Medium"],
     intermediate: ["Medium", "Medium-Hard"],
     advanced: ["Medium-Hard", "Hard"],
     pro: ["Hard", "Medium-Hard"]
   },
-
-  /* Forgiveness score */
-  forgiveness: function(p){
-    if (p.cat === "blade") return p.control;
-    return (p.control + (100 - p.speed)) / 2;
-  },
-
-  /* Consistency score (approximated: control + moderate speed) */
-  consistency: function(p){
-    return (p.control * 2 + (100 - Math.abs(p.speed - 85))) / 3;
-  },
-
-  /* Score a product against the player profile */
+  forgiveness: function(p){ return p.cat === "blade" ? p.control : (p.control + (100 - p.speed)) / 2; },
+  consistency: function(p){ return (p.control * 2 + (100 - Math.abs(p.speed - 85))) / 3; },
   scoreProduct: function(p, input, weights){
     var score = 0, max = 0;
-
-    /* 1) Core dimensions */
     ["control","spin","speed"].forEach(function(k){
       var w = weights[k] || 0;
       score += (p[k] || 0) * w;
       max += 100 * w;
     });
-
-    /* 2) Forgiveness */
     var fw = weights.forgiveness || 0;
     if (fw) { score += this.forgiveness(p) * fw; max += 100 * fw; }
-
-    /* 3) Consistency */
     var cw = weights.consistency || 0;
     if (cw) { score += this.consistency(p) * cw; max += 100 * cw; }
-
-    /* 4) Durability (value per dollar) */
     var dw = weights.durability || 0;
     if (dw) {
       var value = (p.control + p.spin) / Math.max(1, p.priceUSD / 10);
       score += Math.min(value, 40) * dw;
       max += 40 * dw;
     }
-
-    /* 5) Level match */
     if (p.level && p.level.indexOf(input.level) !== -1) { score += 55; max += 55; }
     else { max += 55; }
-
-    /* 6) Style match */
     if (p.ideal && p.ideal.indexOf(input.style) !== -1) { score += 65; max += 65; }
     else { max += 65; }
-
-    /* 7) Grip compatibility (blades only) */
     if (p.cat === "blade" && p.grip) {
       var gripOk = p.grip.indexOf(input.grip.toLowerCase()) !== -1;
       if (gripOk) { score += 60; max += 60; }
       else { max += 60; }
     }
-
-    /* 8) Budget window */
     var range = this.budgetRange[input.budget];
     if (p.priceUSD >= range[0] && p.priceUSD <= range[1]) { score += 80; max += 80; }
     else if (p.priceUSD < range[0]) { score += 30; max += 80; }
     else { max += 80; }
-
-    /* 9) Rubber hardness preference */
     if (p.cat === "rubber" && p.hardness) {
       var pref = this.hardnessPref[input.level] || [];
       if (pref.indexOf(p.hardness) !== -1) { score += 50; max += 50; }
       else { max += 50; }
     }
-
     return Math.round((score / Math.max(1, max)) * 100);
   },
-
-  /* Compatibility between blade and rubber */
   compatibility: function(blade, rubber, input){
     var compat = 80;
-    /* Fast blade + fast rubber */
-    if (blade.speed > 90 && rubber.speed > 88) {
-      compat += (input.level === "beginner" || input.level === "intermediate") ? -25 : 10;
-    }
-    /* Control-focused pairing */
-    if (blade.control > 90 && rubber.control > 90) {
-      compat += input.level === "beginner" ? 18 : 8;
-    }
-    /* Looper with spin rubber */
+    if (blade.speed > 90 && rubber.speed > 88) compat += (input.level === "beginner" || input.level === "intermediate") ? -25 : 10;
+    if (blade.control > 90 && rubber.control > 90) compat += input.level === "beginner" ? 18 : 8;
     if (input.style === "looper" && rubber.spin > 90) compat += 14;
-    /* Defensive with control rubber */
     if (input.style === "defensive" && rubber.control > 90) compat += 16;
-    /* Hard rubber on slow blade = bad */
     if (rubber.hardness === "Hard" && blade.speed < 82) compat -= 10;
-    /* Soft rubber on very fast blade = bad for beginners */
     if (rubber.hardness === "Soft" && blade.speed > 92 && input.level === "beginner") compat -= 8;
     return Math.max(20, Math.min(100, compat));
   },
-
-  /* Warnings for problematic setups */
   warnings: function(blade, fh, bh, input){
     var warns = [];
     var totalSpeed = (blade.speed + fh.speed + bh.speed) / 3;
     var totalControl = (blade.control + fh.control + bh.control) / 3;
-    if (input.level === "beginner" && totalSpeed > 88) {
-      warns.push("This setup is quite fast for a beginner. Consider a slower blade or softer rubbers to develop control first.");
-    }
-    if (input.level === "intermediate" && totalSpeed > 92) {
-      warns.push("This is an advanced setup. Expect a learning curve while adapting to the speed.");
-    }
-    if (input.level === "beginner" && totalControl < 82) {
-      warns.push("Low control combination. Beginners benefit from higher control equipment to build consistency.");
-    }
-    if (input.style === "defensive" && blade.speed > 85) {
-      warns.push("Defensive players typically prefer slower, more controlled blades for chopping.");
-    }
-    if (fh.hardness === "Hard" && input.level === "beginner") {
-      warns.push("Hard rubbers can be demanding for beginners. Softer alternatives will help build fundamentals.");
-    }
-    if (input.grip === "Penhold" && blade.grip && blade.grip.indexOf("penhold") === -1) {
-      warns.push("This blade is not typically recommended for penhold. Consider penhold-friendly alternatives.");
-    }
+    if (input.level === "beginner" && totalSpeed > 88) warns.push("This setup is quite fast for a beginner. Consider a slower blade or softer rubbers to develop control first.");
+    if (input.level === "intermediate" && totalSpeed > 92) warns.push("This is an advanced setup. Expect a learning curve while adapting to the speed.");
+    if (input.level === "beginner" && totalControl < 82) warns.push("Low control combination. Beginners benefit from higher control equipment.");
+    if (input.style === "defensive" && blade.speed > 85) warns.push("Defensive players typically prefer slower blades for chopping.");
+    if (fh.hardness === "Hard" && input.level === "beginner") warns.push("Hard rubbers can be demanding for beginners. Softer will help fundamentals.");
+    if (input.grip === "Penhold" && blade.grip && blade.grip.indexOf("penhold") === -1) warns.push("This blade is not typically recommended for penhold.");
     return warns;
   },
-
-  /* Main recommendation function */
   recommend: function(input){
     var w = Object.assign({}, this.levelWeights[input.level]);
     var pw = this.priorityWeights[input.priority];
     Object.keys(pw).forEach(function(k){ w[k] = (w[k] || 0) + pw[k]; });
-
+    var self = this;
     var scoredBlades = PRODUCTS.filter(function(p){ return p.cat === "blade"; })
-      .map(function(p){ var c = Object.assign({}, p); c.match = AIEngine.scoreProduct(p, input, w); return c; })
+      .map(function(p){ var c = Object.assign({}, p); c.match = self.scoreProduct(p, input, w); return c; })
       .sort(function(a, b){ return b.match - a.match; });
-
     var scoredRubbers = PRODUCTS.filter(function(p){ return p.cat === "rubber"; })
-      .map(function(p){ var c = Object.assign({}, p); c.match = AIEngine.scoreProduct(p, input, w); return c; })
+      .map(function(p){ var c = Object.assign({}, p); c.match = self.scoreProduct(p, input, w); return c; })
       .sort(function(a, b){ return b.match - a.match; });
-
     var blade = scoredBlades[0];
-    /* Pick FH rubber: prefer style match */
     var fh = scoredRubbers.find(function(r){ return r.ideal.indexOf(input.style) !== -1; }) || scoredRubbers[0];
-    /* Pick BH rubber: different from FH, prefer control */
     var bh = scoredRubbers.find(function(r){ return r.id !== fh.id && r.control >= 85; }) || scoredRubbers.find(function(r){ return r.id !== fh.id; });
-
     var compatFH = this.compatibility(blade, fh, input);
     var compatBH = this.compatibility(blade, bh, input);
     var overall = Math.round((blade.match + fh.match + bh.match) / 3);
@@ -1093,23 +938,18 @@ var AIEngine = {
     var reason = this.buildReason(blade, fh, bh, input, overall);
     var alts = { blades: scoredBlades.slice(1, 6), rubbers: scoredRubbers.slice(1, 7) };
     var total = blade.priceUSD + fh.priceUSD + bh.priceUSD;
-
     return { blade: blade, forehand: fh, backhand: bh, compatFH: compatFH, compatBH: compatBH, overall: overall, confidence: confidence, warnings: warns, reason: reason, alternatives: alts, totalUSD: total };
   },
-
   buildReason: function(blade, fh, bh, input, overall){
     var styleNames = { offensive: "an offensive close-to-table attacker", looper: "a two-wing looper", allround: "an all-round player", defensive: "a defensive/chopper player", counter: "a counter-attacker" };
     var levelNames = { beginner: "beginner", intermediate: "intermediate", advanced: "advanced", pro: "competitive" };
     var priorityNames = { control: "control and consistency", speed: "speed and power", spin: "spin generation", balance: "balanced performance", durability: "durability and value" };
-    return "As " + styleNames[input.style] + " at " + levelNames[input.level] + " level, prioritizing " + priorityNames[input.priority] + ", this combination scored " + overall + "% compatibility after analyzing 50+ products across speed, control, spin, forgiveness, consistency, hardness, budget, and grip. The " + blade.brand + " " + blade.name + " (" + blade.match + "% match) provides the ideal foundation. Paired with " + fh.brand + " " + fh.name + " (" + fh.match + "%) on forehand for " + (input.priority === "spin" ? "maximum spin" : input.priority === "speed" ? "maximum power" : "optimal balance") + ", and " + bh.brand + " " + bh.name + " (" + bh.match + "%) on backhand for stability and control.";
+    return "As " + styleNames[input.style] + " at " + levelNames[input.level] + " level, prioritizing " + priorityNames[input.priority] + ", this combination scored " + overall + "% compatibility across speed, control, spin, forgiveness, consistency, hardness, budget and grip. The " + blade.brand + " " + blade.name + " (" + blade.match + "%) provides the ideal foundation. Paired with " + fh.brand + " " + fh.name + " (" + fh.match + "%) on forehand and " + bh.brand + " " + bh.name + " (" + bh.match + "%) on backhand.";
   },
-
   formatPrice: function(p){ return "$" + p.priceUSD; }
 };
 
-/* ============================================================
-   TOAST & MODAL
-   ============================================================ */
+/* ============ HELPERS ============ */
 var toastTimer = null;
 function toast(msg, type){
   var t = $("toast");
@@ -1124,14 +964,8 @@ function openModal(title, html){
   if (!t || !b || !o) return;
   t.textContent = title; b.innerHTML = html; o.classList.add("open");
 }
-function closeModal(){
-  var o = $("modalOverlay");
-  if (o) o.classList.remove("open");
-}
+function closeModal(){ var o = $("modalOverlay"); if (o) o.classList.remove("open"); }
 
-/* ============================================================
-   NAVIGATION
-   ============================================================ */
 function showPage(id){
   document.querySelectorAll(".page").forEach(function(p){ p.classList.toggle("active", p.id === id); });
   document.querySelectorAll(".nav[data-page]").forEach(function(n){ n.classList.toggle("active", n.dataset.page === id); });
@@ -1152,14 +986,11 @@ function showPage(id){
 function toggleTheme(){
   document.body.classList.toggle("light");
   var isLight = document.body.classList.contains("light");
-  try { localStorage.setItem("dsTheme", isLight ? "light" : "dark"); } catch(e){}
-  Store.set("settings", Object.assign({}, Store.get("settings"), { theme: isLight ? "light" : "dark" }));
+  safeLS.set("dsTheme", isLight ? "light" : "dark");
+  try { Store.set("settings", Object.assign({}, Store.get("settings"), { theme: isLight ? "light" : "dark" })); } catch(e){}
 }
 
-/* ============================================================
-   HELPERS
-   ============================================================ */
-function fmtDate(d){ return new Date(d).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" }); }
+function fmtDate(d){ try { return new Date(d).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" }); } catch(e){ return "—"; } }
 function weekCount(){
   var now = new Date(), start = new Date(now);
   start.setDate(now.getDate() - 6); start.setHours(0, 0, 0, 0);
@@ -1181,9 +1012,7 @@ function totalMinutes(){
   return Store.get("trainings").reduce(function(s, t){ return s + Number(t.duration || 0); }, 0);
 }
 
-/* ============================================================
-   RENDERERS
-   ============================================================ */
+/* ============ RENDERERS ============ */
 function renderDashboard(){
   var p = Store.get("profile");
   var el;
@@ -1289,8 +1118,7 @@ function openProduct(id){
   if (p.weight) html += '<div><b style="color:var(--text)">Weight:</b> ' + p.weight + '</div>';
   if (p.thickness) html += '<div><b style="color:var(--text)">Thickness:</b> ' + p.thickness + '</div>';
   html += '<div style="margin-top:12px;color:var(--accent);font-size:20px;font-weight:800;font-family:var(--font-mono)">' + AIEngine.formatPrice(p) + '</div>' +
-    '<p style="color:var(--muted);margin-top:12px;line-height:1.8">' + esc(p.notes) + '</p>' +
-    '<div style="margin-top:12px;font-size:11px;color:var(--muted)"><b style="color:var(--text)">Ideal for:</b> ' + p.ideal.join(", ") + '<br><b style="color:var(--text)">Level:</b> ' + p.level.join(", ") + '</div></div>';
+    '<p style="color:var(--muted);margin-top:12px;line-height:1.8">' + esc(p.notes) + '</p></div>';
   openModal(p.name, html);
 }
 
@@ -1315,7 +1143,7 @@ function renderSaved(){
   if (!el) return;
   var saved = Store.get("saved");
   el.innerHTML = saved.length ? saved.map(function(s, i){
-    return '<div class="activity" style="padding:9px 0"><div class="activity-icon">★</div><div class="activity-info"><b>' + esc(s) + '</b><small>Saved learning path</small></div><button class="btn danger sm" onclick="DS.removeSaved(' + i + ')">×</button></div>';
+    return '<div class="activity" style="padding:9px 0"><div class="activity-icon">★</div><div class="activity-info"><b>' + esc(s) + '</b><small>Saved path</small></div><button class="btn danger sm" onclick="DS.removeSaved(' + i + ')">×</button></div>';
   }).join("") : "No saved paths yet.";
   if ($("savedCount")) $("savedCount").textContent = saved.length;
 }
@@ -1338,44 +1166,40 @@ function renderAnalytics(){
   if ((el = $("averageSession"))) el.textContent = avg + "m";
   if ((el = $("analyticsWin"))) el.textContent = ms.rate === null ? "—" : ms.rate + "%";
   if ((el = $("savedCount"))) el.textContent = Store.get("saved").length;
-  if ((el = $("matchSummary"))) el.innerHTML =
-    '<div>Matches: <b>' + ms.total + '</b></div>' +
-    '<div>Wins: <b class="positive">' + ms.wins + '</b></div>' +
-    '<div>Losses: <b class="negative">' + ms.losses + '</b></div>' +
-    '<div>Win rate: <b>' + (ms.rate === null ? "—" : ms.rate + "%") + '</b></div>';
+  if ((el = $("matchSummary"))) el.innerHTML = '<div>Matches: <b>' + ms.total + '</b></div><div>Wins: <b class="positive">' + ms.wins + '</b></div><div>Losses: <b class="negative">' + ms.losses + '</b></div><div>Win rate: <b>' + (ms.rate === null ? "—" : ms.rate + "%") + '</b></div>';
   renderWeekChart("analyticsChart");
   var streak = streakDays();
-  if ((el = $("streakDisplay"))) el.innerHTML =
-    '<div>Current streak: <b style="color:var(--accent)">' + streak + ' day' + (streak !== 1 ? "s" : "") + '</b></div>' +
-    '<div>Achievements unlocked: <b>' + Store.get("achievements").length + ' / ' + ACHIEVEMENTS.length + '</b></div>';
+  if ((el = $("streakDisplay"))) el.innerHTML = '<div>Current streak: <b style="color:var(--accent)">' + streak + ' day' + (streak !== 1 ? "s" : "") + '</b></div><div>Achievements: <b>' + Store.get("achievements").length + ' / ' + ACHIEVEMENTS.length + '</b></div>';
 }
 
 var ACHIEVEMENTS = [
-  { id: "first_session", icon: "🎯", title: "First Session", desc: "Log your first training session.", check: function(s){ return s.trainings.length >= 1; } },
-  { id: "ten_sessions", icon: "🔥", title: "Consistent", desc: "Log 10 training sessions.", check: function(s){ return s.trainings.length >= 10; } },
-  { id: "fifty_sessions", icon: "💎", title: "Dedicated", desc: "Log 50 training sessions.", check: function(s){ return s.trainings.length >= 50; } },
-  { id: "first_match", icon: "⚑", title: "Competitor", desc: "Record your first match.", check: function(s){ return s.matches.length >= 1; } },
-  { id: "first_win", icon: "🥇", title: "Victory", desc: "Win your first match.", check: function(s){ return s.matches.some(function(m){ return m.result === "WIN"; }); } },
+  { id: "first_session", icon: "🎯", title: "First Session", desc: "Log your first session.", check: function(s){ return s.trainings.length >= 1; } },
+  { id: "ten_sessions", icon: "🔥", title: "Consistent", desc: "Log 10 sessions.", check: function(s){ return s.trainings.length >= 10; } },
+  { id: "fifty_sessions", icon: "💎", title: "Dedicated", desc: "Log 50 sessions.", check: function(s){ return s.trainings.length >= 50; } },
+  { id: "first_match", icon: "⚑", title: "Competitor", desc: "Record first match.", check: function(s){ return s.matches.length >= 1; } },
+  { id: "first_win", icon: "🥇", title: "Victory", desc: "Win first match.", check: function(s){ return s.matches.some(function(m){ return m.result === "WIN"; }); } },
   { id: "ten_wins", icon: "🏅", title: "Winner", desc: "Win 10 matches.", check: function(s){ return s.matches.filter(function(m){ return m.result === "WIN"; }).length >= 10; } },
-  { id: "streak_7", icon: "⚡", title: "Week Streak", desc: "Train 7 days in a row.", check: function(){ return streakDays() >= 7; } },
-  { id: "streak_30", icon: "🌟", title: "Month Streak", desc: "Train 30 days in a row.", check: function(){ return streakDays() >= 30; } },
-  { id: "ai_user", icon: "🤖", title: "AI Explorer", desc: "Get your first AI recommendation.", check: function(s){ return s.notes.some(function(n){ return n.title.indexOf("AI Racket") !== -1; }); } },
-  { id: "note_taker", icon: "📝", title: "Journalist", desc: "Write 5 personal notes.", check: function(s){ return s.notes.length >= 5; } },
-  { id: "gear_head", icon: "🎽", title: "Gear Head", desc: "Add 3 equipment items.", check: function(s){ return s.gear.length >= 3; } },
-  { id: "quiz_master", icon: "🧠", title: "Quiz Master", desc: "Complete the knowledge quiz.", check: function(s){ return s.quizCompleted === true; } }
+  { id: "streak_7", icon: "⚡", title: "Week Streak", desc: "Train 7 days.", check: function(){ return streakDays() >= 7; } },
+  { id: "streak_30", icon: "🌟", title: "Month Streak", desc: "Train 30 days.", check: function(){ return streakDays() >= 30; } },
+  { id: "ai_user", icon: "🤖", title: "AI Explorer", desc: "Get AI recommendation.", check: function(s){ return s.notes.some(function(n){ return n.title.indexOf("AI Racket") !== -1; }); } },
+  { id: "note_taker", icon: "📝", title: "Journalist", desc: "Write 5 notes.", check: function(s){ return s.notes.length >= 5; } },
+  { id: "gear_head", icon: "🎽", title: "Gear Head", desc: "Add 3 equipment.", check: function(s){ return s.gear.length >= 3; } },
+  { id: "quiz_master", icon: "🧠", title: "Quiz Master", desc: "Complete quiz.", check: function(s){ return s.quizCompleted === true; } }
 ];
 
 function checkAchievements(){
-  var unlocked = Store.get("achievements").slice();
-  var state = Store.state;
-  var newUnlocks = [];
-  ACHIEVEMENTS.forEach(function(a){
-    if (unlocked.indexOf(a.id) === -1 && a.check(state)) { unlocked.push(a.id); newUnlocks.push(a); }
-  });
-  if (newUnlocks.length) {
-    Store.set("achievements", unlocked);
-    newUnlocks.forEach(function(a){ toast("🏆 Achievement: " + a.title); });
-  }
+  try {
+    var unlocked = Store.get("achievements").slice();
+    var state = Store.state;
+    var newUnlocks = [];
+    ACHIEVEMENTS.forEach(function(a){
+      if (unlocked.indexOf(a.id) === -1 && a.check(state)) { unlocked.push(a.id); newUnlocks.push(a); }
+    });
+    if (newUnlocks.length) {
+      Store.set("achievements", unlocked);
+      newUnlocks.forEach(function(a){ toast("🏆 Achievement: " + a.title); });
+    }
+  } catch(e){}
 }
 
 function renderAchievements(){
@@ -1396,7 +1220,7 @@ function renderPlanner(){
   var plan = Store.get("planner") || {};
   el.innerHTML = DAYS.map(function(d){
     var items = plan[d] || [];
-    return '<div class="card" style="padding:11px;min-height:150px"><div style="font-size:10.5px;font-weight:800;color:var(--accent);margin-bottom:8px;letter-spacing:.5px">' + d.toUpperCase() + '</div>' +
+    return '<div class="card" style="padding:11px;min-height:150px"><div style="font-size:10.5px;font-weight:800;color:var(--accent);margin-bottom:8px">' + d.toUpperCase() + '</div>' +
       items.map(function(it, i){ return '<div style="font-size:10px;padding:5px 7px;background:var(--surface-4);border-radius:var(--r-xs);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:4px"><span style="flex:1;overflow:hidden;text-overflow:ellipsis">' + esc(it) + '</span><button onclick="DS.removePlannerItem(\'' + d + '\',' + i + ')" style="color:var(--danger);font-size:13px;line-height:1;padding:0 2px">×</button></div>'; }).join("") +
       '<button class="btn sm" style="width:100%;margin-top:5px;font-size:10px;padding:4px" onclick="DS.addPlannerItem(\'' + d + '\')">+ Add</button></div>';
   }).join("");
@@ -1405,18 +1229,18 @@ function renderPlanner(){
 }
 
 var TERMS = [
-  ["Topspin", "Forward rotation that creates a dipping trajectory and forward bounce."],
-  ["Backspin", "Backward rotation that slows the ball and keeps it low."],
-  ["Sidespin", "Rotation around a vertical axis causing the ball to curve sideways."],
-  ["Loop", "An attacking topspin stroke with a brushing contact."],
-  ["Block", "A controlled response to an attacking shot."],
-  ["Push", "A controlled stroke commonly used to return backspin."],
-  ["Chop", "A defensive backspin stroke played away from the table."],
-  ["Rally", "A sequence of play between the start and end of a point."],
-  ["Let", "A rally stopped and replayed under specific rules."],
-  ["Deuce", "A tied score of 10–10 in a game."],
-  ["Penhold", "A grip where the racket is held like a pen."],
-  ["Shakehand", "The most common grip, similar to a handshake."]
+  ["Topspin", "Forward rotation that creates a dipping trajectory."],
+  ["Backspin", "Backward rotation that slows the ball."],
+  ["Sidespin", "Rotation around vertical axis causing sideways curve."],
+  ["Loop", "Attacking topspin stroke with brushing contact."],
+  ["Block", "Controlled response to attacking shot."],
+  ["Push", "Controlled stroke to return backspin."],
+  ["Chop", "Defensive backspin stroke away from table."],
+  ["Rally", "Sequence of play between start and end of point."],
+  ["Let", "Rally stopped and replayed."],
+  ["Deuce", "Tied score of 10–10."],
+  ["Penhold", "Grip where racket held like pen."],
+  ["Shakehand", "Most common grip, like handshake."]
 ];
 
 function renderGlossary(filter){
@@ -1431,18 +1255,18 @@ function renderGlossary(filter){
 var flashIndex = 0, flashBack = false;
 function renderFlash(){
   if ($("flashTerm")) $("flashTerm").textContent = TERMS[flashIndex][0];
-  if ($("flashDefinition")) $("flashDefinition").textContent = flashBack ? TERMS[flashIndex][1] : "Click to reveal definition.";
+  if ($("flashDefinition")) $("flashDefinition").textContent = flashBack ? TERMS[flashIndex][1] : "Click to reveal.";
 }
 function flipFlash(){ flashBack = !flashBack; renderFlash(); }
 
 var QUESTIONS = [
-  { q: "How many points are normally required to win a game?", o: ["7", "11", "15", "21"], a: 1, e: "A game is played to 11 points with 2-point margin." },
-  { q: "How often does service normally change?", o: ["Every point", "Every 2 points", "Every 5 points", "Every 3 points"], a: 1, e: "Service changes every 2 points, except at 10–10." },
-  { q: "What is topspin?", o: ["Forward rotation", "Backward rotation", "No rotation", "Sideways"], a: 0, e: "Topspin is forward rotation." },
-  { q: "Purpose of ready position?", o: ["To rest", "To prepare for next shot", "To serve", "To finish rally"], a: 1, e: "Balanced ready position helps respond efficiently." },
-  { q: "What happens at 10–10?", o: ["Game ends", "Service changes every point", "One point more", "Change rackets"], a: 1, e: "At deuce, service changes every point until 2-point lead." },
-  { q: "Which grip is most common?", o: ["Penhold", "Shakehand", "Both equal", "Neither"], a: 1, e: "Shakehand is the most common grip." },
-  { q: "In doubles, how is the serve made?", o: ["Anywhere", "Diagonally", "Center only", "To the left"], a: 1, e: "Doubles serves must be diagonal." }
+  { q: "How many points normally win a game?", o: ["7", "11", "15", "21"], a: 1, e: "11 points with 2-point margin." },
+  { q: "How often does service change?", o: ["Every point", "Every 2 points", "Every 5", "Every 3"], a: 1, e: "Every 2 points, except 10–10." },
+  { q: "What is topspin?", o: ["Forward rotation", "Backward rotation", "None", "Sideways"], a: 0, e: "Forward rotation." },
+  { q: "Purpose of ready position?", o: ["Rest", "Prepare for next shot", "Serve", "Finish rally"], a: 1, e: "Balanced position for efficient response." },
+  { q: "What happens at 10–10?", o: ["Game ends", "Service every point", "One more point", "Change rackets"], a: 1, e: "Service changes each point until 2-point lead." },
+  { q: "Which grip is most common?", o: ["Penhold", "Shakehand", "Both equal", "Neither"], a: 1, e: "Shakehand." },
+  { q: "In doubles how is serve made?", o: ["Anywhere", "Diagonally", "Center", "Left"], a: 1, e: "Diagonal serves." }
 ];
 
 var qIndex = 0, qAnswered = false, qScore = 0;
@@ -1452,7 +1276,7 @@ function renderQuiz(){
   if ($("quizProgress")) $("quizProgress").textContent = "QUESTION " + (qIndex + 1) + " OF " + QUESTIONS.length + " · SCORE " + qScore;
   if ($("quizQuestion")) $("quizQuestion").textContent = q.q;
   if ($("quizFeedback")) $("quizFeedback").textContent = "";
-  if ($("nextQuestion")) $("nextQuestion").textContent = qIndex === QUESTIONS.length - 1 ? "Finish Quiz ✓" : "Next Question →";
+  if ($("nextQuestion")) $("nextQuestion").textContent = qIndex === QUESTIONS.length - 1 ? "Finish ✓" : "Next →";
   var opts = $("quizOptions");
   if (!opts) return;
   opts.innerHTML = q.o.map(function(o, i){ return '<button class="quiz-option" data-answer="' + i + '">' + String.fromCharCode(65 + i) + '. ' + o + '</button>'; }).join("");
@@ -1479,9 +1303,6 @@ function nextQuestionHandler(){
 }
 function resetQuiz(){ qIndex = 0; qScore = 0; renderQuiz(); }
 
-/* ============================================================
-   TIMER
-   ============================================================ */
 var timerSeconds = 300, timerInterval = null;
 function updateTimer(){
   if ($("timerDisplay")) $("timerDisplay").textContent = String(Math.floor(timerSeconds / 60)).padStart(2, "0") + ":" + String(timerSeconds % 60).padStart(2, "0");
@@ -1507,14 +1328,14 @@ function beep(){
 }
 
 var DRILLS = [
-  ["Forehand consistency", "Rally diagonally with controlled forehand strokes. Focus on a consistent contact point."],
-  ["Backhand placement", "Practice backhand control aimed at different table areas."],
+  ["Forehand consistency", "Rally diagonally with controlled forehand strokes."],
+  ["Backhand placement", "Practice backhand control to different areas."],
   ["Serve variation", "Alternate serves with different lengths and spins."],
-  ["Footwork sequence", "Move between forehand and backhand positions maintaining balance."],
-  ["Short-ball control", "Practice controlled short touches and placement."],
-  ["Counterattack practice", "Respond to moderate topspin with controlled counterattacks."],
-  ["Falkenberg drill", "Backhand from BH corner, forehand from middle, forehand from FH corner."],
-  ["Random placement", "Partner places ball randomly; react quickly and recover."],
+  ["Footwork sequence", "Move between forehand and backhand positions."],
+  ["Short-ball control", "Practice controlled short touches."],
+  ["Counterattack practice", "Respond to topspin with counterattacks."],
+  ["Falkenberg drill", "BH corner, FH from middle, FH from FH corner."],
+  ["Random placement", "Partner places ball randomly."],
   ["Serve + third ball", "Serve, opponent returns, attack with third ball."],
   ["Pivot drill", "Backhand from middle then pivot for forehand."]
 ];
@@ -1524,27 +1345,24 @@ function newDrill(){
   if ($("drillDesc")) $("drillDesc").textContent = d[1];
 }
 
-/* ============================================================
-   AI OUTPUT
-   ============================================================ */
+/* ============ AI OUTPUT ============ */
 function renderRecommendation(rec, input){
   var productCard = function(p, label){
     return '<div class="card" style="padding:13px;background:var(--surface-3);margin-top:9px;border-color:var(--border-2)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="pill ' + (p.cat === "blade" ? "" : "blue") + '">' + label + '</span><span class="pill gold">' + p.match + '% MATCH</span></div><b style="font-size:13.5px">' + esc(p.brand) + ' ' + esc(p.name) + '</b><div style="display:flex;gap:10px;margin-top:6px;font-size:10px;color:var(--muted);font-family:var(--font-mono)"><span>SPD ' + p.speed + '</span><span>CTL ' + p.control + '</span><span>SPN ' + p.spin + '</span></div><div style="margin-top:8px;color:var(--accent);font-weight:800;font-size:14px;font-family:var(--font-mono)">' + AIEngine.formatPrice(p) + '</div></div>';
   };
-  var warnsHTML = rec.warnings.length ?
-    '<div style="background:var(--danger-soft);border:1px solid rgba(241,118,105,.4);border-radius:10px;padding:12px;margin-top:12px;font-size:11.5px;line-height:1.7"><b style="color:var(--danger);display:block;margin-bottom:4px">⚠️ Things to know</b>' + rec.warnings.map(function(w){ return '<div style="color:var(--text-2)">• ' + esc(w) + '</div>'; }).join("") + '</div>' : "";
+  var warnsHTML = rec.warnings.length ? '<div style="background:var(--danger-soft);border:1px solid rgba(241,118,105,.4);border-radius:10px;padding:12px;margin-top:12px;font-size:11.5px;line-height:1.7"><b style="color:var(--danger);display:block;margin-bottom:4px">⚠️ Things to know</b>' + rec.warnings.map(function(w){ return '<div style="color:var(--text-2)">• ' + esc(w) + '</div>'; }).join("") + '</div>' : "";
   var el = $("aiOutput");
   if (!el) return;
   el.innerHTML =
-    '<div style="display:flex;gap:10px;margin-bottom:14px"><div style="flex:1;background:linear-gradient(135deg,var(--surface-4),var(--surface-2));border:1px solid var(--border-2);border-radius:10px;padding:12px;text-align:center"><div style="font-size:9px;color:var(--muted);letter-spacing:1.2px;margin-bottom:3px;font-weight:700">OVERALL MATCH</div><div style="font-size:24px;font-weight:800;color:var(--accent);font-family:var(--font-display)">' + rec.overall + '%</div></div><div style="flex:1;background:linear-gradient(135deg,var(--surface-4),var(--surface-2));border:1px solid var(--border-2);border-radius:10px;padding:12px;text-align:center"><div style="font-size:9px;color:var(--muted);letter-spacing:1.2px;margin-bottom:3px;font-weight:700">CONFIDENCE</div><div style="font-size:24px;font-weight:800;color:var(--blue);font-family:var(--font-display)">' + rec.confidence + '%</div></div></div>' +
+    '<div style="display:flex;gap:10px;margin-bottom:14px"><div style="flex:1;background:linear-gradient(135deg,var(--surface-4),var(--surface-2));border:1px solid var(--border-2);border-radius:10px;padding:12px;text-align:center"><div style="font-size:9px;color:var(--muted);letter-spacing:1.2px;margin-bottom:3px;font-weight:700">OVERALL</div><div style="font-size:24px;font-weight:800;color:var(--accent);font-family:var(--font-display)">' + rec.overall + '%</div></div><div style="flex:1;background:linear-gradient(135deg,var(--surface-4),var(--surface-2));border:1px solid var(--border-2);border-radius:10px;padding:12px;text-align:center"><div style="font-size:9px;color:var(--muted);letter-spacing:1.2px;margin-bottom:3px;font-weight:700">CONFIDENCE</div><div style="font-size:24px;font-weight:800;color:var(--blue);font-family:var(--font-display)">' + rec.confidence + '%</div></div></div>' +
     '<div style="color:var(--text-2);font-size:12px;line-height:1.8;margin-bottom:12px">' + esc(rec.reason) + '</div>' +
     productCard(rec.blade, "BLADE") +
     productCard(rec.forehand, "FOREHAND RUBBER") +
-    '<div style="font-size:10.5px;color:var(--muted);margin:6px 0 0 4px">Blade + FH compatibility: <b style="color:var(--accent)">' + rec.compatFH + '%</b></div>' +
+    '<div style="font-size:10.5px;color:var(--muted);margin:6px 0 0 4px">Blade + FH: <b style="color:var(--accent)">' + rec.compatFH + '%</b></div>' +
     productCard(rec.backhand, "BACKHAND RUBBER") +
-    '<div style="font-size:10.5px;color:var(--muted);margin:6px 0 0 4px">Blade + BH compatibility: <b style="color:var(--accent)">' + rec.compatBH + '%</b></div>' +
+    '<div style="font-size:10.5px;color:var(--muted);margin:6px 0 0 4px">Blade + BH: <b style="color:var(--accent)">' + rec.compatBH + '%</b></div>' +
     warnsHTML +
-    '<div style="margin-top:14px;padding:13px;background:linear-gradient(135deg,var(--surface-4),var(--surface-2));border-radius:10px;border:1px solid var(--border-3)"><div style="font-size:10px;color:var(--muted);margin-bottom:4px;letter-spacing:.8px;font-weight:700">TOTAL ESTIMATED PRICE</div><div style="font-size:20px;font-weight:800;color:var(--accent);font-family:var(--font-mono)">$' + rec.totalUSD + '</div></div>' +
+    '<div style="margin-top:14px;padding:13px;background:linear-gradient(135deg,var(--surface-4),var(--surface-2));border-radius:10px;border:1px solid var(--border-3)"><div style="font-size:10px;color:var(--muted);margin-bottom:4px;letter-spacing:.8px;font-weight:700">TOTAL PRICE</div><div style="font-size:20px;font-weight:800;color:var(--accent);font-family:var(--font-mono)">$' + rec.totalUSD + '</div></div>' +
     '<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--accent);font-size:12px;font-weight:700">View alternatives →</summary><div style="margin-top:9px"><div style="font-size:11px;color:var(--muted);margin-bottom:5px">Alternative blades:</div>' + rec.alternatives.blades.map(function(b){ return '<div style="font-size:11px;padding:5px 0;border-bottom:1px solid var(--border)">• ' + esc(b.brand) + ' ' + esc(b.name) + ' — ' + b.match + '% · $' + b.priceUSD + '</div>'; }).join("") + '<div style="font-size:11px;color:var(--muted);margin:9px 0 5px">Alternative rubbers:</div>' + rec.alternatives.rubbers.map(function(r){ return '<div style="font-size:11px;padding:5px 0;border-bottom:1px solid var(--border)">• ' + esc(r.brand) + ' ' + esc(r.name) + ' — ' + r.match + '% · $' + r.priceUSD + '</div>'; }).join("") + '</div></details>' +
     '<button class="btn" style="width:100%;margin-top:12px" onclick="DS.saveRecommendation()">💾 Save Recommendation</button>';
   window._lastRec = rec;
@@ -1552,52 +1370,57 @@ function renderRecommendation(rec, input){
 }
 
 async function generateRecommendation(){
-  var input = {
-    style: $("aiStyle").value,
-    level: $("aiLevel").value,
-    priority: $("aiPriority").value,
-    budget: $("aiBudget").value,
-    hand: $("aiHand").value,
-    grip: $("aiGrip").value
-  };
-  var out = $("aiOutput");
-  if (!out) return;
-  out.innerHTML = '<div style="color:var(--muted);font-size:12px;text-align:center;padding:20px">🤖 Analyzing 50+ products across 12 dimensions...</div>';
-  var provider = Store.get("aiSettings").provider;
-  var apiKey = Store.get("aiSettings").apiKey;
-  var offline = AIEngine.recommend(input);
-  if (provider === "offline" || !apiKey) {
-    setTimeout(function(){ renderRecommendation(offline, input); toast("Recommendation generated."); }, 600);
-    return;
-  }
   try {
-    var prompt = "You are a table tennis equipment expert. Player: style=" + input.style + ", level=" + input.level + ", priority=" + input.priority + ", budget=" + input.budget + ", hand=" + input.hand + ", grip=" + input.grip + ". Engine recommends: blade=" + offline.blade.brand + " " + offline.blade.name + " (" + offline.blade.match + "%), forehand=" + offline.forehand.brand + " " + offline.forehand.name + " (" + offline.forehand.match + "%), backhand=" + offline.backhand.brand + " " + offline.backhand.name + " (" + offline.backhand.match + "%). Explain in 110 words why this fits them. Be specific and encouraging.";
-    var text = "";
-    if (provider === "openai") {
-      var res = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
-        body: JSON.stringify({ model: "gpt-4o-mini", messages: [{ role: "user", content: prompt }], max_tokens: 280 })
-      });
-      var json = await res.json();
-      text = (json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content) || "";
-    } else if (provider === "gemini") {
-      var res2 = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + apiKey, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-      });
-      var json2 = await res2.json();
-      text = (json2.candidates && json2.candidates[0] && json2.candidates[0].content && json2.candidates[0].content.parts && json2.candidates[0].content.parts[0] && json2.candidates[0].content.parts[0].text) || "";
+    var input = {
+      style: $("aiStyle").value,
+      level: $("aiLevel").value,
+      priority: $("aiPriority").value,
+      budget: $("aiBudget").value,
+      hand: $("aiHand").value,
+      grip: $("aiGrip").value
+    };
+    var out = $("aiOutput");
+    if (!out) return;
+    out.innerHTML = '<div style="color:var(--muted);font-size:12px;text-align:center;padding:20px">🤖 Analyzing 50+ products across 12 dimensions...</div>';
+    var provider = Store.get("aiSettings").provider;
+    var apiKey = Store.get("aiSettings").apiKey;
+    var offline = AIEngine.recommend(input);
+    if (provider === "offline" || !apiKey) {
+      setTimeout(function(){ renderRecommendation(offline, input); toast("Recommendation generated."); }, 500);
+      return;
     }
-    renderRecommendation(offline, input);
-    if (text) {
-      out.insertAdjacentHTML("afterbegin", '<div style="background:var(--blue-soft);border:1px solid rgba(127,179,244,.4);border-radius:10px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.7;color:var(--text-2)"><b style="color:var(--blue);display:block;margin-bottom:4px">🤖 AI Expert Explanation</b>' + esc(text) + '</div>');
-      toast("AI-enhanced recommendation ready.");
+    try {
+      var prompt = "You are a table tennis equipment expert. Player: style=" + input.style + ", level=" + input.level + ", priority=" + input.priority + ", budget=" + input.budget + ", hand=" + input.hand + ", grip=" + input.grip + ". Engine recommends: blade=" + offline.blade.brand + " " + offline.blade.name + ", forehand=" + offline.forehand.brand + " " + offline.forehand.name + ", backhand=" + offline.backhand.brand + " " + offline.backhand.name + ". Explain in 100 words why this fits them.";
+      var text = "";
+      if (provider === "openai") {
+        var res = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
+          body: JSON.stringify({ model: "gpt-4o-mini", messages: [{ role: "user", content: prompt }], max_tokens: 250 })
+        });
+        var json = await res.json();
+        text = (json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content) || "";
+      } else if (provider === "gemini") {
+        var res2 = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + apiKey, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        var json2 = await res2.json();
+        text = (json2.candidates && json2.candidates[0] && json2.candidates[0].content && json2.candidates[0].content.parts && json2.candidates[0].content.parts[0] && json2.candidates[0].content.parts[0].text) || "";
+      }
+      renderRecommendation(offline, input);
+      if (text) {
+        out.insertAdjacentHTML("afterbegin", '<div style="background:var(--blue-soft);border:1px solid rgba(127,179,244,.4);border-radius:10px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.7;color:var(--text-2)"><b style="color:var(--blue);display:block;margin-bottom:4px">🤖 AI Expert Explanation</b>' + esc(text) + '</div>');
+        toast("AI-enhanced ready.");
+      }
+    } catch(e){
+      renderRecommendation(offline, input);
+      toast("Online AI failed. Using offline.", "error");
     }
   } catch(e){
-    renderRecommendation(offline, input);
-    toast("Online AI failed. Using offline engine.", "error");
+    console.error("AI error:", e);
+    toast("Recommendation failed. Please retry.", "error");
   }
 }
 
@@ -1605,7 +1428,7 @@ function saveRecommendation(){
   if (!window._lastRec) return toast("Generate a recommendation first.", "error");
   var note = { id: uid(), title: "AI Racket: " + window._lastRec.blade.name, body: window._lastRec.reason, date: new Date().toISOString() };
   Store.set("notes", Store.get("notes").concat([note]));
-  toast("Recommendation saved to notes.");
+  toast("Recommendation saved.");
   renderNotes(); checkAchievements();
 }
 
@@ -1615,83 +1438,95 @@ function loadAISettings(){
   if ($("aiApiKey")) $("aiApiKey").value = s.apiKey || "";
 }
 
-/* ============================================================
-   CRUD HANDLERS
-   ============================================================ */
+/* ============ CRUD ============ */
 function saveTrainingHandler(){
-  var duration = Number($("trainDuration").value);
-  var intensity = Number($("trainIntensity").value);
-  if (!duration || duration < 1 || duration > 600) return toast("Enter a valid duration.", "error");
-  if (!intensity || intensity < 1 || intensity > 10) return toast("Intensity must be 1-10.", "error");
-  var list = Store.get("trainings").slice();
-  list.push({ id: uid(), type: $("trainType").value, duration: duration, intensity: intensity, notes: $("trainNotes").value.trim(), date: new Date().toISOString() });
-  Store.set("trainings", list);
-  $("trainNotes").value = "";
-  toast("Training session saved.");
-  renderDashboard(); renderTraining(); checkAchievements();
+  try {
+    var duration = Number($("trainDuration").value);
+    var intensity = Number($("trainIntensity").value);
+    if (!duration || duration < 1 || duration > 600) return toast("Enter valid duration.", "error");
+    if (!intensity || intensity < 1 || intensity > 10) return toast("Intensity must be 1-10.", "error");
+    var list = Store.get("trainings").slice();
+    list.push({ id: uid(), type: $("trainType").value, duration: duration, intensity: intensity, notes: $("trainNotes").value.trim(), date: new Date().toISOString() });
+    Store.set("trainings", list);
+    $("trainNotes").value = "";
+    toast("Training session saved.");
+    renderDashboard(); renderTraining(); checkAchievements();
+  } catch(e){ console.error(e); }
 }
 
 function saveMatchHandler(){
-  var opponent = $("matchOpponent").value.trim();
-  var a = Number($("myScore").value), b = Number($("oppScore").value);
-  if (!opponent) return toast("Enter opponent name.", "error");
-  if (a === b) return toast("A match cannot end in a tie.", "error");
-  if (a < 0 || b < 0) return toast("Enter valid scores.", "error");
-  var list = Store.get("matches").slice();
-  list.push({ id: uid(), opponent: opponent, score: a + " - " + b, format: $("matchFormat").value, result: a > b ? "WIN" : "LOSS", notes: $("matchNotes").value.trim(), date: new Date().toISOString() });
-  Store.set("matches", list);
-  $("matchOpponent").value = ""; $("matchNotes").value = "";
-  toast("Match result saved.");
-  renderDashboard(); renderMatches(); checkAchievements();
+  try {
+    var opponent = $("matchOpponent").value.trim();
+    var a = Number($("myScore").value), b = Number($("oppScore").value);
+    if (!opponent) return toast("Enter opponent name.", "error");
+    if (a === b) return toast("Match cannot tie.", "error");
+    if (a < 0 || b < 0) return toast("Enter valid scores.", "error");
+    var list = Store.get("matches").slice();
+    list.push({ id: uid(), opponent: opponent, score: a + " - " + b, format: $("matchFormat").value, result: a > b ? "WIN" : "LOSS", notes: $("matchNotes").value.trim(), date: new Date().toISOString() });
+    Store.set("matches", list);
+    $("matchOpponent").value = ""; $("matchNotes").value = "";
+    toast("Match saved.");
+    renderDashboard(); renderMatches(); checkAchievements();
+  } catch(e){ console.error(e); }
 }
 
 function addGearHandler(){
-  var name = $("gearName").value.trim();
-  if (!name) return toast("Enter equipment name.", "error");
-  var list = Store.get("gear").slice();
-  list.push({ id: uid(), name: name, category: $("gearCategory").value, model: $("gearModel").value.trim() });
-  Store.set("gear", list);
-  $("gearName").value = ""; $("gearModel").value = "";
-  toast("Equipment added.");
-  renderGear(); checkAchievements();
+  try {
+    var name = $("gearName").value.trim();
+    if (!name) return toast("Enter equipment name.", "error");
+    var list = Store.get("gear").slice();
+    list.push({ id: uid(), name: name, category: $("gearCategory").value, model: $("gearModel").value.trim() });
+    Store.set("gear", list);
+    $("gearName").value = ""; $("gearModel").value = "";
+    toast("Equipment added.");
+    renderGear(); checkAchievements();
+  } catch(e){ console.error(e); }
 }
 
 function saveTacticHandler(){
-  var notes = $("tacticNotes").value.trim();
-  if (!notes) return toast("Write your tactical plan first.", "error");
-  var list = Store.get("tactics").slice();
-  list.push({ id: uid(), scenario: $("tacticScenario").value, notes: notes });
-  Store.set("tactics", list);
-  $("tacticNotes").value = "";
-  toast("Tactical note saved.");
-  renderTactics();
+  try {
+    var notes = $("tacticNotes").value.trim();
+    if (!notes) return toast("Write a plan first.", "error");
+    var list = Store.get("tactics").slice();
+    list.push({ id: uid(), scenario: $("tacticScenario").value, notes: notes });
+    Store.set("tactics", list);
+    $("tacticNotes").value = "";
+    toast("Tactical note saved.");
+    renderTactics();
+  } catch(e){ console.error(e); }
 }
 
 function saveServeHandler(){
-  var list = Store.get("serves").slice();
-  list.push({ id: uid(), spin: $("serveSpin").value, place: $("servePlace").value, goal: $("serveGoal").value });
-  Store.set("serves", list);
-  toast("Serve pattern saved.");
-  renderServes();
+  try {
+    var list = Store.get("serves").slice();
+    list.push({ id: uid(), spin: $("serveSpin").value, place: $("servePlace").value, goal: $("serveGoal").value });
+    Store.set("serves", list);
+    toast("Serve saved.");
+    renderServes();
+  } catch(e){ console.error(e); }
 }
 
 function saveNoteHandler(){
-  var title = $("noteTitle").value.trim();
-  var body = $("noteBody").value.trim();
-  if (!title || !body) return toast("Enter title and note.", "error");
-  var list = Store.get("notes").slice();
-  list.push({ id: uid(), title: title, body: body, date: new Date().toISOString() });
-  Store.set("notes", list);
-  $("noteTitle").value = ""; $("noteBody").value = "";
-  toast("Note saved.");
-  renderNotes(); checkAchievements();
+  try {
+    var title = $("noteTitle").value.trim();
+    var body = $("noteBody").value.trim();
+    if (!title || !body) return toast("Enter title and body.", "error");
+    var list = Store.get("notes").slice();
+    list.push({ id: uid(), title: title, body: body, date: new Date().toISOString() });
+    Store.set("notes", list);
+    $("noteTitle").value = ""; $("noteBody").value = "";
+    toast("Note saved.");
+    renderNotes(); checkAchievements();
+  } catch(e){ console.error(e); }
 }
 
 function deleteRecord(type, id){
   if (!confirm("Delete this record?")) return;
-  Store.set(type, Store.get(type).filter(function(x){ return x.id !== id; }));
-  toast("Record deleted.");
-  fullRender();
+  try {
+    Store.set(type, Store.get(type).filter(function(x){ return x.id !== id; }));
+    toast("Record deleted.");
+    fullRender();
+  } catch(e){ console.error(e); }
 }
 
 function removeSaved(i){
@@ -1710,36 +1545,40 @@ function bookmarkLesson(name){
 function openLesson(name){
   var el = $("lessonContent");
   if (!el) return;
-  el.innerHTML = '<div class="eyebrow">LEARNING PATH</div><h2 style="font-size:20px;margin:8px 0">' + esc(name) + '</h2><p style="color:var(--muted);font-size:12px;line-height:1.9">This learning path helps you understand the principles, practice fundamentals and apply concepts during real rallies.</p><h3 style="font-size:14px;margin-top:14px">Recommended study structure</h3><ol style="color:var(--muted);font-size:12px;line-height:2.2"><li>Understand the key concepts and terminology.</li><li>Observe the technique and identify its components.</li><li>Practice slowly with emphasis on consistency.</li><li>Increase variation and difficulty progressively.</li><li>Apply the skill in match-like situations.</li></ol><button class="btn primary" style="margin-top:8px" onclick="DS.bookmarkLesson(\'' + esc(name).replace(/'/g, "\\'") + '\')">☆ Save This Path</button>';
+  el.innerHTML = '<div class="eyebrow">LEARNING PATH</div><h2 style="font-size:20px;margin:8px 0">' + esc(name) + '</h2><p style="color:var(--muted);font-size:12px;line-height:1.9">This path helps you understand principles, practice fundamentals, and apply concepts in real rallies.</p><h3 style="font-size:14px;margin-top:14px">Study structure</h3><ol style="color:var(--muted);font-size:12px;line-height:2.2"><li>Understand key concepts.</li><li>Observe technique and components.</li><li>Practice slowly with consistency.</li><li>Increase variation progressively.</li><li>Apply in match situations.</li></ol><button class="btn primary" style="margin-top:8px" onclick="DS.bookmarkLesson(\'' + esc(name).replace(/'/g, "\\'") + '\')">☆ Save This Path</button>';
 }
 
 function saveProfileHandler(){
-  Store.set("profile", {
-    name: $("profileName").value.trim() || "Athlete",
-    level: $("profileLevel").value,
-    years: $("profileYears").value,
-    goal: $("profileGoal").value.trim()
-  });
-  toast("Profile updated.");
-  renderDashboard();
+  try {
+    Store.set("profile", {
+      name: $("profileName").value.trim() || "Athlete",
+      level: $("profileLevel").value,
+      years: $("profileYears").value,
+      goal: $("profileGoal").value.trim()
+    });
+    toast("Profile updated.");
+    renderDashboard();
+  } catch(e){ console.error(e); }
 }
 
 function exportData(){
-  var blob = new Blob([JSON.stringify(Store.state, null, 2)], { type: "application/json" });
-  var url = URL.createObjectURL(blob), a = document.createElement("a");
-  a.href = url; a.download = "danesh-spin-backup.json"; a.click();
-  URL.revokeObjectURL(url);
-  toast("Backup ready.");
+  try {
+    var blob = new Blob([JSON.stringify(Store.state, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = "danesh-spin-backup.json"; a.click();
+    URL.revokeObjectURL(url);
+    toast("Backup ready.");
+  } catch(e){ toast("Export failed.", "error"); }
 }
 
 async function importFileHandler(e){
-  var file = e.target.files[0];
-  if (!file) return;
   try {
+    var file = e.target.files[0];
+    if (!file) return;
     var imported = JSON.parse(await file.text());
     if (!imported.profile || !Array.isArray(imported.trainings)) throw new Error("Invalid");
     Store.state = migrate(imported);
-    await Store.save();
+    Store.save();
     fullRender();
     toast("Backup imported.");
   } catch(err){ toast("Could not read file.", "error"); }
@@ -1755,14 +1594,16 @@ function clearDataHandler(){
 }
 
 function notifyShopLaunch(){
-  var email = $("shopNotifyEmail").value.trim();
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast("Please enter a valid email address.", "error");
-  var list = Store.get("shopNotifications").slice();
-  if (list.indexOf(email) !== -1) return toast("You're already on the list!", "error");
-  list.push(email);
-  Store.set("shopNotifications", list);
-  $("shopNotifyEmail").value = "";
-  toast("🎉 You're on the launch list! We'll notify you.");
+  try {
+    var email = $("shopNotifyEmail").value.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast("Enter a valid email.", "error");
+    var list = Store.get("shopNotifications").slice();
+    if (list.indexOf(email) !== -1) return toast("Already on the list!", "error");
+    list.push(email);
+    Store.set("shopNotifications", list);
+    $("shopNotifyEmail").value = "";
+    toast("🎉 You're on the launch list!");
+  } catch(e){ console.error(e); }
 }
 
 function renderShopState(){
@@ -1787,26 +1628,23 @@ function removePlannerItem(day, idx){
 function saveWeeklyFocusHandler(){
   Store.set("weeklyFocus", $("weeklyFocus").value.trim());
   if ($("weeklyFocusSaved")) $("weeklyFocusSaved").textContent = "Focus saved: " + $("weeklyFocus").value.trim();
-  toast("Weekly focus saved.");
+  toast("Focus saved.");
 }
 
-/* ============================================================
-   COURSES
-   ============================================================ */
 var COURSES = [
-  { name: "Fundamentals & Grip", icon: "🏓", cover: "cover-a", eyebrow: "FOUNDATION", desc: "Understand grip, stance, balance and ready position.", topics: 6, level: "BEGINNER" },
-  { name: "Stroke Development", icon: "↗", cover: "cover-b", eyebrow: "TECHNIQUE", desc: "Build reliable forehand and backhand techniques.", topics: 8, level: "ALL LEVELS" },
-  { name: "Spin Mechanics", icon: "⟳", cover: "cover-c", eyebrow: "ADVANCED", desc: "Learn how spin changes the flight and bounce.", topics: 7, level: "INTERMEDIATE" },
-  { name: "Serve & Receive", icon: "⌁", cover: "cover-d", eyebrow: "TACTICAL", desc: "Develop purposeful serves and confident returns.", topics: 9, level: "ALL LEVELS" },
-  { name: "Footwork & Positioning", icon: "↔", cover: "cover-e", eyebrow: "MOVEMENT", desc: "Improve movement efficiency and court coverage.", topics: 5, level: "INTERMEDIATE" },
-  { name: "Match Intelligence", icon: "◉", cover: "cover-f", eyebrow: "COMPETITION", desc: "Make smarter decisions under competitive pressure.", topics: 6, level: "ADVANCED" }
+  { name: "Fundamentals & Grip", icon: "🏓", cover: "cover-a", eyebrow: "FOUNDATION", desc: "Grip, stance, balance, ready position.", topics: 6, level: "BEGINNER" },
+  { name: "Stroke Development", icon: "↗", cover: "cover-b", eyebrow: "TECHNIQUE", desc: "Reliable forehand and backhand techniques.", topics: 8, level: "ALL LEVELS" },
+  { name: "Spin Mechanics", icon: "⟳", cover: "cover-c", eyebrow: "ADVANCED", desc: "How spin changes flight and bounce.", topics: 7, level: "INTERMEDIATE" },
+  { name: "Serve & Receive", icon: "⌁", cover: "cover-d", eyebrow: "TACTICAL", desc: "Purposeful serves and confident returns.", topics: 9, level: "ALL LEVELS" },
+  { name: "Footwork & Positioning", icon: "↔", cover: "cover-e", eyebrow: "MOVEMENT", desc: "Movement efficiency and court coverage.", topics: 5, level: "INTERMEDIATE" },
+  { name: "Match Intelligence", icon: "◉", cover: "cover-f", eyebrow: "COMPETITION", desc: "Smarter decisions under pressure.", topics: 6, level: "ADVANCED" }
 ];
 
 function renderCourses(){
   var el = $("courseGrid");
   if (!el) return;
   el.innerHTML = COURSES.map(function(c){
-    return '<div class="card course-card"><div class="course-cover ' + c.cover + '">' + c.icon + '</div><span class="eyebrow">' + c.eyebrow + '</span><h3>' + c.name + '</h3><p>' + c.desc + '</p><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:11px"><span>' + c.topics + ' TOPICS</span><span>' + c.level + '</span></div><button class="btn" style="width:100%;margin-top:12px" onclick="DS.openLesson(\'' + c.name.replace(/'/g, "\\'") + '\')">Open Learning Path →</button></div>';
+    return '<div class="card course-card"><div class="course-cover ' + c.cover + '">' + c.icon + '</div><span class="eyebrow">' + c.eyebrow + '</span><h3>' + c.name + '</h3><p>' + c.desc + '</p><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:11px"><span>' + c.topics + ' TOPICS</span><span>' + c.level + '</span></div><button class="btn" style="width:100%;margin-top:12px" onclick="DS.openLesson(\'' + c.name.replace(/'/g, "\\'") + '\')">Open Path →</button></div>';
   }).join("");
 }
 
@@ -1818,9 +1656,7 @@ function fillProfile(){
   if ($("profileGoal")) $("profileGoal").value = p.goal || "";
 }
 
-/* ============================================================
-   COMMAND PALETTE
-   ============================================================ */
+/* ============ COMMAND PALETTE ============ */
 var cmdActiveIndex = 0, cmdCurrentResults = [];
 
 function searchAll(q){
@@ -1829,7 +1665,6 @@ function searchAll(q){
   pages.forEach(function(p){ if (p.indexOf(q) !== -1) results.push({ label: p.charAt(0).toUpperCase() + p.slice(1), action: function(){ showPage(p); }, icon: "▦" }); });
   PRODUCTS.forEach(function(pr){ if (pr.name.toLowerCase().indexOf(q) !== -1 || pr.brand.toLowerCase().indexOf(q) !== -1) results.push({ label: pr.name, sub: pr.brand + " · $" + pr.priceUSD, action: function(){ openProduct(pr.id); }, icon: pr.cat === "blade" ? "🏓" : "◉" }); });
   Store.get("notes").forEach(function(n){ if (n.title.toLowerCase().indexOf(q) !== -1 || n.body.toLowerCase().indexOf(q) !== -1) results.push({ label: n.title, sub: n.body.slice(0, 40), action: function(){ showPage("library"); }, icon: "▤" }); });
-  TERMS.forEach(function(t){ if (t[0].toLowerCase().indexOf(q) !== -1) results.push({ label: t[0], sub: t[1].slice(0, 50), action: function(){ showPage("library"); }, icon: "◈" }); });
   return results.slice(0, 12);
 }
 
@@ -1848,15 +1683,15 @@ function renderCmdResults(q){
   var commands = [
     { label: "Overview", action: function(){ showPage("dashboard"); }, icon: "▦", sub: "Page" },
     { label: "AI Racket Advisor", action: function(){ showPage("aiadvisor"); }, icon: "🤖", sub: "Page" },
-    { label: "Log Training Session", action: function(){ showPage("training"); }, icon: "◷", sub: "Action" },
+    { label: "Log Training", action: function(){ showPage("training"); }, icon: "◷", sub: "Action" },
     { label: "Add Match", action: function(){ showPage("matches"); }, icon: "⚑", sub: "Action" },
-    { label: "Weekly Planner", action: function(){ showPage("planner"); }, icon: "▤", sub: "Page" },
-    { label: "Shop (Coming Soon)", action: function(){ showPage("shop"); }, icon: "🛍", sub: "Store" },
+    { label: "Planner", action: function(){ showPage("planner"); }, icon: "▤", sub: "Page" },
+    { label: "Shop", action: function(){ showPage("shop"); }, icon: "🛍", sub: "Store" },
     { label: "Achievements", action: function(){ showPage("achievements"); }, icon: "🏆", sub: "Page" },
     { label: "Analytics", action: function(){ showPage("analytics"); }, icon: "▥", sub: "Page" },
-    { label: "Equipment Studio", action: function(){ showPage("equipment"); }, icon: "◈", sub: "Page" },
-    { label: "Export Backup", action: exportData, icon: "⇩", sub: "Action" },
-    { label: "Toggle Theme", action: toggleTheme, icon: "◐", sub: "Action" },
+    { label: "Equipment", action: function(){ showPage("equipment"); }, icon: "◈", sub: "Page" },
+    { label: "Export", action: exportData, icon: "⇩", sub: "Action" },
+    { label: "Theme", action: toggleTheme, icon: "◐", sub: "Action" },
     { label: "Replay Intro", action: function(){ Intro.forceReplay(); }, icon: "🎬", sub: "Action" }
   ];
   var results = query ? searchAll(query) : commands;
@@ -1888,16 +1723,14 @@ function updateCmdActive(){
   el.querySelectorAll(".cmd-item").forEach(function(item, i){ item.classList.toggle("active", i === cmdActiveIndex); });
 }
 
-/* ============================================================
-   BIND EVENTS
-   ============================================================ */
+/* ============ BIND ============ */
 function bind(id, event, handler){
   var el = $(id);
   if (el) el[event] = handler;
 }
 
 function bindEvents(){
-  document.querySelectorAll(".nav[data-page]").forEach(function(n){ n.addEventListener("click", function(){ showPage(n.dataset.page); }); });
+  try { document.querySelectorAll(".nav[data-page]").forEach(function(n){ n.addEventListener("click", function(){ showPage(n.dataset.page); }); }); } catch(e){}
   bind("menuBtn", "onclick", function(){ $("sidebar").classList.toggle("open"); });
   bind("themeBtn", "onclick", toggleTheme);
   bind("quickTheme", "onclick", toggleTheme);
@@ -1908,7 +1741,7 @@ function bindEvents(){
   bind("catalogSearch", "oninput", renderCatalog);
   bind("catalogFilter", "onchange", renderCatalog);
   bind("generateRec", "onclick", generateRecommendation);
-  bind("saveAiSettings", "onclick", function(){ Store.set("aiSettings", { provider: $("aiProvider").value, apiKey: $("aiApiKey").value.trim() }); toast("AI settings saved."); });
+  bind("saveAiSettings", "onclick", function(){ Store.set("aiSettings", { provider: $("aiProvider").value, apiKey: $("aiApiKey").value.trim() }); toast("Settings saved."); });
   bind("saveTactic", "onclick", saveTacticHandler);
   bind("saveServe", "onclick", saveServeHandler);
   bind("saveNote", "onclick", saveNoteHandler);
@@ -1921,7 +1754,7 @@ function bindEvents(){
   bind("timerStart", "onclick", timerStart);
   bind("timerPause", "onclick", timerPause);
   bind("timerReset", "onclick", timerReset);
-  document.querySelectorAll("[data-min]").forEach(function(b){ b.onclick = function(){ clearInterval(timerInterval); timerInterval = null; timerSeconds = Number(b.dataset.min) * 60; updateTimer(); }; });
+  try { document.querySelectorAll("[data-min]").forEach(function(b){ b.onclick = function(){ clearInterval(timerInterval); timerInterval = null; timerSeconds = Number(b.dataset.min) * 60; updateTimer(); }; }); } catch(e){}
   bind("newDrill", "onclick", newDrill);
   bind("saveWeeklyFocus", "onclick", saveWeeklyFocusHandler);
   bind("saveProfile", "onclick", saveProfileHandler);
@@ -1948,48 +1781,46 @@ function bindEvents(){
     var q = e.target.value.toLowerCase().trim();
     if (!q) return;
     var matches = searchAll(q);
-    if (matches.length) { cmdCurrentResults = matches; $("cmdOverlay").classList.add("open"); renderCmdResultList(matches); }
+    if (matches.length) { cmdCurrentResults = matches; if ($("cmdOverlay")) $("cmdOverlay").classList.add("open"); renderCmdResultList(matches); }
   });
   bind("shopNotifyEmail", "onkeydown", function(e){ if (e.key === "Enter") notifyShopLaunch(); });
-  document.querySelectorAll("#court button").forEach(function(b){
-    b.onclick = function(){
-      document.querySelectorAll("#court button").forEach(function(x){ x.classList.remove("selected"); });
-      b.classList.add("selected");
-      if ($("zoneInfo")) $("zoneInfo").textContent = "Selected tactical zone: " + b.dataset.zone;
-    };
-  });
+  try {
+    document.querySelectorAll("#court button").forEach(function(b){
+      b.onclick = function(){
+        document.querySelectorAll("#court button").forEach(function(x){ x.classList.remove("selected"); });
+        b.classList.add("selected");
+        if ($("zoneInfo")) $("zoneInfo").textContent = "Selected: " + b.dataset.zone;
+      };
+    });
+  } catch(e){}
 }
 
-/* ============================================================
-   FULL RENDER
-   ============================================================ */
+/* ============ FULL RENDER ============ */
 function fullRender(){
-  renderDashboard();
-  renderTraining();
-  renderMatches();
-  renderGear();
-  renderNotes();
-  renderTactics();
-  renderServes();
-  renderSaved();
-  renderCourses();
-  renderGlossary();
-  renderFlash();
-  renderQuiz();
-  updateTimer();
-  renderAnalytics();
-  renderAchievements();
-  renderPlanner();
-  renderCatalog();
-  renderShopState();
-  fillProfile();
-  loadAISettings();
-  checkAchievements();
+  try { renderDashboard(); } catch(e){ console.error("dash:", e); }
+  try { renderTraining(); } catch(e){ console.error("train:", e); }
+  try { renderMatches(); } catch(e){ console.error("match:", e); }
+  try { renderGear(); } catch(e){ console.error("gear:", e); }
+  try { renderNotes(); } catch(e){ console.error("notes:", e); }
+  try { renderTactics(); } catch(e){ console.error("tactics:", e); }
+  try { renderServes(); } catch(e){ console.error("serves:", e); }
+  try { renderSaved(); } catch(e){ console.error("saved:", e); }
+  try { renderCourses(); } catch(e){ console.error("courses:", e); }
+  try { renderGlossary(); } catch(e){ console.error("glossary:", e); }
+  try { renderFlash(); } catch(e){ console.error("flash:", e); }
+  try { renderQuiz(); } catch(e){ console.error("quiz:", e); }
+  try { updateTimer(); } catch(e){ console.error("timer:", e); }
+  try { renderAnalytics(); } catch(e){ console.error("analytics:", e); }
+  try { renderAchievements(); } catch(e){ console.error("achievements:", e); }
+  try { renderPlanner(); } catch(e){ console.error("planner:", e); }
+  try { renderCatalog(); } catch(e){ console.error("catalog:", e); }
+  try { renderShopState(); } catch(e){ console.error("shop:", e); }
+  try { fillProfile(); } catch(e){ console.error("profile:", e); }
+  try { loadAISettings(); } catch(e){ console.error("aisettings:", e); }
+  try { checkAchievements(); } catch(e){ console.error("check:", e); }
 }
 
-/* ============================================================
-   PUBLIC API
-   ============================================================ */
+/* ============ PUBLIC API ============ */
 var DS = {
   showPage: showPage,
   toggleTheme: toggleTheme,
@@ -2005,60 +1836,65 @@ var DS = {
   closeModal: closeModal,
   resetQuiz: resetQuiz
 };
+window.DS = DS;
 
-/* ============================================================
-   BOOT — guaranteed to run
-   ============================================================ */
+/* ============ BOOT ============ */
 var booted = false;
-async function bootApp(){
+function bootApp(){
   if (booted) return;
   booted = true;
-  try { await Store.init(); } catch(e){ console.error("Store init failed:", e); Store.state = JSON.parse(JSON.stringify(defaults)); }
-  bindEvents();
   try {
-    if (localStorage.getItem("dsTheme") === "light") document.body.classList.add("light");
-  } catch(e){}
-  fullRender();
+    Store.init();
+  } catch(e){
+    console.error("Store init failed:", e);
+    Store.state = JSON.parse(JSON.stringify(defaults));
+  }
+  try { bindEvents(); } catch(e){ console.error("bindEvents failed:", e); }
+  try { if (safeLS.get("dsTheme") === "light") document.body.classList.add("light"); } catch(e){}
+  try { fullRender(); } catch(e){ console.error("fullRender failed:", e); }
   console.log("%cDANESH SPIN PRO v" + APP_VERSION + " ready", "color:#c8f569;font-weight:bold;font-size:13px");
 }
 
-/* Expose DS globally BEFORE anything else runs */
-window.DS = DS;
-
-/* Attach intro controls */
-function attachIntroControls(){
-  var skip = $("introSkip");
-  var enter = $("introEnter");
+function attachIntro(){
+  var skip = $("introSkip"), enter = $("introEnter");
   if (skip) skip.onclick = function(){ Intro.skip(); };
   if (enter) enter.onclick = function(){ Intro.finish(); };
 }
 
-/* Robust start — try multiple events */
 function start(){
-  attachIntroControls();
+  attachIntro();
   Intro.play();
 }
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", start);
 } else {
-  /* DOM already loaded (script at end of body typically) */
   start();
 }
 
-/* Safety net: if something failed, ensure app becomes visible within 1.5s */
+/* SAFETY NET: if boot fails, force-show app after 2 seconds */
 setTimeout(function(){
   if (!booted) {
-    console.warn("Safety net: forcing boot");
-    try { bootApp(); } catch(e){ console.error(e); }
-    var intro = $("intro");
-    var app = $("app");
+    console.warn("Safety net triggered");
+    try { bootApp(); } catch(e){}
+    var intro = $("intro"), app = $("app");
     if (intro) { intro.classList.add("hidden"); intro.style.display = "none"; }
     if (app) app.classList.add("ready");
   }
-}, 1500);
+}, 2000);
+
+/* SAFETY NET 2: if intro is still visible after 30s, close it */
+setTimeout(function(){
+  var intro = $("intro"), app = $("app");
+  if (intro && !intro.classList.contains("hidden")) {
+    intro.classList.add("hidden");
+    intro.style.display = "none";
+    if (app) app.classList.add("ready");
+    if (!booted) { try { bootApp(); } catch(e){} }
+  }
+}, 30000);
 
 })();
 </script>
 </body>
-                                                                                                                                                                                                                                                                    </html>
+  </html>
