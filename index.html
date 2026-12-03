@@ -4,76 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080c09">
-<meta name="description" content="DANESH SPIN PRO — Table Tennis Performance Academy. Track training, analyze matches, master tactics, and find your perfect racket with AI.">
+<meta name="description" content="DANESH SPIN PRO — Table Tennis Performance Academy.">
 <title>DANESH SPIN PRO — Table Tennis Performance Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   DANESH SPIN PRO v4.1 — Design System
-   ============================================================ */
 :root{
-  --bg:#080c09;
-  --surface-1:#0f1611;
-  --surface-2:#131d16;
-  --surface-3:#18241c;
-  --surface-4:#1e2d23;
-  --border:#1f2e24;
-  --border-2:#2a3d30;
-  --border-3:#3a5240;
-  --text:#f2f7ef;
-  --text-2:#c4cec6;
-  --muted:#7d8a80;
-  --muted-2:#5a675e;
-  --accent:#c8f569;
-  --accent-2:#a8d94e;
-  --accent-3:#7fb83a;
-  --accent-soft:rgba(200,245,105,.14);
-  --accent-glow:rgba(200,245,105,.32);
-  --accent-glow-2:rgba(200,245,105,.08);
-  --danger:#f17669;
-  --danger-soft:rgba(241,118,105,.12);
-  --blue:#7fb3f4;
-  --blue-soft:rgba(127,179,244,.12);
-  --gold:#e8c77a;
-  --gold-soft:rgba(232,199,122,.12);
-  --purple:#b39cff;
-  --purple-soft:rgba(179,156,255,.12);
-  --r-xs:6px;
-  --r-sm:9px;
-  --r-md:12px;
-  --r-lg:16px;
-  --r-xl:22px;
-  --r-full:9999px;
-  --sh-xs:0 1px 2px rgba(0,0,0,.4);
+  --bg:#080c09;--surface-1:#0f1611;--surface-2:#131d16;--surface-3:#18241c;--surface-4:#1e2d23;
+  --border:#1f2e24;--border-2:#2a3d30;--border-3:#3a5240;
+  --text:#f2f7ef;--text-2:#c4cec6;--muted:#7d8a80;--muted-2:#5a675e;
+  --accent:#c8f569;--accent-2:#a8d94e;--accent-3:#7fb83a;
+  --accent-soft:rgba(200,245,105,.14);--accent-glow:rgba(200,245,105,.32);--accent-glow-2:rgba(200,245,105,.08);
+  --danger:#f17669;--danger-soft:rgba(241,118,105,.12);
+  --blue:#7fb3f4;--blue-soft:rgba(127,179,244,.12);
+  --gold:#e8c77a;--gold-soft:rgba(232,199,122,.12);
+  --purple:#b39cff;--purple-soft:rgba(179,156,255,.12);
+  --r-xs:6px;--r-sm:9px;--r-md:12px;--r-lg:16px;--r-xl:22px;--r-full:9999px;
   --sh-sm:0 2px 6px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4);
   --sh-md:0 6px 18px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.3);
   --sh-lg:0 20px 50px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.35);
   --sh-xl:0 40px 100px rgba(0,0,0,.6),0 15px 35px rgba(0,0,0,.4);
-  --sh-accent:0 8px 24px var(--accent-glow);
-  --sh-accent-lg:0 16px 48px var(--accent-glow);
+  --sh-accent:0 8px 24px var(--accent-glow);--sh-accent-lg:0 16px 48px var(--accent-glow);
   --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
   --font-display:'Sora','Inter',sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,monospace;
-  --ease:cubic-bezier(.4,0,.2,1);
-  --ease-spring:cubic-bezier(.34,1.56,.64,1);
-  --dur-fast:.15s;
-  --dur:.25s;
-  --dur-slow:.4s;
+  --ease:cubic-bezier(.4,0,.2,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --dur-fast:.15s;--dur:.25s;--dur-slow:.4s;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  background:var(--bg);color:var(--text);
-  font-family:var(--font-body);font-size:14px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;
-  background-image:
-    radial-gradient(ellipse 800px 400px at 15% -10%,rgba(200,245,105,.055),transparent 60%),
-    radial-gradient(ellipse 600px 400px at 85% 100%,rgba(127,179,244,.04),transparent 60%);
-  background-attachment:fixed;
-}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;background-image:radial-gradient(ellipse 800px 400px at 15% -10%,rgba(200,245,105,.055),transparent 60%),radial-gradient(ellipse 600px 400px at 85% 100%,rgba(127,179,244,.04),transparent 60%);background-attachment:fixed}
 button,input,textarea,select{font:inherit;color:inherit;font-family:inherit}
 button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -85,8 +46,7 @@ img{max-width:100%;display:block}
 ::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:10px;border:2px solid var(--bg)}
 ::-webkit-scrollbar-thumb:hover{background:var(--border-3)}
 
-/* INTRO */
-.intro{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .8s var(--ease),visibility .8s}
+.intro{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .8s var(--ease),visibility .8s;opacity:1;visibility:visible}
 .intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .intro::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(200,245,105,.15),transparent 50%),radial-gradient(circle at 70% 60%,rgba(127,179,244,.1),transparent 50%);animation:introPulse 6s ease-in-out infinite}
 @keyframes introPulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
@@ -111,7 +71,6 @@ img{max-width:100%;display:block}
 .intro-enter.show{opacity:1;transform:translateY(0)}
 .intro-enter:hover{transform:translateY(-2px);box-shadow:0 22px 60px var(--accent-glow)}
 
-/* APP */
 .app{min-height:100vh;opacity:0;transition:opacity .6s var(--ease)}
 .app.ready{opacity:1}
 .sidebar{width:260px;position:fixed;inset:0 auto 0 0;background:linear-gradient(180deg,var(--surface-1),#0a100c);border-right:1px solid var(--border);padding:22px 14px;display:flex;flex-direction:column;z-index:20;transition:transform .3s var(--ease);overflow-y:auto}
@@ -155,8 +114,6 @@ h1{font-family:var(--font-display);font-size:clamp(24px,3vw,32px);letter-spacing
 h2{font-family:var(--font-display);font-weight:700}
 h3{font-family:var(--font-display);font-weight:600}
 .subtitle{color:var(--muted);font-size:13px;line-height:1.6;max-width:600px}
-
-/* BUTTONS */
 .btn{border:1px solid var(--border-2);border-radius:var(--r-sm);background:var(--surface-2);color:var(--text);padding:10px 16px;font-weight:700;font-size:12px;transition:var(--dur-fast);display:inline-flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap;line-height:1.2;letter-spacing:.2px;position:relative;overflow:hidden}
 .btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface-3);transform:translateY(-1px)}
 .btn:active{transform:translateY(0) scale(.98)}
@@ -169,8 +126,6 @@ h3{font-family:var(--font-display);font-weight:600}
 .btn.sm{padding:6px 11px;font-size:11px;border-radius:var(--r-xs)}
 .btn.lg{padding:13px 22px;font-size:13px;border-radius:var(--r-md)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
-
-/* GRID & CARDS */
 .grid{display:grid;gap:16px}
 .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
 .card{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;box-shadow:var(--sh-sm);transition:border-color var(--dur-fast),transform var(--dur-fast)}
@@ -185,8 +140,6 @@ h3{font-family:var(--font-display);font-weight:600}
 .stat-foot{font-size:10.5px;color:var(--muted)}
 .positive{color:var(--accent)}
 .negative{color:var(--danger)}
-
-/* HERO */
 .hero{min-height:230px;position:relative;overflow:hidden;background:linear-gradient(115deg,#1a2d20 0%,#0d1a13 50%,#152a1c 100%);border:1px solid var(--border-2);border-radius:var(--r-xl);padding:32px;display:flex;align-items:center;margin-bottom:18px;box-shadow:var(--sh-lg)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 25%,var(--accent-glow-2),transparent 55%);pointer-events:none}
 .hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(200,245,105,.14);right:4%;top:-120px;box-shadow:0 0 0 36px rgba(200,245,105,.018),0 0 0 76px rgba(200,245,105,.012),inset 0 0 80px rgba(200,245,105,.04);pointer-events:none;animation:heroOrbit 20s linear infinite}
@@ -199,15 +152,11 @@ h3{font-family:var(--font-display);font-weight:600}
 .hero p{color:var(--text-2);line-height:1.7;font-size:13px;max-width:470px;margin:0 0 18px}
 .hero-art{position:absolute;right:8%;font-size:120px;opacity:.13;transform:rotate(-15deg);filter:blur(.5px);animation:heroArt 8s ease-in-out infinite}
 @keyframes heroArt{0%,100%{transform:rotate(-15deg) translateY(0)}50%{transform:rotate(-12deg) translateY(-12px)}}
-
-/* SECTION */
 .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
 .section-title h3{font-size:14px;margin:0;font-weight:700;letter-spacing:-.2px}
 .section-title span{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;font-weight:700}
 .progress-line{height:7px;background:var(--surface-4);border-radius:var(--r-full);overflow:hidden;margin:10px 0}
 .progress-line span{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:var(--r-full);transition:width .6s var(--ease);box-shadow:0 0 12px var(--accent-glow)}
-
-/* ACTIVITY */
 .activity-list{display:flex;flex-direction:column;gap:12px}
 .activity{display:flex;align-items:center;gap:11px}
 .activity-icon{width:38px;height:38px;border-radius:10px;background:var(--surface-3);border:1px solid var(--border-2);display:grid;place-items:center;flex-shrink:0;font-size:15px}
@@ -215,8 +164,6 @@ h3{font-family:var(--font-display);font-weight:600}
 .activity-info b{font-size:12.5px;display:block;font-weight:600;line-height:1.3}
 .activity-info small{color:var(--muted);font-size:10.5px}
 .activity-time{font-size:10px;color:var(--muted);white-space:nowrap;font-family:var(--font-mono);font-weight:500}
-
-/* COURSE */
 .course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .course-card{transition:transform var(--dur),border-color var(--dur),box-shadow var(--dur);cursor:pointer;padding:16px}
 .course-card:hover{transform:translateY(-4px);border-color:var(--border-3);box-shadow:var(--sh-lg)}
@@ -230,16 +177,12 @@ h3{font-family:var(--font-display);font-weight:600}
 .cover-f{background:linear-gradient(135deg,#2f4038,#131f18)}
 .course-card h3{font-size:14.5px;margin:0 0 6px;font-weight:700;letter-spacing:-.3px}
 .course-card p{font-size:11.5px;color:var(--muted);line-height:1.6;min-height:36px;margin:0}
-
-/* FORM */
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .field label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.8px;text-transform:uppercase}
 .field input,.field select,.field textarea{width:100%;background:var(--surface-1);border:1px solid var(--border-2);border-radius:var(--r-sm);color:var(--text);padding:11px 13px;outline:none;font-size:13px;transition:var(--dur-fast)}
 .field textarea{min-height:82px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow-2);background:var(--surface-2)}
-
-/* TABLE */
 .table-wrap{overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--border)}
 table{width:100%;border-collapse:collapse;min-width:500px}
 th{text-align:left;font-size:10px;color:var(--muted);font-weight:700;padding:12px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.8px;background:var(--surface-1)}
@@ -251,43 +194,29 @@ tr:hover td{background:rgba(200,245,105,.025)}
 .pill.gold{background:var(--gold-soft);color:var(--gold)}
 .pill.blue{background:var(--blue-soft);color:var(--blue)}
 .pill.purple{background:var(--purple-soft);color:var(--purple)}
-
-/* CHART */
 .bar-chart{height:160px;display:flex;align-items:flex-end;gap:10px;padding-top:20px}
 .bar{flex:1;background:linear-gradient(180deg,var(--surface-4),var(--surface-2));border-radius:var(--r-xs) var(--r-xs) 0 0;position:relative;min-width:12px;transition:height .5s var(--ease);border:1px solid var(--border-2);border-bottom:0}
 .bar.active{background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 0 20px var(--accent-glow);border-color:var(--accent)}
 .bar small{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);font-weight:600;white-space:nowrap}
 .bar span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:9.5px;color:var(--muted);font-weight:700;font-family:var(--font-mono)}
-
-/* TIMER */
 .timer-display{font-family:var(--font-mono);font-size:64px;font-weight:700;text-align:center;letter-spacing:4px;margin:24px 0;color:var(--accent);text-shadow:0 0 30px var(--accent-glow)}
 .timer-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
 .timer-presets{display:flex;justify-content:center;gap:7px;margin-top:16px;flex-wrap:wrap}
-
-/* QUIZ */
 .quiz-option{display:block;width:100%;text-align:left;padding:13px 16px;margin:7px 0;background:var(--surface-1);border:1px solid var(--border-2);border-radius:var(--r-sm);color:var(--text);font-size:13px;transition:var(--dur-fast);font-weight:500}
 .quiz-option:hover{border-color:var(--accent);background:var(--surface-2);transform:translateX(3px)}
 .quiz-option.correct{border-color:var(--accent);background:linear-gradient(135deg,rgba(200,245,105,.1),transparent);color:var(--accent)}
 .quiz-option.wrong{border-color:var(--danger);background:linear-gradient(135deg,var(--danger-soft),transparent);color:var(--danger)}
-
-/* FLASHCARD */
 .flashcard{min-height:190px;display:grid;place-items:center;text-align:center;border-radius:var(--r-lg);background:linear-gradient(140deg,var(--surface-3),var(--surface-1));border:1px solid var(--border-2);padding:26px;cursor:pointer;transition:var(--dur)}
 .flashcard:hover{border-color:var(--accent);transform:scale(1.015);box-shadow:var(--sh-md)}
 .flashcard strong{font-size:23px;font-family:var(--font-display);display:block;font-weight:700}
 .flashcard small{color:var(--muted);margin-top:10px;display:block;font-size:12px;line-height:1.7}
-
-/* COURT */
 .court{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;background:linear-gradient(135deg,#2a5544,#1d3d31);padding:14px;border-radius:var(--r-md);max-width:480px;border:1px solid var(--border-2)}
 .court button{aspect-ratio:1.2;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);border-radius:var(--r-xs);color:white;font-size:11px;font-weight:600;transition:var(--dur-fast)}
 .court button:hover{background:rgba(255,255,255,.18)}
 .court button.selected{background:var(--accent);color:#15200e;font-weight:800;border-color:var(--accent);box-shadow:0 0 16px var(--accent-glow)}
-
-/* TOAST */
 .toast{position:fixed;right:22px;bottom:22px;background:linear-gradient(135deg,var(--surface-3),var(--surface-2));color:var(--text);padding:14px 18px;border:1px solid var(--border-3);border-radius:var(--r-md);box-shadow:var(--sh-xl);z-index:200;opacity:0;transform:translateY(20px);transition:var(--dur);pointer-events:none;font-size:12.5px;max-width:340px;font-weight:500;display:flex;align-items:center;gap:10px}
 .toast.show{opacity:1;transform:translateY(0)}
 .toast.error{background:linear-gradient(135deg,rgba(58,38,36,.95),var(--surface-2));border-color:rgba(241,118,105,.5)}
-
-/* MODAL */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:150;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
 .modal-overlay.open{display:flex;animation:fadeIn .2s}
 .modal{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border-2);border-radius:var(--r-xl);max-width:620px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:var(--sh-xl);animation:modalSlide .3s var(--ease-spring)}
@@ -295,8 +224,6 @@ tr:hover td{background:rgba(200,245,105,.025)}
 @keyframes modalSlide{from{transform:translateY(30px) scale(.96);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .modal-head h3{margin:0;font-size:19px;font-weight:700;letter-spacing:-.3px}
-
-/* CMD PALETTE */
 .cmd-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;display:none;align-items:flex-start;justify-content:center;padding:12vh 20px 20px;backdrop-filter:blur(10px)}
 .cmd-overlay.open{display:flex;animation:fadeIn .2s}
 .cmd-box{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border-2);border-radius:var(--r-lg);max-width:580px;width:100%;box-shadow:var(--sh-xl);overflow:hidden;animation:modalSlide .25s var(--ease-spring)}
@@ -306,20 +233,14 @@ tr:hover td{background:rgba(200,245,105,.025)}
 .cmd-item{padding:11px 15px;border-radius:var(--r-sm);cursor:pointer;display:flex;align-items:center;gap:11px;font-size:13px;transition:var(--dur-fast);font-weight:500}
 .cmd-item:hover,.cmd-item.active{background:var(--accent-soft);color:var(--accent)}
 .cmd-item small{color:var(--muted);font-size:10px;margin-left:auto;font-family:var(--font-mono)}
-
-/* EMPTY */
 .empty{text-align:center;padding:28px;color:var(--muted);font-size:12px;line-height:1.7}
 .footer{text-align:center;color:var(--muted-2);font-size:10px;padding:32px 0 0;letter-spacing:.8px;font-weight:600}
-
-/* CATALOG */
 .catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px}
 .product-card{background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border);border-radius:var(--r-md);padding:14px;cursor:pointer;transition:transform var(--dur),border-color var(--dur),box-shadow var(--dur);position:relative;overflow:hidden}
 .product-card::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border-3),transparent)}
 .product-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--sh-lg),0 0 30px var(--accent-glow-2)}
 .product-price{color:var(--accent);font-weight:800;font-size:14px;margin-top:9px;font-family:var(--font-mono)}
 .product-stats{display:flex;gap:9px;margin-top:7px;font-size:10px;color:var(--muted);font-family:var(--font-mono);font-weight:500}
-
-/* SHOP */
 .shop-hero{position:relative;min-height:540px;border-radius:var(--r-xl);background:linear-gradient(135deg,#101e16 0%,#080f0b 40%,#132a1c 100%);border:1px solid var(--border-2);padding:50px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;box-shadow:var(--sh-xl)}
 .shop-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,var(--accent-glow),transparent 45%),radial-gradient(circle at 80% 70%,var(--blue-soft),transparent 45%);pointer-events:none}
 .shop-hero::after{content:"";position:absolute;width:700px;height:700px;border-radius:50%;border:1px solid rgba(200,245,105,.1);top:-250px;right:-250px;box-shadow:0 0 0 70px rgba(200,245,105,.018),0 0 0 140px rgba(200,245,105,.012);pointer-events:none;animation:heroOrbit 30s linear infinite}
@@ -340,14 +261,7 @@ tr:hover td{background:rgba(200,245,105,.025)}
 .shop-notify input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow-2)}
 .shop-notify button{padding:13px 22px;border-radius:var(--r-sm);background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a1308;font-weight:800;font-size:12px;transition:var(--dur-fast);white-space:nowrap;box-shadow:var(--sh-accent)}
 .shop-notify button:hover{transform:translateY(-2px);box-shadow:var(--sh-accent-lg)}
-
-/* LIGHT THEME */
-body.light{
-  --bg:#eef1ea;--surface-1:#fff;--surface-2:#fafcf8;--surface-3:#f1f5ed;--surface-4:#e8ede4;
-  --border:#dbe1d7;--border-2:#c9d2c3;--border-3:#b3c0ad;
-  --text:#1c2820;--text-2:#3a4a40;--muted:#6f7d72;--muted-2:#8a958e;
-  --accent:#5a8f1f;--accent-2:#4a7a15;--accent-soft:rgba(90,143,31,.1);--accent-glow:rgba(90,143,31,.25);--accent-glow-2:rgba(90,143,31,.08);
-}
+body.light{--bg:#eef1ea;--surface-1:#fff;--surface-2:#fafcf8;--surface-3:#f1f5ed;--surface-4:#e8ede4;--border:#dbe1d7;--border-2:#c9d2c3;--border-3:#b3c0ad;--text:#1c2820;--text-2:#3a4a40;--muted:#6f7d72;--muted-2:#8a958e;--accent:#5a8f1f;--accent-2:#4a7a15;--accent-soft:rgba(90,143,31,.1);--accent-glow:rgba(90,143,31,.25);--accent-glow-2:rgba(90,143,31,.08)}
 body.light{background-image:none}
 body.light .sidebar{background:linear-gradient(180deg,#fbfdf9,#f4f7f0)}
 body.light .topbar{background:rgba(238,241,234,.85)}
@@ -366,54 +280,15 @@ body.light .shop-feature{background:rgba(0,0,0,.03);border-color:#c9d2c3}
 body.light .intro{background:var(--bg)}
 body.light .intro::before{background:radial-gradient(circle at 30% 40%,rgba(90,143,31,.2),transparent 50%),radial-gradient(circle at 70% 60%,rgba(127,179,244,.12),transparent 50%)}
 body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(90,143,31,.06) 1px,transparent 1px)}
-
-/* RESPONSIVE */
 .mobile-menu{display:none}
-@media(max-width:1100px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .course-grid{grid-template-columns:repeat(2,1fr)}
-  .two-col{grid-template-columns:1fr!important}
-  .shop-features{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:760px){
-  .sidebar{transform:translateX(-100%);width:270px}
-  .sidebar.open{transform:translateX(0);box-shadow:20px 0 60px rgba(0,0,0,.6)}
-  .main{margin-left:0}
-  .topbar{padding:0 16px;height:64px}
-  .content{padding:20px 16px 45px}
-  .mobile-menu{display:grid}
-  .search-wrap input{width:130px;padding-right:14px}
-  .search-kbd{display:none}
-  .two-col,.three-col{grid-template-columns:1fr!important}
-  .course-grid{grid-template-columns:1fr}
-  .page-heading{flex-direction:column;align-items:flex-start;margin-bottom:20px}
-  .hero h2{font-size:23px}
-  .hero-art{right:0;font-size:80px;opacity:.1}
-  .hero{padding:24px;min-height:auto}
-  .shop-title{letter-spacing:-1.5px}
-  .shop-hero{padding:40px 22px;min-height:480px}
-  .shop-features{grid-template-columns:1fr;max-width:340px}
-  .shop-notify{flex-direction:column}
-  .intro-content{padding:30px 20px}
-  .intro-skip{top:16px;right:16px;padding:8px 14px;font-size:11px}
-  .timer-display{font-size:52px}
-}
-@media(max-width:430px){
-  .stats{grid-template-columns:1fr 1fr;gap:10px}
-  .card{padding:14px}
-  .stat-value{font-size:24px}
-  .search-wrap{display:none}
-  .form-grid{grid-template-columns:1fr}
-  .shop-title{letter-spacing:-1px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.course-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr!important}.shop-features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);width:270px}.sidebar.open{transform:translateX(0);box-shadow:20px 0 60px rgba(0,0,0,.6)}.main{margin-left:0}.topbar{padding:0 16px;height:64px}.content{padding:20px 16px 45px}.mobile-menu{display:grid}.search-wrap input{width:130px;padding-right:14px}.search-kbd{display:none}.two-col,.three-col{grid-template-columns:1fr!important}.course-grid{grid-template-columns:1fr}.page-heading{flex-direction:column;align-items:flex-start;margin-bottom:20px}.hero h2{font-size:23px}.hero-art{right:0;font-size:80px;opacity:.1}.hero{padding:24px;min-height:auto}.shop-title{letter-spacing:-1.5px}.shop-hero{padding:40px 22px;min-height:480px}.shop-features{grid-template-columns:1fr;max-width:340px}.shop-notify{flex-direction:column}.intro-content{padding:30px 20px}.intro-skip{top:16px;right:16px;padding:8px 14px;font-size:11px}.timer-display{font-size:52px}}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px}.stat-value{font-size:24px}.search-wrap{display:none}.form-grid{grid-template-columns:1fr}.shop-title{letter-spacing:-1px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
-<!-- INTRO -->
 <div class="intro" id="intro">
   <div class="intro-grid"></div>
   <button class="intro-skip" id="introSkip" type="button">Skip <span style="opacity:.6">→</span></button>
@@ -426,16 +301,9 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
   <div class="intro-progress"><div class="intro-progress-bar" id="introBar"></div></div>
 </div>
 
-<!-- APP -->
 <div class="app" id="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <div class="brand-mark">DS</div>
-    <div class="brand-text">
-      <div class="brand-name">DANESH SPIN</div>
-      <div class="brand-sub">PRO · PERFORMANCE ACADEMY</div>
-    </div>
-  </div>
+  <div class="brand"><div class="brand-mark">DS</div><div class="brand-text"><div class="brand-name">DANESH SPIN</div><div class="brand-sub">PRO · PERFORMANCE ACADEMY</div></div></div>
   <div class="nav-label">Workspace</div>
   <button class="nav active" data-page="dashboard"><span class="ico">▦</span> Overview</button>
   <button class="nav" data-page="academy"><span class="ico">◫</span> Academy</button>
@@ -458,10 +326,7 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
   <div class="sidebar-bottom">
     <button class="nav" id="themeBtn"><span class="ico">◐</span> Appearance</button>
     <button class="nav" id="exportBtn"><span class="ico">⇩</span> Export Data</button>
-    <div class="profile-mini">
-      <div class="avatar" id="avatarMini">A</div>
-      <div><div class="profile-name" id="miniName">Athlete</div><div class="profile-role">PLAYER ACCOUNT</div></div>
-    </div>
+    <div class="profile-mini"><div class="avatar" id="avatarMini">A</div><div><div class="profile-name" id="miniName">Athlete</div><div class="profile-role">PLAYER ACCOUNT</div></div></div>
   </div>
 </aside>
 
@@ -472,10 +337,7 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
     <div class="breadcrumb">DANESH SPIN <span style="color:var(--muted-2)">/</span> <strong id="crumb">Overview</strong></div>
   </div>
   <div class="top-actions">
-    <div class="search-wrap">
-      <input id="globalSearch" placeholder="Search..." aria-label="Search">
-      <span class="search-kbd">⌘K</span>
-    </div>
+    <div class="search-wrap"><input id="globalSearch" placeholder="Search..." aria-label="Search"><span class="search-kbd">⌘K</span></div>
     <button class="icon-btn" id="quickTheme" title="Appearance" aria-label="Toggle theme">◐</button>
     <button class="icon-btn" id="quickProfile" title="Profile" aria-label="Profile">◉</button>
   </div>
@@ -483,22 +345,17 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
 
 <div class="content">
 
-<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
   <div class="page-heading">
-    <div>
-      <div class="eyebrow">Performance Overview</div>
-      <h1>Welcome back, <span id="welcomeName">Athlete</span>.</h1>
-      <div class="subtitle">Your training environment. Your progress. Your next level.</div>
-    </div>
-    <button class="btn primary" onclick="showPage('training')">＋ Log Session</button>
+    <div><div class="eyebrow">Performance Overview</div><h1>Welcome back, <span id="welcomeName">Athlete</span>.</h1><div class="subtitle">Your training environment. Your progress. Your next level.</div></div>
+    <button class="btn primary" onclick="DS.showPage('training')">＋ Log Session</button>
   </div>
   <div class="hero">
     <div class="hero-content">
       <div class="hero-tag">THE PERFORMANCE MINDSET</div>
       <h2>Train with purpose.<br>Compete with confidence.</h2>
       <p>Build better technique, understand the game and develop a smarter approach to every point.</p>
-      <button class="btn primary" onclick="showPage('aiadvisor')">🤖 Get Racket Recommendation →</button>
+      <button class="btn primary" onclick="DS.showPage('aiadvisor')">🤖 Get Racket Recommendation →</button>
     </div>
     <div class="hero-art">🏓</div>
   </div>
@@ -512,51 +369,32 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
     <div class="card">
       <div class="section-title"><h3>Weekly Training Target</h3><span id="weeklyLabel">0 / 5 sessions</span></div>
       <div style="display:flex;align-items:center;gap:18px">
-        <div style="flex:1">
-          <div style="font-size:24px;font-weight:700;font-family:var(--font-display)" id="weeklyPercent">0%</div>
-          <div style="font-size:11px;color:var(--muted)">Weekly completion</div>
-          <div class="progress-line"><span id="weeklyBar" style="width:0%"></span></div>
-          <div style="font-size:10.5px;color:var(--muted)">Target: 5 sessions per week</div>
-        </div>
+        <div style="flex:1"><div style="font-size:24px;font-weight:700;font-family:var(--font-display)" id="weeklyPercent">0%</div><div style="font-size:11px;color:var(--muted)">Weekly completion</div><div class="progress-line"><span id="weeklyBar" style="width:0%"></span></div><div style="font-size:10.5px;color:var(--muted)">Target: 5 sessions per week</div></div>
         <div style="font-size:48px;opacity:.9">🎯</div>
       </div>
     </div>
     <div class="card">
       <div class="section-title"><h3>Quick Access</h3><span>Tools</span></div>
       <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">
-        <button class="btn sm" onclick="showPage('training')">◷ Timer</button>
-        <button class="btn sm" onclick="showPage('matches')">⚑ Match</button>
-        <button class="btn sm" onclick="showPage('tactics')">⌖ Tactics</button>
-        <button class="btn sm" onclick="showPage('aiadvisor')">🤖 AI</button>
+        <button class="btn sm" onclick="DS.showPage('training')">◷ Timer</button>
+        <button class="btn sm" onclick="DS.showPage('matches')">⚑ Match</button>
+        <button class="btn sm" onclick="DS.showPage('tactics')">⌖ Tactics</button>
+        <button class="btn sm" onclick="DS.showPage('aiadvisor')">🤖 AI</button>
       </div>
     </div>
   </div>
   <div class="grid two-col">
-    <div class="card">
-      <div class="section-title"><h3>Recent Activity</h3><span>Your Log</span></div>
-      <div id="recentActivity" class="activity-list"><div class="empty">Your activity will appear here.</div></div>
-    </div>
-    <div class="card">
-      <div class="section-title"><h3>Training Consistency</h3><span>Last 7 Days</span></div>
-      <div class="bar-chart" id="weekChart"></div>
-    </div>
+    <div class="card"><div class="section-title"><h3>Recent Activity</h3><span>Your Log</span></div><div id="recentActivity" class="activity-list"><div class="empty">Your activity will appear here.</div></div></div>
+    <div class="card"><div class="section-title"><h3>Training Consistency</h3><span>Last 7 Days</span></div><div class="bar-chart" id="weekChart"></div></div>
   </div>
 </section>
 
-<!-- ACADEMY -->
 <section class="page" id="academy">
-  <div class="page-heading">
-    <div><div class="eyebrow">Education & Development</div><h1>Table Tennis Academy</h1><div class="subtitle">Structured learning paths for every part of your game.</div></div>
-    <span class="pill">6 PATHS</span>
-  </div>
+  <div class="page-heading"><div><div class="eyebrow">Education & Development</div><h1>Table Tennis Academy</h1><div class="subtitle">Structured learning paths for every part of your game.</div></div><span class="pill">6 PATHS</span></div>
   <div class="grid course-grid" id="courseGrid"></div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Lesson Workspace</h3><span>Study Area</span></div>
-    <div id="lessonContent" style="color:var(--muted);line-height:1.9">Select a learning path to open its lesson overview.</div>
-  </div>
+  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Lesson Workspace</h3><span>Study Area</span></div><div id="lessonContent" style="color:var(--muted);line-height:1.9">Select a learning path to open its lesson overview.</div></div>
 </section>
 
-<!-- TRAINING -->
 <section class="page" id="training">
   <div class="page-heading"><div><div class="eyebrow">Practice Management</div><h1>Training Center</h1><div class="subtitle">Plan sessions, track consistency and make every practice count.</div></div></div>
   <div class="grid two-col">
@@ -578,14 +416,8 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
     </div>
   </div>
   <div class="grid two-col" style="margin-top:16px">
-    <div class="card">
-      <div class="section-title"><h3>Random Drill Generator</h3><span>Quick Practice</span></div>
-      <div style="font-size:18px;font-weight:700;margin:18px 0 10px;font-family:var(--font-display)" id="drillName">Ready for a new challenge?</div>
-      <p style="color:var(--muted);line-height:1.7;font-size:12px;margin:0 0 14px" id="drillDesc">Generate a practice drill.</p>
-      <button class="btn primary" id="newDrill">Generate Drill ↻</button>
-    </div>
-    <div class="card">
-      <div class="section-title"><h3>Training Routine</h3><span>Structure</span></div>
+    <div class="card"><div class="section-title"><h3>Random Drill Generator</h3><span>Quick Practice</span></div><div style="font-size:18px;font-weight:700;margin:18px 0 10px;font-family:var(--font-display)" id="drillName">Ready for a new challenge?</div><p style="color:var(--muted);line-height:1.7;font-size:12px;margin:0 0 14px" id="drillDesc">Generate a practice drill.</p><button class="btn primary" id="newDrill">Generate Drill ↻</button></div>
+    <div class="card"><div class="section-title"><h3>Training Routine</h3><span>Structure</span></div>
       <div class="activity-list">
         <div class="activity"><div class="activity-icon">🔥</div><div class="activity-info"><b>Warm-up</b><small>10 min · Mobility</small></div></div>
         <div class="activity"><div class="activity-icon">🏓</div><div class="activity-info"><b>Technical drills</b><small>20 min · Stroke practice</small></div></div>
@@ -594,28 +426,15 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
       </div>
     </div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Training History</h3><span>Records</span></div>
-    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Session</th><th>Duration</th><th>Intensity</th><th>Notes</th><th></th></tr></thead><tbody id="trainingRows"></tbody></table></div>
-  </div>
+  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Training History</h3><span>Records</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Session</th><th>Duration</th><th>Intensity</th><th>Notes</th><th></th></tr></thead><tbody id="trainingRows"></tbody></table></div></div>
 </section>
 
-<!-- PLANNER -->
 <section class="page" id="planner">
   <div class="page-heading"><div><div class="eyebrow">Training Planner</div><h1>Weekly Plan</h1><div class="subtitle">Plan your week, build routines and stay consistent.</div></div></div>
-  <div class="card">
-    <div class="section-title"><h3>Weekly Grid</h3><span>Click + Add</span></div>
-    <div id="plannerGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:9px"></div>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Weekly Focus</h3><span>Theme</span></div>
-    <div class="field"><label>This Week's Main Focus</label><input id="weeklyFocus" placeholder="e.g. Improve serve consistency"></div>
-    <button class="btn primary" id="saveWeeklyFocus">Save Focus</button>
-    <p id="weeklyFocusSaved" style="color:var(--muted);font-size:11px;margin-top:10px"></p>
-  </div>
+  <div class="card"><div class="section-title"><h3>Weekly Grid</h3><span>Click + Add</span></div><div id="plannerGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:9px"></div></div>
+  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Weekly Focus</h3><span>Theme</span></div><div class="field"><label>This Week's Main Focus</label><input id="weeklyFocus" placeholder="e.g. Improve serve consistency"></div><button class="btn primary" id="saveWeeklyFocus">Save Focus</button><p id="weeklyFocusSaved" style="color:var(--muted);font-size:11px;margin-top:10px"></p></div>
 </section>
 
-<!-- ANALYTICS -->
 <section class="page" id="analytics">
   <div class="page-heading"><div><div class="eyebrow">Data & Insights</div><h1>Performance Analytics</h1><div class="subtitle">Understand your development through your own recorded data.</div></div></div>
   <div class="grid stats">
@@ -628,13 +447,9 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
     <div class="card"><div class="section-title"><h3>Weekly Activity</h3><span>Last 7 Days</span></div><div class="bar-chart" id="analyticsChart"></div></div>
     <div class="card"><div class="section-title"><h3>Match Summary</h3><span>Win/Loss</span></div><div id="matchSummary" style="font-size:13px;line-height:2.2">No match data yet.</div></div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Streak & Momentum</h3><span>Progress</span></div>
-    <div id="streakDisplay" style="font-size:13px;line-height:2"></div>
-  </div>
+  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Streak & Momentum</h3><span>Progress</span></div><div id="streakDisplay" style="font-size:13px;line-height:2"></div></div>
 </section>
 
-<!-- MATCHES -->
 <section class="page" id="matches">
   <div class="page-heading"><div><div class="eyebrow">Competition</div><h1>Match Center</h1><div class="subtitle">Record results and build a personal competition history.</div></div></div>
   <div class="grid two-col">
@@ -651,20 +466,13 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
     </div>
     <div class="card">
       <div class="section-title"><h3>Career Record</h3><span>Stats</span></div>
-      <div class="grid two-col">
-        <div><div style="color:var(--muted);font-size:10px;letter-spacing:.8px">WINS</div><div class="stat-value positive" id="winsNum">0</div></div>
-        <div><div style="color:var(--muted);font-size:10px;letter-spacing:.8px">LOSSES</div><div class="stat-value negative" id="lossNum">0</div></div>
-      </div>
+      <div class="grid two-col"><div><div style="color:var(--muted);font-size:10px;letter-spacing:.8px">WINS</div><div class="stat-value positive" id="winsNum">0</div></div><div><div style="color:var(--muted);font-size:10px;letter-spacing:.8px">LOSSES</div><div class="stat-value negative" id="lossNum">0</div></div></div>
       <div class="progress-line" style="height:10px;margin-top:16px"><span id="winBar" style="width:0%"></span></div>
     </div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Match History</h3><span>All Records</span></div>
-    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Opponent</th><th>Score</th><th>Format</th><th>Result</th><th></th></tr></thead><tbody id="matchRows"></tbody></table></div>
-  </div>
+  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Match History</h3><span>All Records</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Opponent</th><th>Score</th><th>Format</th><th>Result</th><th></th></tr></thead><tbody id="matchRows"></tbody></table></div></div>
 </section>
 
-<!-- TACTICS -->
 <section class="page" id="tactics">
   <div class="page-heading"><div><div class="eyebrow">Tactical Development</div><h1>Tactics Lab</h1><div class="subtitle">Explore court positioning and plan tactical patterns.</div></div></div>
   <div class="grid two-col">
@@ -698,7 +506,6 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
   </div>
 </section>
 
-<!-- RULES -->
 <section class="page" id="rules">
   <div class="page-heading"><div><div class="eyebrow">Game Knowledge</div><h1>Rules & Strategy</h1><div class="subtitle">A practical reference for competitive table tennis.</div></div></div>
   <div class="grid two-col">
@@ -721,12 +528,8 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
   </div>
 </section>
 
-<!-- AI ADVISOR -->
 <section class="page" id="aiadvisor">
-  <div class="page-heading">
-    <div><div class="eyebrow">Smart Recommendation Engine</div><h1>Racket AI Advisor</h1><div class="subtitle">Deep compatibility analysis across 50+ products. Personalized to your exact playing profile.</div></div>
-    <span class="pill blue">AI v2.0</span>
-  </div>
+  <div class="page-heading"><div><div class="eyebrow">Smart Recommendation Engine</div><h1>Racket AI Advisor</h1><div class="subtitle">Deep compatibility analysis across 50+ products. Personalized to your exact playing profile.</div></div><span class="pill blue">AI v3.0</span></div>
   <div class="grid two-col">
     <div class="card">
       <div class="section-title"><h3>Your Profile</h3><span>Inputs</span></div>
@@ -740,10 +543,7 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
       </div>
       <button class="btn primary" id="generateRec" style="width:100%;margin-top:6px">🤖 Generate Smart Recommendation</button>
     </div>
-    <div class="card">
-      <div class="section-title"><h3>Recommendation</h3><span>Output</span></div>
-      <div id="aiOutput" style="color:var(--muted);font-size:12px;line-height:1.8">Fill the form and click Generate Recommendation.</div>
-    </div>
+    <div class="card"><div class="section-title"><h3>Recommendation</h3><span>Output</span></div><div id="aiOutput" style="color:var(--muted);font-size:12px;line-height:1.8">Fill the form and click Generate Recommendation.</div></div>
   </div>
   <div class="card" style="margin-top:16px">
     <div class="section-title"><h3>AI Online (Optional)</h3><span>Advanced</span></div>
@@ -756,7 +556,6 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
   </div>
 </section>
 
-<!-- EQUIPMENT -->
 <section class="page" id="equipment">
   <div class="page-heading"><div><div class="eyebrow">Gear & Materials</div><h1>Equipment Studio</h1><div class="subtitle">Understand the components that shape your game.</div></div></div>
   <div class="grid course-grid">
@@ -787,77 +586,38 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
   </div>
 </section>
 
-<!-- LIBRARY -->
 <section class="page" id="library">
   <div class="page-heading"><div><div class="eyebrow">Personal Knowledge Base</div><h1>Knowledge Library</h1><div class="subtitle">Save ideas, review concepts, test memory.</div></div></div>
   <div class="grid two-col">
-    <div class="card">
-      <div class="section-title"><h3>Glossary</h3><span>Reference</span></div>
-      <div class="field"><input id="glossarySearch" placeholder="Search terms..."></div>
-      <div id="glossaryList" class="activity-list"></div>
-    </div>
-    <div class="card">
-      <div class="section-title"><h3>Flashcards</h3><span>Memory</span></div>
-      <div class="flashcard" id="flashcard"><div><strong id="flashTerm">Topspin</strong><small id="flashDefinition">Click to reveal definition.</small></div></div>
-      <div style="display:flex;justify-content:center;gap:8px;margin-top:14px"><button class="btn sm" id="prevFlash">← Prev</button><button class="btn sm primary" id="flipFlash">Flip</button><button class="btn sm" id="nextFlash">Next →</button></div>
-    </div>
+    <div class="card"><div class="section-title"><h3>Glossary</h3><span>Reference</span></div><div class="field"><input id="glossarySearch" placeholder="Search terms..."></div><div id="glossaryList" class="activity-list"></div></div>
+    <div class="card"><div class="section-title"><h3>Flashcards</h3><span>Memory</span></div><div class="flashcard" id="flashcard"><div><strong id="flashTerm">Topspin</strong><small id="flashDefinition">Click to reveal definition.</small></div></div><div style="display:flex;justify-content:center;gap:8px;margin-top:14px"><button class="btn sm" id="prevFlash">← Prev</button><button class="btn sm primary" id="flipFlash">Flip</button><button class="btn sm" id="nextFlash">Next →</button></div></div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Saved Paths</h3><span>Bookmarks</span></div>
-    <div id="savedLessons" style="color:var(--muted);font-size:12px">No saved paths yet.</div>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <div class="section-title"><h3>Personal Notes</h3><span>Private</span></div>
-    <div class="field"><label>Title</label><input id="noteTitle" placeholder="Note title"></div>
-    <div class="field"><label>Body</label><textarea id="noteBody" placeholder="Write down an idea..."></textarea></div>
-    <button class="btn primary" id="saveNote">Save Note</button>
-    <div id="notesList" style="margin-top:14px"></div>
-  </div>
+  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Saved Paths</h3><span>Bookmarks</span></div><div id="savedLessons" style="color:var(--muted);font-size:12px">No saved paths yet.</div></div>
+  <div class="card" style="margin-top:16px"><div class="section-title"><h3>Personal Notes</h3><span>Private</span></div><div class="field"><label>Title</label><input id="noteTitle" placeholder="Note title"></div><div class="field"><label>Body</label><textarea id="noteBody" placeholder="Write down an idea..."></textarea></div><button class="btn primary" id="saveNote">Save Note</button><div id="notesList" style="margin-top:14px"></div></div>
 </section>
 
-<!-- SHOP -->
 <section class="page" id="shop">
-  <div class="page-heading">
-    <div><div class="eyebrow">Official Store</div><h1>DANESH SPIN Shop</h1><div class="subtitle">Premium table tennis equipment, curated by experts.</div></div>
-    <span class="pill gold">COMING SOON</span>
-  </div>
+  <div class="page-heading"><div><div class="eyebrow">Official Store</div><h1>DANESH SPIN Shop</h1><div class="subtitle">Premium table tennis equipment, curated by experts.</div></div><span class="pill gold">COMING SOON</span></div>
   <div class="shop-hero">
     <div class="shop-content">
       <div class="shop-badge">LAUNCHING SOON</div>
       <h2 class="shop-title">Coming<br>Soon</h2>
       <p class="shop-subtitle">We're building the ultimate table tennis equipment store. Curated blades, rubbers and accessories from the world's best brands — with AI-powered recommendations personalized to your playing style.</p>
       <div class="shop-features">
-        <div class="shop-feature">
-          <span class="shop-feature-icon">🎯</span>
-          <div class="shop-feature-title">Curated Selection</div>
-          <div class="shop-feature-desc">Hand-picked by experts</div>
-        </div>
-        <div class="shop-feature">
-          <span class="shop-feature-icon">🤖</span>
-          <div class="shop-feature-title">AI Advisor</div>
-          <div class="shop-feature-desc">Personalized matches</div>
-        </div>
-        <div class="shop-feature">
-          <span class="shop-feature-icon">🚚</span>
-          <div class="shop-feature-title">Fast Shipping</div>
-          <div class="shop-feature-desc">Worldwide delivery</div>
-        </div>
+        <div class="shop-feature"><span class="shop-feature-icon">🎯</span><div class="shop-feature-title">Curated Selection</div><div class="shop-feature-desc">Hand-picked by experts</div></div>
+        <div class="shop-feature"><span class="shop-feature-icon">🤖</span><div class="shop-feature-title">AI Advisor</div><div class="shop-feature-desc">Personalized matches</div></div>
+        <div class="shop-feature"><span class="shop-feature-icon">🚚</span><div class="shop-feature-title">Fast Shipping</div><div class="shop-feature-desc">Worldwide delivery</div></div>
       </div>
-      <div class="shop-notify">
-        <input id="shopNotifyEmail" type="email" placeholder="Enter your email for launch updates">
-        <button onclick="notifyShopLaunch()" type="button">Notify Me</button>
-      </div>
+      <div class="shop-notify"><input id="shopNotifyEmail" type="email" placeholder="Enter your email for launch updates"><button onclick="DS.notifyShopLaunch()" type="button">Notify Me</button></div>
     </div>
   </div>
 </section>
 
-<!-- ACHIEVEMENTS -->
 <section class="page" id="achievements">
   <div class="page-heading"><div><div class="eyebrow">Milestones</div><h1>Achievements</h1><div class="subtitle">Track your milestones and stay motivated.</div></div><span class="pill gold" id="achievementCount">0 / 12</span></div>
   <div id="achievementGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px"></div>
 </section>
 
-<!-- PROFILE -->
 <section class="page" id="profile">
   <div class="page-heading"><div><div class="eyebrow">Personal Settings</div><h1>My Profile</h1><div class="subtitle">Manage your profile and preferences.</div></div></div>
   <div class="grid two-col">
@@ -876,7 +636,7 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
       <button class="btn" style="width:100%;margin:6px 0" id="importBtn">Import Backup</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
       <button class="btn danger" style="width:100%;margin:6px 0" id="clearData">Clear All Data</button>
-      <div style="color:var(--muted);font-size:10px;margin-top:14px;font-family:var(--font-mono)">DANESH SPIN PRO · v4.1</div>
+      <div style="color:var(--muted);font-size:10px;margin-top:14px;font-family:var(--font-mono)">DANESH SPIN PRO · v4.2</div>
     </div>
   </div>
 </section>
@@ -887,41 +647,32 @@ body.light .intro-grid{background-image:linear-gradient(rgba(90,143,31,.06) 1px,
 </div>
 
 <div class="toast" id="toast"></div>
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal">
-    <div class="modal-head"><h3 id="modalTitle">Title</h3><button class="icon-btn" id="modalClose" aria-label="Close">✕</button></div>
-    <div id="modalBody"></div>
-  </div>
-</div>
-<div class="cmd-overlay" id="cmdOverlay">
-  <div class="cmd-box">
-    <input class="cmd-input" id="cmdInput" placeholder="Type a command or search..." autocomplete="off">
-    <div class="cmd-results" id="cmdResults"></div>
-  </div>
-</div>
+<div class="modal-overlay" id="modalOverlay"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Title</h3><button class="icon-btn" id="modalClose" aria-label="Close">✕</button></div><div id="modalBody"></div></div></div>
+<div class="cmd-overlay" id="cmdOverlay"><div class="cmd-box"><input class="cmd-input" id="cmdInput" placeholder="Type a command or search..." autocomplete="off"><div class="cmd-results" id="cmdResults"></div></div></div>
 
 <script>
 /* ============================================================
-   DANESH SPIN PRO v4.1 — Full Application Script
+   DANESH SPIN PRO v4.2
+   Fixed intro reliability + enhanced AI engine
    ============================================================ */
 (function(){
 "use strict";
 
-const APP_VERSION = "4.1";
-const KEY = "daneshSpinPro_v2";
-const IDB_NAME = "DaneshSpinDB";
-const IDB_STORE = "state";
-const INTRO_SEEN_KEY = "dsIntroSeen";
+var APP_VERSION = "4.2";
+var KEY = "daneshSpinPro_v2";
+var IDB_NAME = "DaneshSpinDB";
+var IDB_STORE = "state";
+var INTRO_SEEN_KEY = "dsIntroSeen";
 
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 9); }
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 
 /* ============================================================
-   INTRO
+   INTRO SCRIPT
    ============================================================ */
-const IntroScript = [
+var IntroScript = [
   { line: 1, text: "Welcome to DANESH SPIN.", accentWords: ["DANESH", "SPIN."] },
   { line: 1, text: "The performance academy for table tennis players.", accentWords: [] },
   { line: 2, text: "Track your training. Analyze your matches.", accentWords: ["Analyze", "matches."] },
@@ -930,64 +681,66 @@ const IntroScript = [
   { line: 1, text: "This is your academy.", accentWords: ["your", "academy."] }
 ];
 
-const Intro = {
+var Intro = {
   running: false,
   skipped: false,
+  done: false,
   bar: null,
-  async play() {
-    if (this.running) return;
-    if (localStorage.getItem(INTRO_SEEN_KEY) === "yes") {
-      this.finish(true);
-      return;
-    }
+  play: async function(){
+    if (this.running || this.done) return;
+    var seen = null;
+    try { seen = localStorage.getItem(INTRO_SEEN_KEY); } catch(e){}
+    if (seen === "yes") { this.finish(true); return; }
     this.running = true;
     this.bar = $("introBar");
-    const line1 = $("introLine1");
-    const line2 = $("introLine2");
-    const enterBtn = $("introEnter");
+    var line1 = $("introLine1");
+    var line2 = $("introLine2");
+    var enterBtn = $("introEnter");
     if (!line1 || !line2 || !enterBtn) { this.finish(true); return; }
-    const totalChars = IntroScript.reduce((s, x) => s + x.text.length, 0);
-    let charsTyped = 0;
-    const startTime = Date.now();
-    const ticker = setInterval(() => {
-      if (!this.running || this.skipped) { clearInterval(ticker); return; }
-      const elapsed = Date.now() - startTime;
-      const estimate = (elapsed / (totalChars * 42)) * 100;
-      if (this.bar) this.bar.style.width = Math.min(90, estimate) + "%";
+    var totalChars = IntroScript.reduce(function(s, x){ return s + x.text.length; }, 0);
+    var charsTyped = 0;
+    var startTime = Date.now();
+    var self = this;
+    var ticker = setInterval(function(){
+      if (!self.running || self.skipped) { clearInterval(ticker); return; }
+      var elapsed = Date.now() - startTime;
+      var estimate = (elapsed / (totalChars * 42)) * 100;
+      if (self.bar) self.bar.style.width = Math.min(90, estimate) + "%";
     }, 100);
 
     await sleep(900);
 
-    for (const step of IntroScript) {
+    for (var si = 0; si < IntroScript.length; si++) {
       if (this.skipped) break;
-      const target = step.line === 1 ? line1 : line2;
-      const other = step.line === 1 ? line2 : line1;
+      var step = IntroScript[si];
+      var target = step.line === 1 ? line1 : line2;
+      var other = step.line === 1 ? line2 : line1;
       if (other.textContent.trim()) {
         other.style.opacity = "0";
         await sleep(200);
       }
       target.innerHTML = "";
       target.style.opacity = "1";
-      const words = step.text.split(" ").map(w => {
-        const clean = w.replace(/[{}]/g, "");
-        const isAccent = step.accentWords.some(a => clean.toLowerCase().includes(a.toLowerCase()));
-        return { text: clean, isAccent };
+      var words = step.text.split(" ").map(function(w){
+        var clean = w.replace(/[{}]/g, "");
+        var isAccent = step.accentWords.some(function(a){ return clean.toLowerCase().indexOf(a.toLowerCase()) !== -1; });
+        return { text: clean, isAccent: isAccent };
       });
-      for (let i = 0; i < words.length; i++) {
+      for (var i = 0; i < words.length; i++) {
         if (this.skipped) break;
-        const w = words[i];
-        const span = document.createElement("span");
+        var w = words[i];
+        var span = document.createElement("span");
         span.className = "word" + (w.isAccent ? " accent" : "");
         span.textContent = w.text;
         target.appendChild(span);
-        const cursor = document.createElement("span");
+        var cursor = document.createElement("span");
         cursor.className = "intro-cursor";
         target.appendChild(cursor);
         await sleep(30);
         span.classList.add("show");
         charsTyped += w.text.length;
         if (this.bar) {
-          const pct = Math.min(90, (charsTyped / totalChars) * 100);
+          var pct = Math.min(90, (charsTyped / totalChars) * 100);
           this.bar.style.width = pct + "%";
         }
         await sleep(140);
@@ -1002,30 +755,31 @@ const Intro = {
     await sleep(400);
     enterBtn.classList.add("show");
   },
-  skip() {
-    if (this.skipped) return;
+  skip: function(){
+    if (this.skipped || this.done) return;
     this.skipped = true;
     this.finish(true);
   },
-  finish(immediate) {
-    const intro = $("intro");
-    const app = $("app");
-    if (!intro || !app) return;
+  finish: function(immediate){
+    if (this.done) return;
+    this.done = true;
     this.running = false;
-    localStorage.setItem(INTRO_SEEN_KEY, "yes");
-    intro.classList.add("hidden");
-    app.classList.add("ready");
-    if (!immediate) {
-      setTimeout(() => { intro.style.display = "none"; }, 900);
-    } else {
-      intro.style.display = "none";
+    try { localStorage.setItem(INTRO_SEEN_KEY, "yes"); } catch(e){}
+    var intro = $("intro");
+    var app = $("app");
+    if (intro) {
+      intro.classList.add("hidden");
+      if (immediate) intro.style.display = "none";
+      else setTimeout(function(){ intro.style.display = "none"; }, 900);
     }
-    setTimeout(() => {
-      try { bootApp(); } catch (e) { console.error("Boot error:", e); }
-    }, immediate ? 50 : 900);
+    if (app) app.classList.add("ready");
+    var delay = immediate ? 50 : 900;
+    setTimeout(function(){
+      try { bootApp(); } catch(e){ console.error("Boot error:", e); }
+    }, delay);
   },
-  forceReplay() {
-    localStorage.removeItem(INTRO_SEEN_KEY);
+  forceReplay: function(){
+    try { localStorage.removeItem(INTRO_SEEN_KEY); } catch(e){}
     location.reload();
   }
 };
@@ -1033,7 +787,7 @@ const Intro = {
 /* ============================================================
    STORE
    ============================================================ */
-const defaults = {
+var defaults = {
   version: APP_VERSION,
   profile: { name: "Athlete", level: "Intermediate", years: 1, goal: "" },
   trainings: [], matches: [], gear: [], notes: [], tactics: [], serves: [],
@@ -1044,99 +798,99 @@ const defaults = {
   settings: { theme: "dark" }
 };
 
-const Store = {
+var Store = {
   state: null,
   listeners: {},
-  async init() {
-    const persisted = await this.load();
-    this.state = migrate(persisted || structuredClone(defaults));
+  init: async function(){
+    var persisted = await this.load();
+    this.state = migrate(persisted || JSON.parse(JSON.stringify(defaults)));
     return this.state;
   },
-  async load() {
-    try { if ("indexedDB" in window) { const d = await idbGet(); if (d) return d; } } catch (e) {}
-    try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; }
+  load: async function(){
+    try { if ("indexedDB" in window) { var d = await idbGet(); if (d) return d; } } catch(e){}
+    try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; }
   },
-  async save() {
-    try { if ("indexedDB" in window) { await idbSet(this.state); } } catch (e) {}
-    try { localStorage.setItem(KEY, JSON.stringify(this.state)); } catch (e) {}
+  save: async function(){
+    try { if ("indexedDB" in window) { await idbSet(this.state); } } catch(e){}
+    try { localStorage.setItem(KEY, JSON.stringify(this.state)); } catch(e){}
   },
-  get(k) { return this.state[k]; },
-  set(k, v) { this.state[k] = v; this.save(); this.emit("change:" + k, v); this.emit("change", k); },
-  on(e, fn) { (this.listeners[e] = this.listeners[e] || []).push(fn); },
-  emit(e, p) { (this.listeners[e] || []).forEach(fn => { try { fn(p); } catch (err) { console.error(err); } }); }
+  get: function(k){ return this.state[k]; },
+  set: function(k, v){ this.state[k] = v; this.save(); },
+  on: function(e, fn){ (this.listeners[e] = this.listeners[e] || []).push(fn); },
+  emit: function(e, p){ (this.listeners[e] || []).forEach(function(fn){ try { fn(p); } catch(err){ console.error(err); } }); }
 };
 
-function idbOpen() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(IDB_NAME, 1);
-    req.onupgradeneeded = e => e.target.result.createObjectStore(IDB_STORE);
-    req.onsuccess = e => resolve(e.target.result);
-    req.onerror = e => reject(e.target.error);
+function idbOpen(){
+  return new Promise(function(resolve, reject){
+    var req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = function(e){ e.target.result.createObjectStore(IDB_STORE); };
+    req.onsuccess = function(e){ resolve(e.target.result); };
+    req.onerror = function(e){ reject(e.target.error); };
   });
 }
-async function idbGet() {
-  const db = await idbOpen();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(IDB_STORE, "readonly");
-    const req = tx.objectStore(IDB_STORE).get("state");
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
+async function idbGet(){
+  var db = await idbOpen();
+  return new Promise(function(resolve, reject){
+    var tx = db.transaction(IDB_STORE, "readonly");
+    var req = tx.objectStore(IDB_STORE).get("state");
+    req.onsuccess = function(){ resolve(req.result); };
+    req.onerror = function(){ reject(req.error); };
   });
 }
-async function idbSet(v) {
-  const db = await idbOpen();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(IDB_STORE, "readwrite");
+async function idbSet(v){
+  var db = await idbOpen();
+  return new Promise(function(resolve, reject){
+    var tx = db.transaction(IDB_STORE, "readwrite");
     tx.objectStore(IDB_STORE).put(v, "state");
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
+    tx.oncomplete = function(){ resolve(); };
+    tx.onerror = function(){ reject(tx.error); };
   });
 }
 
-function migrate(old) {
-  const out = structuredClone(defaults);
+function migrate(old){
+  var out = JSON.parse(JSON.stringify(defaults));
   if (!old) return out;
-  Object.keys(defaults).forEach(k => {
+  Object.keys(defaults).forEach(function(k){
     if (old[k] !== undefined && typeof defaults[k] !== "object") out[k] = old[k];
     else if (old[k] !== undefined && typeof defaults[k] === "object" && !Array.isArray(defaults[k])) out[k] = Object.assign({}, defaults[k], old[k]);
     else if (Array.isArray(defaults[k]) && Array.isArray(old[k])) out[k] = old[k];
   });
-  ["trainings","matches","gear","notes","tactics","serves"].forEach(arr => {
-    out[arr] = (out[arr] || []).map(x => x.id ? x : Object.assign({}, x, { id: uid() }));
+  ["trainings","matches","gear","notes","tactics","serves"].forEach(function(arr){
+    out[arr] = (out[arr] || []).map(function(x){ return x.id ? x : Object.assign({}, x, { id: uid() }); });
   });
   out.version = APP_VERSION;
   return out;
 }
 
 /* ============================================================
-   PRODUCTS
+   PRODUCTS DATABASE — 50 products
    ============================================================ */
-const PRODUCTS = [
-  { id:"b01", cat:"blade", name:"Butterfly Viscaria", brand:"Butterfly", speed:92, control:85, spin:88, stiffness:"Off", weight:"87g", priceUSD:180, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Legendary carbon blade. Great balance of power and control." },
-  { id:"b02", cat:"blade", name:"Butterfly Timo Boll ALC", brand:"Butterfly", speed:88, control:90, spin:88, stiffness:"Off-", weight:"85g", priceUSD:170, ideal:["looper","allround"], level:["intermediate","advanced","pro"], notes:"ALC carbon. Forgiving, versatile, popular pro pick." },
-  { id:"b03", cat:"blade", name:"Butterfly Garaydia ZLC", brand:"Butterfly", speed:95, control:82, spin:90, stiffness:"Off+", weight:"88g", priceUSD:270, ideal:["offensive"], level:["advanced","pro"], notes:"High power ZL carbon. Fast and aggressive." },
-  { id:"b04", cat:"blade", name:"Butterfly SK Carbon", brand:"Butterfly", speed:94, control:80, spin:87, stiffness:"Off+", weight:"86g", priceUSD:220, ideal:["offensive","counter"], level:["advanced","pro"], notes:"Hinoki + carbon. Explosive speed." },
-  { id:"b05", cat:"blade", name:"Butterfly Innerforce Layer ALC", brand:"Butterfly", speed:86, control:92, spin:89, stiffness:"Off-", weight:"88g", priceUSD:200, ideal:["looper","allround"], level:["intermediate","advanced"], notes:"Inner carbon for feel + control." },
-  { id:"b06", cat:"blade", name:"Butterfly Harimoto Innerforce ALC", brand:"Butterfly", speed:87, control:91, spin:90, stiffness:"Off-", weight:"88g", priceUSD:210, ideal:["looper","counter"], level:["advanced","pro"], notes:"Spin-oriented inner carbon." },
-  { id:"b07", cat:"blade", name:"Stiga Clipper Wood", brand:"Stiga", speed:85, control:88, spin:80, stiffness:"Off-", weight:"90g", priceUSD:70, ideal:["allround","offensive"], level:["beginner","intermediate"], notes:"Classic 7-ply all-wood. Value king." },
-  { id:"b08", cat:"blade", name:"Stiga Infinity VPS V", brand:"Stiga", speed:89, control:87, spin:85, stiffness:"Off", weight:"85g", priceUSD:110, ideal:["looper","offensive"], level:["intermediate","advanced"], notes:"Diamond-touch surface. Good spin." },
-  { id:"b09", cat:"blade", name:"Stiga Carbonado 145", brand:"Stiga", speed:93, control:84, spin:88, stiffness:"Off+", weight:"87g", priceUSD:200, ideal:["offensive"], level:["advanced","pro"], notes:"Textreme carbon. Fast, spinny." },
-  { id:"b10", cat:"blade", name:"Stiga Nostalgic Offensive", brand:"Stiga", speed:90, control:86, spin:84, stiffness:"Off", weight:"88g", priceUSD:120, ideal:["offensive","allround"], level:["intermediate","advanced"], notes:"Classic wood feel with modern speed." },
-  { id:"b11", cat:"blade", name:"Tibhar Samsonov Force Pro", brand:"Tibhar", speed:87, control:89, spin:86, stiffness:"Off-", weight:"85g", priceUSD:90, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Control-oriented 7-ply." },
-  { id:"b12", cat:"blade", name:"Tibhar Kinetic Speed", brand:"Tibhar", speed:90, control:85, spin:86, stiffness:"Off", weight:"87g", priceUSD:120, ideal:["offensive","counter"], level:["advanced"], notes:"Fast, direct blade." },
-  { id:"b13", cat:"blade", name:"Tibhar Stratus Power Wood", brand:"Tibhar", speed:84, control:92, spin:83, stiffness:"All+", weight:"86g", priceUSD:55, ideal:["allround"], level:["beginner","intermediate"], notes:"Great control for developing players." },
-  { id:"b14", cat:"blade", name:"Yasaka Ma Lin Extra Offensive", brand:"Yasaka", speed:91, control:85, spin:88, stiffness:"Off", weight:"88g", priceUSD:130, ideal:["looper","offensive"], level:["advanced"], notes:"Penhold-friendly, spin strong." },
-  { id:"b15", cat:"blade", name:"Yasaka Sweden Extra", brand:"Yasaka", speed:80, control:95, spin:78, stiffness:"All", weight:"84g", priceUSD:45, ideal:["allround","defensive"], level:["beginner","intermediate"], notes:"Classic all-round, very forgiving." },
-  { id:"b16", cat:"blade", name:"Donic Waldner Senso Carbon", brand:"Donic", speed:87, control:90, spin:85, stiffness:"Off-", weight:"86g", priceUSD:100, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Carbon feel with wood control." },
-  { id:"b17", cat:"blade", name:"Donic Ovtcharov True Carbon", brand:"Donic", speed:93, control:83, spin:87, stiffness:"Off+", weight:"88g", priceUSD:180, ideal:["offensive","counter"], level:["advanced","pro"], notes:"Powerful carbon blade." },
-  { id:"b18", cat:"blade", name:"Donic Persson Powerplay", brand:"Donic", speed:84, control:90, spin:82, stiffness:"Off-", weight:"86g", priceUSD:60, ideal:["allround"], level:["beginner","intermediate"], notes:"All-round classic." },
-  { id:"b19", cat:"blade", name:"Nittaku Acoustic", brand:"Nittaku", speed:86, control:94, spin:85, stiffness:"Off-", weight:"88g", priceUSD:140, ideal:["allround","looper"], level:["intermediate","advanced"], notes:"Superb feel, popular among pros." },
-  { id:"b20", cat:"blade", name:"Nittaku Violin", brand:"Nittaku", speed:88, control:92, spin:87, stiffness:"Off", weight:"88g", priceUSD:160, ideal:["looper","allround"], level:["advanced"], notes:"Exquisite wood feel." },
-  { id:"b21", cat:"blade", name:"Nittaku Barwell Fleet", brand:"Nittaku", speed:89, control:88, spin:88, stiffness:"Off", weight:"87g", priceUSD:170, ideal:["offensive","looper"], level:["advanced","pro"], notes:"Aggressive carbon feel." },
-  { id:"b22", cat:"blade", name:"Xiom Hugo HAL", brand:"Xiom", speed:92, control:86, spin:88, stiffness:"Off", weight:"86g", priceUSD:150, ideal:["offensive","looper"], level:["advanced"], notes:"Hinoki-composite blade." },
-  { id:"b23", cat:"blade", name:"Xiom Ice Cream AZXi", brand:"Xiom", speed:93, control:84, spin:87, stiffness:"Off+", weight:"88g", priceUSD:220, ideal:["offensive"], level:["pro"], notes:"Pro-level performance." },
-  { id:"b24", cat:"blade", name:"Xiom Strato", brand:"Xiom", speed:88, control:88, spin:85, stiffness:"Off", weight:"86g", priceUSD:110, ideal:["allround","offensive"], level:["intermediate","advanced"], notes:"Balanced all-round blade." },
-  { id:"b25", cat:"blade", name:"Andro Treiber K", brand:"Andro", speed:89, control:86, spin:86, stiffness:"Off", weight:"86g", priceUSD:130, ideal:["offensive","counter"], level:["advanced"], notes:"Carbon blade with feedback." },
+var PRODUCTS = [
+  { id:"b01", cat:"blade", name:"Butterfly Viscaria", brand:"Butterfly", speed:92, control:85, spin:88, stiffness:"Off", weight:"87g", priceUSD:180, ideal:["looper","offensive"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"Legendary carbon blade. Great balance of power and control." },
+  { id:"b02", cat:"blade", name:"Butterfly Timo Boll ALC", brand:"Butterfly", speed:88, control:90, spin:88, stiffness:"Off-", weight:"85g", priceUSD:170, ideal:["looper","allround"], level:["intermediate","advanced","pro"], grip:["shakehand"], style:"carbon-control", notes:"ALC carbon. Forgiving, versatile, popular pro pick." },
+  { id:"b03", cat:"blade", name:"Butterfly Garaydia ZLC", brand:"Butterfly", speed:95, control:82, spin:90, stiffness:"Off+", weight:"88g", priceUSD:270, ideal:["offensive"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"High power ZL carbon. Fast and aggressive." },
+  { id:"b04", cat:"blade", name:"Butterfly SK Carbon", brand:"Butterfly", speed:94, control:80, spin:87, stiffness:"Off+", weight:"86g", priceUSD:220, ideal:["offensive","counter"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"Hinoki + carbon. Explosive speed." },
+  { id:"b05", cat:"blade", name:"Butterfly Innerforce Layer ALC", brand:"Butterfly", speed:86, control:92, spin:89, stiffness:"Off-", weight:"88g", priceUSD:200, ideal:["looper","allround"], level:["intermediate","advanced"], grip:["shakehand"], style:"carbon-control", notes:"Inner carbon for feel + control." },
+  { id:"b06", cat:"blade", name:"Butterfly Harimoto Innerforce ALC", brand:"Butterfly", speed:87, control:91, spin:90, stiffness:"Off-", weight:"88g", priceUSD:210, ideal:["looper","counter"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-control", notes:"Spin-oriented inner carbon." },
+  { id:"b07", cat:"blade", name:"Stiga Clipper Wood", brand:"Stiga", speed:85, control:88, spin:80, stiffness:"Off-", weight:"90g", priceUSD:70, ideal:["allround","offensive"], level:["beginner","intermediate"], grip:["shakehand","penhold"], style:"wood", notes:"Classic 7-ply all-wood. Value king." },
+  { id:"b08", cat:"blade", name:"Stiga Infinity VPS V", brand:"Stiga", speed:89, control:87, spin:85, stiffness:"Off", weight:"85g", priceUSD:110, ideal:["looper","offensive"], level:["intermediate","advanced"], grip:["shakehand"], style:"wood-carbon", notes:"Diamond-touch surface. Good spin." },
+  { id:"b09", cat:"blade", name:"Stiga Carbonado 145", brand:"Stiga", speed:93, control:84, spin:88, stiffness:"Off+", weight:"87g", priceUSD:200, ideal:["offensive"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"Textreme carbon. Fast, spinny." },
+  { id:"b10", cat:"blade", name:"Stiga Nostalgic Offensive", brand:"Stiga", speed:90, control:86, spin:84, stiffness:"Off", weight:"88g", priceUSD:120, ideal:["offensive","allround"], level:["intermediate","advanced"], grip:["shakehand","penhold"], style:"wood", notes:"Classic wood feel with modern speed." },
+  { id:"b11", cat:"blade", name:"Tibhar Samsonov Force Pro", brand:"Tibhar", speed:87, control:89, spin:86, stiffness:"Off-", weight:"85g", priceUSD:90, ideal:["allround","looper"], level:["intermediate","advanced"], grip:["shakehand"], style:"wood", notes:"Control-oriented 7-ply." },
+  { id:"b12", cat:"blade", name:"Tibhar Kinetic Speed", brand:"Tibhar", speed:90, control:85, spin:86, stiffness:"Off", weight:"87g", priceUSD:120, ideal:["offensive","counter"], level:["advanced"], grip:["shakehand"], style:"wood-carbon", notes:"Fast, direct blade." },
+  { id:"b13", cat:"blade", name:"Tibhar Stratus Power Wood", brand:"Tibhar", speed:84, control:92, spin:83, stiffness:"All+", weight:"86g", priceUSD:55, ideal:["allround"], level:["beginner","intermediate"], grip:["shakehand","penhold"], style:"wood", notes:"Great control for developing players." },
+  { id:"b14", cat:"blade", name:"Yasaka Ma Lin Extra Offensive", brand:"Yasaka", speed:91, control:85, spin:88, stiffness:"Off", weight:"88g", priceUSD:130, ideal:["looper","offensive"], level:["advanced"], grip:["penhold"], style:"wood", notes:"Penhold legend. Strong spin." },
+  { id:"b15", cat:"blade", name:"Yasaka Sweden Extra", brand:"Yasaka", speed:80, control:95, spin:78, stiffness:"All", weight:"84g", priceUSD:45, ideal:["allround","defensive"], level:["beginner","intermediate"], grip:["shakehand","penhold"], style:"wood", notes:"Classic all-round, very forgiving." },
+  { id:"b16", cat:"blade", name:"Donic Waldner Senso Carbon", brand:"Donic", speed:87, control:90, spin:85, stiffness:"Off-", weight:"86g", priceUSD:100, ideal:["allround","looper"], level:["intermediate","advanced"], grip:["shakehand"], style:"carbon-control", notes:"Carbon feel with wood control." },
+  { id:"b17", cat:"blade", name:"Donic Ovtcharov True Carbon", brand:"Donic", speed:93, control:83, spin:87, stiffness:"Off+", weight:"88g", priceUSD:180, ideal:["offensive","counter"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"Powerful carbon blade." },
+  { id:"b18", cat:"blade", name:"Donic Persson Powerplay", brand:"Donic", speed:84, control:90, spin:82, stiffness:"Off-", weight:"86g", priceUSD:60, ideal:["allround"], level:["beginner","intermediate"], grip:["shakehand"], style:"wood", notes:"All-round classic." },
+  { id:"b19", cat:"blade", name:"Nittaku Acoustic", brand:"Nittaku", speed:86, control:94, spin:85, stiffness:"Off-", weight:"88g", priceUSD:140, ideal:["allround","looper"], level:["intermediate","advanced"], grip:["shakehand"], style:"wood", notes:"Superb feel, popular among pros." },
+  { id:"b20", cat:"blade", name:"Nittaku Violin", brand:"Nittaku", speed:88, control:92, spin:87, stiffness:"Off", weight:"88g", priceUSD:160, ideal:["looper","allround"], level:["advanced"], grip:["shakehand"], style:"wood", notes:"Exquisite wood feel." },
+  { id:"b21", cat:"blade", name:"Nittaku Barwell Fleet", brand:"Nittaku", speed:89, control:88, spin:88, stiffness:"Off", weight:"87g", priceUSD:170, ideal:["offensive","looper"], level:["advanced","pro"], grip:["shakehand"], style:"carbon-off", notes:"Aggressive carbon feel." },
+  { id:"b22", cat:"blade", name:"Xiom Hugo HAL", brand:"Xiom", speed:92, control:86, spin:88, stiffness:"Off", weight:"86g", priceUSD:150, ideal:["offensive","looper"], level:["advanced"], grip:["shakehand"], style:"carbon-off", notes:"Hinoki-composite blade." },
+  { id:"b23", cat:"blade", name:"Xiom Ice Cream AZXi", brand:"Xiom", speed:93, control:84, spin:87, stiffness:"Off+", weight:"88g", priceUSD:220, ideal:["offensive"], level:["pro"], grip:["shakehand"], style:"carbon-off", notes:"Pro-level performance." },
+  { id:"b24", cat:"blade", name:"Xiom Strato", brand:"Xiom", speed:88, control:88, spin:85, stiffness:"Off", weight:"86g", priceUSD:110, ideal:["allround","offensive"], level:["intermediate","advanced"], grip:["shakehand"], style:"wood-carbon", notes:"Balanced all-round blade." },
+  { id:"b25", cat:"blade", name:"Andro Treiber K", brand:"Andro", speed:89, control:86, spin:86, stiffness:"Off", weight:"86g", priceUSD:130, ideal:["offensive","counter"], level:["advanced"], grip:["shakehand"], style:"carbon-off", notes:"Carbon blade with feedback." },
   { id:"r01", cat:"rubber", name:"Butterfly Tenergy 05", brand:"Butterfly", speed:92, control:85, spin:98, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["looper","offensive"], level:["advanced","pro"], notes:"Iconic spin monster. High arc topspin." },
   { id:"r02", cat:"rubber", name:"Butterfly Tenergy 64", brand:"Butterfly", speed:94, control:83, spin:94, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["offensive"], level:["advanced","pro"], notes:"Faster than 05, lower arc." },
   { id:"r03", cat:"rubber", name:"Butterfly Tenergy 80", brand:"Butterfly", speed:93, control:85, spin:95, hardness:"Medium-Hard", thickness:"2.1mm", priceUSD:85, ideal:["looper","counter"], level:["advanced","pro"], notes:"Balanced attack rubber." },
@@ -1165,119 +919,227 @@ const PRODUCTS = [
 ];
 
 /* ============================================================
-   AI ENGINE
+   AI ENGINE v3.0 — Deep multi-factor scoring
    ============================================================ */
-const AIEngine = {
+var AIEngine = {
+  /* Weights by level — hand-tuned */
   levelWeights: {
-    beginner: { control: 5, spin: 2, speed: 1, durability: 4, forgiveness: 5 },
-    intermediate: { control: 4, spin: 3, speed: 3, durability: 3, forgiveness: 4 },
-    advanced: { control: 3, spin: 4, speed: 4, durability: 2, forgiveness: 3 },
-    pro: { control: 2, spin: 5, speed: 5, durability: 1, forgiveness: 2 }
+    beginner:     { control: 6, spin: 2, speed: 1, durability: 4, forgiveness: 6, consistency: 5 },
+    intermediate: { control: 5, spin: 3, speed: 3, durability: 3, forgiveness: 4, consistency: 4 },
+    advanced:     { control: 3, spin: 5, speed: 4, durability: 2, forgiveness: 3, consistency: 3 },
+    pro:          { control: 2, spin: 6, speed: 6, durability: 1, forgiveness: 2, consistency: 2 }
   },
+  /* Weights by priority */
   priorityWeights: {
-    control: { control: 6, spin: 2, speed: 1, durability: 3, forgiveness: 4 },
-    speed: { control: 1, spin: 2, speed: 6, durability: 2, forgiveness: 1 },
-    spin: { control: 2, spin: 6, speed: 2, durability: 2, forgiveness: 2 },
-    balance: { control: 3, spin: 3, speed: 3, durability: 3, forgiveness: 3 },
-    durability: { control: 3, spin: 2, speed: 2, durability: 6, forgiveness: 3 }
+    control:    { control: 7, spin: 2, speed: 1, durability: 3, forgiveness: 5, consistency: 5 },
+    speed:      { control: 1, spin: 2, speed: 7, durability: 2, forgiveness: 1, consistency: 2 },
+    spin:       { control: 2, spin: 7, speed: 2, durability: 2, forgiveness: 2, consistency: 2 },
+    balance:    { control: 4, spin: 3, speed: 3, durability: 3, forgiveness: 3, consistency: 3 },
+    durability: { control: 3, spin: 2, speed: 2, durability: 7, forgiveness: 3, consistency: 3 }
   },
-  budgetRange: { low:[0,100], mid:[100,200], high:[200,350], premium:[350,9999] },
-  getForgiveness(p) { return p.cat === "blade" ? p.control : (p.control + 100 - p.speed) / 2; },
-  scoreProduct(p, input, weights) {
-    let score = 0, max = 0;
-    ["control","spin","speed"].forEach(k => {
-      const w = weights[k] || 0;
+  /* Budget windows */
+  budgetRange: { low: [0, 100], mid: [100, 200], high: [200, 350], premium: [350, 9999] },
+
+  /* Rubber hardness preference by level */
+  hardnessPref: {
+    beginner: ["Soft", "Medium"],
+    intermediate: ["Medium", "Medium-Hard"],
+    advanced: ["Medium-Hard", "Hard"],
+    pro: ["Hard", "Medium-Hard"]
+  },
+
+  /* Forgiveness score */
+  forgiveness: function(p){
+    if (p.cat === "blade") return p.control;
+    return (p.control + (100 - p.speed)) / 2;
+  },
+
+  /* Consistency score (approximated: control + moderate speed) */
+  consistency: function(p){
+    return (p.control * 2 + (100 - Math.abs(p.speed - 85))) / 3;
+  },
+
+  /* Score a product against the player profile */
+  scoreProduct: function(p, input, weights){
+    var score = 0, max = 0;
+
+    /* 1) Core dimensions */
+    ["control","spin","speed"].forEach(function(k){
+      var w = weights[k] || 0;
       score += (p[k] || 0) * w;
       max += 100 * w;
     });
-    const fw = weights.forgiveness || 0;
-    if (fw) { score += this.getForgiveness(p) * fw; max += 100 * fw; }
-    const dw = weights.durability || 0;
+
+    /* 2) Forgiveness */
+    var fw = weights.forgiveness || 0;
+    if (fw) { score += this.forgiveness(p) * fw; max += 100 * fw; }
+
+    /* 3) Consistency */
+    var cw = weights.consistency || 0;
+    if (cw) { score += this.consistency(p) * cw; max += 100 * cw; }
+
+    /* 4) Durability (value per dollar) */
+    var dw = weights.durability || 0;
     if (dw) {
-      const value = (p.control + p.spin) / Math.max(1, p.priceUSD / 10);
+      var value = (p.control + p.spin) / Math.max(1, p.priceUSD / 10);
       score += Math.min(value, 40) * dw;
       max += 40 * dw;
     }
-    if (p.level && p.level.includes(input.level)) { score += 50; max += 50; }
-    if (p.ideal && p.ideal.includes(input.style)) { score += 60; max += 60; }
-    const range = this.budgetRange[input.budget];
-    if (p.priceUSD >= range[0] && p.priceUSD <= range[1]) { score += 70; max += 70; }
-    else if (p.priceUSD < range[0]) { score += 25; max += 70; }
+
+    /* 5) Level match */
+    if (p.level && p.level.indexOf(input.level) !== -1) { score += 55; max += 55; }
+    else { max += 55; }
+
+    /* 6) Style match */
+    if (p.ideal && p.ideal.indexOf(input.style) !== -1) { score += 65; max += 65; }
+    else { max += 65; }
+
+    /* 7) Grip compatibility (blades only) */
+    if (p.cat === "blade" && p.grip) {
+      var gripOk = p.grip.indexOf(input.grip.toLowerCase()) !== -1;
+      if (gripOk) { score += 60; max += 60; }
+      else { max += 60; }
+    }
+
+    /* 8) Budget window */
+    var range = this.budgetRange[input.budget];
+    if (p.priceUSD >= range[0] && p.priceUSD <= range[1]) { score += 80; max += 80; }
+    else if (p.priceUSD < range[0]) { score += 30; max += 80; }
+    else { max += 80; }
+
+    /* 9) Rubber hardness preference */
+    if (p.cat === "rubber" && p.hardness) {
+      var pref = this.hardnessPref[input.level] || [];
+      if (pref.indexOf(p.hardness) !== -1) { score += 50; max += 50; }
+      else { max += 50; }
+    }
+
     return Math.round((score / Math.max(1, max)) * 100);
   },
-  compatibility(blade, rubber, input) {
-    let compat = 80;
-    if (blade.speed > 90 && rubber.speed > 88) compat += (input.level === "beginner" || input.level === "intermediate") ? -25 : 10;
-    if (blade.control > 90 && rubber.control > 90) compat += input.level === "beginner" ? 15 : 5;
-    if (input.style === "looper" && rubber.spin > 90) compat += 12;
-    if (input.style === "defensive" && rubber.control > 90) compat += 15;
+
+  /* Compatibility between blade and rubber */
+  compatibility: function(blade, rubber, input){
+    var compat = 80;
+    /* Fast blade + fast rubber */
+    if (blade.speed > 90 && rubber.speed > 88) {
+      compat += (input.level === "beginner" || input.level === "intermediate") ? -25 : 10;
+    }
+    /* Control-focused pairing */
+    if (blade.control > 90 && rubber.control > 90) {
+      compat += input.level === "beginner" ? 18 : 8;
+    }
+    /* Looper with spin rubber */
+    if (input.style === "looper" && rubber.spin > 90) compat += 14;
+    /* Defensive with control rubber */
+    if (input.style === "defensive" && rubber.control > 90) compat += 16;
+    /* Hard rubber on slow blade = bad */
+    if (rubber.hardness === "Hard" && blade.speed < 82) compat -= 10;
+    /* Soft rubber on very fast blade = bad for beginners */
+    if (rubber.hardness === "Soft" && blade.speed > 92 && input.level === "beginner") compat -= 8;
     return Math.max(20, Math.min(100, compat));
   },
-  warnings(blade, fh, bh, input) {
-    const warns = [];
-    const totalSpeed = (blade.speed + fh.speed + bh.speed) / 3;
-    if (input.level === "beginner" && totalSpeed > 88) warns.push("This setup is quite fast for a beginner. Consider a slower blade or softer rubbers to develop control first.");
-    if (input.level === "intermediate" && totalSpeed > 92) warns.push("This is an advanced setup. Expect a learning curve while adapting to the speed.");
-    if (input.style === "defensive" && blade.speed > 85) warns.push("Defensive players typically prefer slower, more controlled blades for chopping.");
-    if (fh.hardness === "Hard" && input.level === "beginner") warns.push("Hard rubbers can be demanding for beginners. Softer alternatives will help build fundamentals.");
+
+  /* Warnings for problematic setups */
+  warnings: function(blade, fh, bh, input){
+    var warns = [];
+    var totalSpeed = (blade.speed + fh.speed + bh.speed) / 3;
+    var totalControl = (blade.control + fh.control + bh.control) / 3;
+    if (input.level === "beginner" && totalSpeed > 88) {
+      warns.push("This setup is quite fast for a beginner. Consider a slower blade or softer rubbers to develop control first.");
+    }
+    if (input.level === "intermediate" && totalSpeed > 92) {
+      warns.push("This is an advanced setup. Expect a learning curve while adapting to the speed.");
+    }
+    if (input.level === "beginner" && totalControl < 82) {
+      warns.push("Low control combination. Beginners benefit from higher control equipment to build consistency.");
+    }
+    if (input.style === "defensive" && blade.speed > 85) {
+      warns.push("Defensive players typically prefer slower, more controlled blades for chopping.");
+    }
+    if (fh.hardness === "Hard" && input.level === "beginner") {
+      warns.push("Hard rubbers can be demanding for beginners. Softer alternatives will help build fundamentals.");
+    }
+    if (input.grip === "Penhold" && blade.grip && blade.grip.indexOf("penhold") === -1) {
+      warns.push("This blade is not typically recommended for penhold. Consider penhold-friendly alternatives.");
+    }
     return warns;
   },
-  recommend(input) {
-    const w = Object.assign({}, this.levelWeights[input.level]);
-    const pw = this.priorityWeights[input.priority];
-    Object.keys(pw).forEach(k => w[k] = (w[k] || 0) + pw[k]);
-    const scoredBlades = PRODUCTS.filter(p => p.cat === "blade").map(p => Object.assign({}, p, { match: this.scoreProduct(p, input, w) })).sort((a, b) => b.match - a.match);
-    const scoredRubbers = PRODUCTS.filter(p => p.cat === "rubber").map(p => Object.assign({}, p, { match: this.scoreProduct(p, input, w) })).sort((a, b) => b.match - a.match);
-    const blade = scoredBlades[0];
-    const fh = scoredRubbers.find(r => r.ideal.includes(input.style)) || scoredRubbers[0];
-    const bh = scoredRubbers.find(r => r.id !== fh.id && r.control >= 85) || scoredRubbers.find(r => r.id !== fh.id);
-    const compatFH = this.compatibility(blade, fh, input);
-    const compatBH = this.compatibility(blade, bh, input);
-    const overall = Math.round((blade.match + fh.match + bh.match) / 3);
-    const confidence = Math.min(99, overall + (input.level !== "beginner" ? 5 : -3));
-    const warns = this.warnings(blade, fh, bh, input);
-    const reason = this.buildReason(blade, fh, bh, input, overall);
-    const alts = { blades: scoredBlades.slice(1, 5), rubbers: scoredRubbers.slice(1, 6) };
-    const total = blade.priceUSD + fh.priceUSD + bh.priceUSD;
-    return { blade, forehand: fh, backhand: bh, compatFH, compatBH, overall, confidence, warnings: warns, reason, alternatives: alts, totalUSD: total };
+
+  /* Main recommendation function */
+  recommend: function(input){
+    var w = Object.assign({}, this.levelWeights[input.level]);
+    var pw = this.priorityWeights[input.priority];
+    Object.keys(pw).forEach(function(k){ w[k] = (w[k] || 0) + pw[k]; });
+
+    var scoredBlades = PRODUCTS.filter(function(p){ return p.cat === "blade"; })
+      .map(function(p){ var c = Object.assign({}, p); c.match = AIEngine.scoreProduct(p, input, w); return c; })
+      .sort(function(a, b){ return b.match - a.match; });
+
+    var scoredRubbers = PRODUCTS.filter(function(p){ return p.cat === "rubber"; })
+      .map(function(p){ var c = Object.assign({}, p); c.match = AIEngine.scoreProduct(p, input, w); return c; })
+      .sort(function(a, b){ return b.match - a.match; });
+
+    var blade = scoredBlades[0];
+    /* Pick FH rubber: prefer style match */
+    var fh = scoredRubbers.find(function(r){ return r.ideal.indexOf(input.style) !== -1; }) || scoredRubbers[0];
+    /* Pick BH rubber: different from FH, prefer control */
+    var bh = scoredRubbers.find(function(r){ return r.id !== fh.id && r.control >= 85; }) || scoredRubbers.find(function(r){ return r.id !== fh.id; });
+
+    var compatFH = this.compatibility(blade, fh, input);
+    var compatBH = this.compatibility(blade, bh, input);
+    var overall = Math.round((blade.match + fh.match + bh.match) / 3);
+    var confidence = Math.min(99, overall + (input.level !== "beginner" ? 5 : -3));
+    var warns = this.warnings(blade, fh, bh, input);
+    var reason = this.buildReason(blade, fh, bh, input, overall);
+    var alts = { blades: scoredBlades.slice(1, 6), rubbers: scoredRubbers.slice(1, 7) };
+    var total = blade.priceUSD + fh.priceUSD + bh.priceUSD;
+
+    return { blade: blade, forehand: fh, backhand: bh, compatFH: compatFH, compatBH: compatBH, overall: overall, confidence: confidence, warnings: warns, reason: reason, alternatives: alts, totalUSD: total };
   },
-  buildReason(blade, fh, bh, input, overall) {
-    const styleNames = { offensive: "an offensive close-to-table attacker", looper: "a two-wing looper", allround: "an all-round player", defensive: "a defensive/chopper player", counter: "a counter-attacker" };
-    const levelNames = { beginner: "beginner", intermediate: "intermediate", advanced: "advanced", pro: "competitive" };
-    const priorityNames = { control: "control and consistency", speed: "speed and power", spin: "spin generation", balance: "balanced performance", durability: "durability and value" };
-    return "You are " + styleNames[input.style] + " at " + levelNames[input.level] + " level, prioritizing " + priorityNames[input.priority] + ". After analyzing 50+ products across speed, control, spin, forgiveness and price, this setup scored " + overall + "% compatibility. The " + blade.brand + " " + blade.name + " (" + blade.match + "% match) provides an ideal foundation, paired with " + fh.brand + " " + fh.name + " on forehand and " + bh.brand + " " + bh.name + " on backhand.";
+
+  buildReason: function(blade, fh, bh, input, overall){
+    var styleNames = { offensive: "an offensive close-to-table attacker", looper: "a two-wing looper", allround: "an all-round player", defensive: "a defensive/chopper player", counter: "a counter-attacker" };
+    var levelNames = { beginner: "beginner", intermediate: "intermediate", advanced: "advanced", pro: "competitive" };
+    var priorityNames = { control: "control and consistency", speed: "speed and power", spin: "spin generation", balance: "balanced performance", durability: "durability and value" };
+    return "As " + styleNames[input.style] + " at " + levelNames[input.level] + " level, prioritizing " + priorityNames[input.priority] + ", this combination scored " + overall + "% compatibility after analyzing 50+ products across speed, control, spin, forgiveness, consistency, hardness, budget, and grip. The " + blade.brand + " " + blade.name + " (" + blade.match + "% match) provides the ideal foundation. Paired with " + fh.brand + " " + fh.name + " (" + fh.match + "%) on forehand for " + (input.priority === "spin" ? "maximum spin" : input.priority === "speed" ? "maximum power" : "optimal balance") + ", and " + bh.brand + " " + bh.name + " (" + bh.match + "%) on backhand for stability and control.";
   },
-  formatPrice(p) { return "$" + p.priceUSD; }
+
+  formatPrice: function(p){ return "$" + p.priceUSD; }
 };
 
 /* ============================================================
    TOAST & MODAL
    ============================================================ */
-let toastTimer = null;
-function toast(msg, type) {
-  const t = $("toast");
+var toastTimer = null;
+function toast(msg, type){
+  var t = $("toast");
   if (!t) return;
   t.textContent = msg;
   t.className = "toast show" + (type ? " " + type : "");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
 }
-function openModal(title, html) {
-  $("modalTitle").textContent = title;
-  $("modalBody").innerHTML = html;
-  $("modalOverlay").classList.add("open");
+function openModal(title, html){
+  var t = $("modalTitle"), b = $("modalBody"), o = $("modalOverlay");
+  if (!t || !b || !o) return;
+  t.textContent = title; b.innerHTML = html; o.classList.add("open");
 }
-function closeModal() { $("modalOverlay").classList.remove("open"); }
+function closeModal(){
+  var o = $("modalOverlay");
+  if (o) o.classList.remove("open");
+}
 
 /* ============================================================
-   NAVIGATION & THEME
+   NAVIGATION
    ============================================================ */
-function showPage(id) {
-  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
-  document.querySelectorAll(".nav[data-page]").forEach(n => n.classList.toggle("active", n.dataset.page === id));
-  const nav = document.querySelector('.nav[data-page="' + id + '"]');
-  $("crumb").textContent = nav ? nav.textContent.replace(/[^\w\s&]/g, "").replace(/\s+/g, " ").trim() : id;
-  $("sidebar").classList.remove("open");
+function showPage(id){
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.toggle("active", p.id === id); });
+  document.querySelectorAll(".nav[data-page]").forEach(function(n){ n.classList.toggle("active", n.dataset.page === id); });
+  var nav = document.querySelector('.nav[data-page="' + id + '"]');
+  var crumb = $("crumb");
+  if (crumb && nav) crumb.textContent = nav.textContent.replace(/[^\w\s&]/g, "").replace(/\s+/g, " ").trim();
+  var sidebar = $("sidebar");
+  if (sidebar) sidebar.classList.remove("open");
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (id === "analytics") renderAnalytics();
   if (id === "achievements") renderAchievements();
@@ -1287,241 +1149,262 @@ function showPage(id) {
   if (id === "shop") renderShopState();
 }
 
-function toggleTheme() {
+function toggleTheme(){
   document.body.classList.toggle("light");
-  const isLight = document.body.classList.contains("light");
-  localStorage.setItem("dsTheme", isLight ? "light" : "dark");
+  var isLight = document.body.classList.contains("light");
+  try { localStorage.setItem("dsTheme", isLight ? "light" : "dark"); } catch(e){}
   Store.set("settings", Object.assign({}, Store.get("settings"), { theme: isLight ? "light" : "dark" }));
 }
 
 /* ============================================================
    HELPERS
    ============================================================ */
-function fmtDate(d) { return new Date(d).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" }); }
-function weekCount() {
-  const now = new Date(), start = new Date(now);
+function fmtDate(d){ return new Date(d).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" }); }
+function weekCount(){
+  var now = new Date(), start = new Date(now);
   start.setDate(now.getDate() - 6); start.setHours(0, 0, 0, 0);
-  return Store.get("trainings").filter(t => new Date(t.date) >= start).length;
+  return Store.get("trainings").filter(function(t){ return new Date(t.date) >= start; }).length;
 }
-function streakDays() {
-  const days = new Set(Store.get("trainings").map(t => new Date(t.date).toDateString()));
-  let streak = 0, d = new Date();
-  while (days.has(d.toDateString())) { streak++; d.setDate(d.getDate() - 1); }
+function streakDays(){
+  var days = {};
+  Store.get("trainings").forEach(function(t){ days[new Date(t.date).toDateString()] = true; });
+  var streak = 0, d = new Date();
+  while (days[d.toDateString()]) { streak++; d.setDate(d.getDate() - 1); }
   return streak;
 }
-function matchStats() {
-  const m = Store.get("matches");
-  const wins = m.filter(x => x.result === "WIN").length;
+function matchStats(){
+  var m = Store.get("matches");
+  var wins = m.filter(function(x){ return x.result === "WIN"; }).length;
   return { total: m.length, wins: wins, losses: m.length - wins, rate: m.length ? Math.round(wins / m.length * 100) : null };
 }
-function totalMinutes() { return Store.get("trainings").reduce((s, t) => s + Number(t.duration || 0), 0); }
+function totalMinutes(){
+  return Store.get("trainings").reduce(function(s, t){ return s + Number(t.duration || 0); }, 0);
+}
 
 /* ============================================================
-   RENDER
+   RENDERERS
    ============================================================ */
-function renderDashboard() {
-  const p = Store.get("profile");
-  $("welcomeName").textContent = p.name || "Athlete";
-  $("miniName").textContent = p.name || "Athlete";
-  $("avatarMini").textContent = (p.name || "A").charAt(0).toUpperCase();
-  $("statHours").textContent = (totalMinutes() / 60).toFixed(1) + "h";
-  $("statSessions").textContent = Store.get("trainings").length;
-  $("statMatches").textContent = Store.get("matches").length;
-  const ms = matchStats();
-  $("statWin").textContent = ms.rate === null ? "—" : ms.rate + "%";
-  const wc = weekCount();
-  $("weeklyLabel").textContent = wc + " / 5 sessions";
-  const pct = Math.min(100, Math.round(wc / 5 * 100));
-  $("weeklyPercent").textContent = pct + "%";
-  $("weeklyBar").style.width = pct + "%";
+function renderDashboard(){
+  var p = Store.get("profile");
+  var el;
+  if ((el = $("welcomeName"))) el.textContent = p.name || "Athlete";
+  if ((el = $("miniName"))) el.textContent = p.name || "Athlete";
+  if ((el = $("avatarMini"))) el.textContent = (p.name || "A").charAt(0).toUpperCase();
+  if ((el = $("statHours"))) el.textContent = (totalMinutes() / 60).toFixed(1) + "h";
+  if ((el = $("statSessions"))) el.textContent = Store.get("trainings").length;
+  if ((el = $("statMatches"))) el.textContent = Store.get("matches").length;
+  var ms = matchStats();
+  if ((el = $("statWin"))) el.textContent = ms.rate === null ? "—" : ms.rate + "%";
+  var wc = weekCount();
+  if ((el = $("weeklyLabel"))) el.textContent = wc + " / 5 sessions";
+  var pct = Math.min(100, Math.round(wc / 5 * 100));
+  if ((el = $("weeklyPercent"))) el.textContent = pct + "%";
+  if ((el = $("weeklyBar"))) el.style.width = pct + "%";
   renderActivity();
   renderWeekChart("weekChart");
 }
 
-function renderActivity() {
-  const items = [].concat(
-    Store.get("trainings").map(x => ({ date: x.date, title: x.type, sub: x.duration + " min · Training", icon: "◷" })),
-    Store.get("matches").map(x => ({ date: x.date, title: "Match vs " + x.opponent, sub: x.score + " · " + x.result, icon: "⚑" })),
-    Store.get("notes").map(x => ({ date: x.date, title: "Note: " + x.title, sub: "Personal journal", icon: "▤" }))
-  ).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
-  $("recentActivity").innerHTML = items.length ? items.map(x =>
-    '<div class="activity"><div class="activity-icon">' + x.icon + '</div><div class="activity-info"><b>' + esc(x.title) + '</b><small>' + esc(x.sub) + '</small></div><span class="activity-time">' + fmtDate(x.date) + '</span></div>'
-  ).join("") : '<div class="empty">No activity recorded yet.</div>';
-}
-
-function renderWeekChart(target) {
-  const el = $(target);
+function renderActivity(){
+  var items = [];
+  Store.get("trainings").forEach(function(x){ items.push({ date: x.date, title: x.type, sub: x.duration + " min · Training", icon: "◷" }); });
+  Store.get("matches").forEach(function(x){ items.push({ date: x.date, title: "Match vs " + x.opponent, sub: x.score + " · " + x.result, icon: "⚑" }); });
+  Store.get("notes").forEach(function(x){ items.push({ date: x.date, title: "Note: " + x.title, sub: "Personal journal", icon: "▤" }); });
+  items.sort(function(a, b){ return new Date(b.date) - new Date(a.date); });
+  items = items.slice(0, 5);
+  var el = $("recentActivity");
   if (!el) return;
-  const days = [];
-  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
-  const counts = days.map(d => Store.get("trainings").filter(t => new Date(t.date).toDateString() === d.toDateString()).length);
-  const max = Math.max(1, Math.max.apply(null, counts));
-  el.innerHTML = counts.map((n, i) =>
-    '<div class="bar ' + (i === 6 ? "active" : "") + '" style="height:' + Math.max(5, n / max * 100) + '%"><span>' + n + '</span><small>' + days[i].toLocaleDateString("en", { weekday: "short" }) + '</small></div>'
-  ).join("");
+  el.innerHTML = items.length ? items.map(function(x){
+    return '<div class="activity"><div class="activity-icon">' + x.icon + '</div><div class="activity-info"><b>' + esc(x.title) + '</b><small>' + esc(x.sub) + '</small></div><span class="activity-time">' + fmtDate(x.date) + '</span></div>';
+  }).join("") : '<div class="empty">No activity recorded yet.</div>';
 }
 
-function renderTraining() {
-  const rows = Store.get("trainings").slice().sort((a, b) => new Date(b.date) - new Date(a.date));
-  $("trainingRows").innerHTML = rows.length ? rows.map(t =>
-    '<tr><td>' + fmtDate(t.date) + '</td><td>' + esc(t.type) + '</td><td>' + t.duration + ' min</td><td><span class="pill ' + (t.intensity >= 8 ? "warn" : t.intensity <= 3 ? "blue" : "") + '">' + t.intensity + '/10</span></td><td>' + esc(t.notes || "—") + '</td><td><button class="btn danger sm" onclick="deleteRecord(\'trainings\',\'' + t.id + '\')">×</button></td></tr>'
-  ).join("") : '<tr><td colspan="6" class="empty">No training sessions recorded.</td></tr>';
+function renderWeekChart(target){
+  var el = $(target);
+  if (!el) return;
+  var days = [];
+  for (var i = 6; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+  var counts = days.map(function(d){ return Store.get("trainings").filter(function(t){ return new Date(t.date).toDateString() === d.toDateString(); }).length; });
+  var max = Math.max.apply(null, [1].concat(counts));
+  el.innerHTML = counts.map(function(n, i){
+    return '<div class="bar ' + (i === 6 ? "active" : "") + '" style="height:' + Math.max(5, n / max * 100) + '%"><span>' + n + '</span><small>' + days[i].toLocaleDateString("en", { weekday: "short" }) + '</small></div>';
+  }).join("");
 }
 
-function renderMatches() {
-  const rows = Store.get("matches").slice().sort((a, b) => new Date(b.date) - new Date(a.date));
-  $("matchRows").innerHTML = rows.length ? rows.map(m =>
-    '<tr><td>' + fmtDate(m.date) + '</td><td>' + esc(m.opponent) + '</td><td>' + m.score + '</td><td>' + esc(m.format) + '</td><td><span class="pill ' + (m.result === "LOSS" ? "warn" : "") + '">' + m.result + '</span></td><td><button class="btn danger sm" onclick="deleteRecord(\'matches\',\'' + m.id + '\')">×</button></td></tr>'
-  ).join("") : '<tr><td colspan="6" class="empty">No match records yet.</td></tr>';
-  const ms = matchStats();
-  $("winsNum").textContent = ms.wins;
-  $("lossNum").textContent = ms.losses;
-  $("winBar").style.width = (ms.rate || 0) + "%";
+function renderTraining(){
+  var el = $("trainingRows");
+  if (!el) return;
+  var rows = Store.get("trainings").slice().sort(function(a, b){ return new Date(b.date) - new Date(a.date); });
+  el.innerHTML = rows.length ? rows.map(function(t){
+    return '<tr><td>' + fmtDate(t.date) + '</td><td>' + esc(t.type) + '</td><td>' + t.duration + ' min</td><td><span class="pill ' + (t.intensity >= 8 ? "warn" : t.intensity <= 3 ? "blue" : "") + '">' + t.intensity + '/10</span></td><td>' + esc(t.notes || "—") + '</td><td><button class="btn danger sm" onclick="DS.deleteRecord(\'trainings\',\'' + t.id + '\')">×</button></td></tr>';
+  }).join("") : '<tr><td colspan="6" class="empty">No training sessions recorded.</td></tr>';
 }
 
-function renderGear() {
-  const list = Store.get("gear");
-  $("gearList").innerHTML = list.length ? list.map(g =>
-    '<div class="activity" style="padding:8px 0;border-bottom:1px solid var(--border)"><div class="activity-icon">◈</div><div class="activity-info"><b>' + esc(g.name) + '</b><small>' + esc(g.category) + ' · ' + esc(g.model || "No model") + '</small></div><button class="btn danger sm" onclick="deleteRecord(\'gear\',\'' + g.id + '\')">×</button></div>'
-  ).join("") : '<p style="color:var(--muted);font-size:11px">Inventory empty.</p>';
+function renderMatches(){
+  var el = $("matchRows");
+  if (!el) return;
+  var rows = Store.get("matches").slice().sort(function(a, b){ return new Date(b.date) - new Date(a.date); });
+  el.innerHTML = rows.length ? rows.map(function(m){
+    return '<tr><td>' + fmtDate(m.date) + '</td><td>' + esc(m.opponent) + '</td><td>' + m.score + '</td><td>' + esc(m.format) + '</td><td><span class="pill ' + (m.result === "LOSS" ? "warn" : "") + '">' + m.result + '</span></td><td><button class="btn danger sm" onclick="DS.deleteRecord(\'matches\',\'' + m.id + '\')">×</button></td></tr>';
+  }).join("") : '<tr><td colspan="6" class="empty">No match records yet.</td></tr>';
+  var ms = matchStats();
+  var w = $("winsNum"), l = $("lossNum"), bar = $("winBar");
+  if (w) w.textContent = ms.wins;
+  if (l) l.textContent = ms.losses;
+  if (bar) bar.style.width = (ms.rate || 0) + "%";
 }
 
-function renderCatalog() {
-  const search = (($("catalogSearch") && $("catalogSearch").value) || "").toLowerCase();
-  const filter = ($("catalogFilter") && $("catalogFilter").value) || "all";
-  const items = PRODUCTS.filter(p =>
-    (filter === "all" || p.cat === filter) &&
-    (p.name.toLowerCase().indexOf(search) !== -1 || p.brand.toLowerCase().indexOf(search) !== -1)
-  );
-  $("catalogCount").textContent = items.length + " items";
-  $("catalogList").innerHTML = items.map(p =>
-    '<div class="product-card" onclick="openProduct(\'' + p.id + '\')"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="pill ' + (p.cat === "blade" ? "" : "blue") + '">' + p.cat.toUpperCase() + '</span><small style="color:var(--muted);font-size:10px;font-weight:600">' + p.brand + '</small></div><b style="font-size:13px;display:block;line-height:1.4">' + esc(p.name) + '</b><div class="product-stats"><span>SPD ' + p.speed + '</span><span>CTL ' + p.control + '</span><span>SPN ' + p.spin + '</span></div><div class="product-price">' + AIEngine.formatPrice(p) + '</div></div>'
-  ).join("") || '<div class="empty">No products found.</div>';
+function renderGear(){
+  var el = $("gearList");
+  if (!el) return;
+  var list = Store.get("gear");
+  el.innerHTML = list.length ? list.map(function(g){
+    return '<div class="activity" style="padding:8px 0;border-bottom:1px solid var(--border)"><div class="activity-icon">◈</div><div class="activity-info"><b>' + esc(g.name) + '</b><small>' + esc(g.category) + ' · ' + esc(g.model || "No model") + '</small></div><button class="btn danger sm" onclick="DS.deleteRecord(\'gear\',\'' + g.id + '\')">×</button></div>';
+  }).join("") : '<p style="color:var(--muted);font-size:11px">Inventory empty.</p>';
 }
 
-function openProduct(id) {
-  const p = PRODUCTS.find(x => x.id === id);
+function renderCatalog(){
+  var list = $("catalogList");
+  if (!list) return;
+  var search = ($("catalogSearch") && $("catalogSearch").value || "").toLowerCase();
+  var filter = $("catalogFilter") && $("catalogFilter").value || "all";
+  var items = PRODUCTS.filter(function(p){
+    return (filter === "all" || p.cat === filter) &&
+      (p.name.toLowerCase().indexOf(search) !== -1 || p.brand.toLowerCase().indexOf(search) !== -1);
+  });
+  if ($("catalogCount")) $("catalogCount").textContent = items.length + " items";
+  list.innerHTML = items.map(function(p){
+    return '<div class="product-card" onclick="DS.openProduct(\'' + p.id + '\')"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="pill ' + (p.cat === "blade" ? "" : "blue") + '">' + p.cat.toUpperCase() + '</span><small style="color:var(--muted);font-size:10px;font-weight:600">' + p.brand + '</small></div><b style="font-size:13px;display:block;line-height:1.4">' + esc(p.name) + '</b><div class="product-stats"><span>SPD ' + p.speed + '</span><span>CTL ' + p.control + '</span><span>SPN ' + p.spin + '</span></div><div class="product-price">' + AIEngine.formatPrice(p) + '</div></div>';
+  }).join("") || '<div class="empty">No products found.</div>';
+}
+
+function openProduct(id){
+  var p = PRODUCTS.find(function(x){ return x.id === id; });
   if (!p) return;
-  openModal(p.name,
-    '<div style="font-size:12.5px;line-height:2;color:var(--text-2)">' +
+  var html = '<div style="font-size:12.5px;line-height:2;color:var(--text-2)">' +
     '<div><b style="color:var(--text)">Brand:</b> ' + p.brand + '</div>' +
     '<div><b style="color:var(--text)">Category:</b> ' + p.cat + '</div>' +
-    '<div><b style="color:var(--text)">Speed:</b> ' + p.speed + ' / Control: ' + p.control + ' / Spin: ' + p.spin + '</div>' +
-    (p.stiffness ? '<div><b style="color:var(--text)">Stiffness:</b> ' + p.stiffness + '</div>' : "") +
-    (p.hardness ? '<div><b style="color:var(--text)">Hardness:</b> ' + p.hardness + '</div>' : "") +
-    (p.weight ? '<div><b style="color:var(--text)">Weight:</b> ' + p.weight + '</div>' : "") +
-    (p.thickness ? '<div><b style="color:var(--text)">Thickness:</b> ' + p.thickness + '</div>' : "") +
-    '<div style="margin-top:12px;color:var(--accent);font-size:20px;font-weight:800;font-family:var(--font-mono)">' + AIEngine.formatPrice(p) + '</div>' +
+    '<div><b style="color:var(--text)">Speed:</b> ' + p.speed + ' / Control: ' + p.control + ' / Spin: ' + p.spin + '</div>';
+  if (p.stiffness) html += '<div><b style="color:var(--text)">Stiffness:</b> ' + p.stiffness + '</div>';
+  if (p.hardness) html += '<div><b style="color:var(--text)">Hardness:</b> ' + p.hardness + '</div>';
+  if (p.weight) html += '<div><b style="color:var(--text)">Weight:</b> ' + p.weight + '</div>';
+  if (p.thickness) html += '<div><b style="color:var(--text)">Thickness:</b> ' + p.thickness + '</div>';
+  html += '<div style="margin-top:12px;color:var(--accent);font-size:20px;font-weight:800;font-family:var(--font-mono)">' + AIEngine.formatPrice(p) + '</div>' +
     '<p style="color:var(--muted);margin-top:12px;line-height:1.8">' + esc(p.notes) + '</p>' +
-    '<div style="margin-top:12px;font-size:11px;color:var(--muted)"><b style="color:var(--text)">Ideal for:</b> ' + p.ideal.join(", ") + '<br><b style="color:var(--text)">Level:</b> ' + p.level.join(", ") + '</div>' +
-    '</div>'
-  );
+    '<div style="margin-top:12px;font-size:11px;color:var(--muted)"><b style="color:var(--text)">Ideal for:</b> ' + p.ideal.join(", ") + '<br><b style="color:var(--text)">Level:</b> ' + p.level.join(", ") + '</div></div>';
+  openModal(p.name, html);
 }
 
-function renderTactics() {
-  $("tacticList").innerHTML = Store.get("tactics").map(t =>
-    '<div class="activity" style="padding:8px 0"><div class="activity-info"><b>' + esc(t.scenario) + '</b><small>' + esc(t.notes) + '</small></div><button class="btn danger sm" onclick="deleteRecord(\'tactics\',\'' + t.id + '\')">×</button></div>'
-  ).join("");
+function renderTactics(){
+  var el = $("tacticList");
+  if (!el) return;
+  el.innerHTML = Store.get("tactics").map(function(t){
+    return '<div class="activity" style="padding:8px 0"><div class="activity-info"><b>' + esc(t.scenario) + '</b><small>' + esc(t.notes) + '</small></div><button class="btn danger sm" onclick="DS.deleteRecord(\'tactics\',\'' + t.id + '\')">×</button></div>';
+  }).join("");
 }
 
-function renderServes() {
-  $("serveList").innerHTML = Store.get("serves").map(s =>
-    '<div class="activity" style="padding:7px 0"><div class="activity-info"><b>' + esc(s.spin) + ' · ' + esc(s.place) + '</b><small>' + esc(s.goal) + '</small></div><button class="btn danger sm" onclick="deleteRecord(\'serves\',\'' + s.id + '\')">×</button></div>'
-  ).join("");
+function renderServes(){
+  var el = $("serveList");
+  if (!el) return;
+  el.innerHTML = Store.get("serves").map(function(s){
+    return '<div class="activity" style="padding:7px 0"><div class="activity-info"><b>' + esc(s.spin) + ' · ' + esc(s.place) + '</b><small>' + esc(s.goal) + '</small></div><button class="btn danger sm" onclick="DS.deleteRecord(\'serves\',\'' + s.id + '\')">×</button></div>';
+  }).join("");
 }
 
-function renderSaved() {
-  const saved = Store.get("saved");
-  $("savedLessons").innerHTML = saved.length ? saved.map((s, i) =>
-    '<div class="activity" style="padding:9px 0"><div class="activity-icon">★</div><div class="activity-info"><b>' + esc(s) + '</b><small>Saved learning path</small></div><button class="btn danger sm" onclick="removeSaved(' + i + ')">×</button></div>'
-  ).join("") : "No saved paths yet.";
+function renderSaved(){
+  var el = $("savedLessons");
+  if (!el) return;
+  var saved = Store.get("saved");
+  el.innerHTML = saved.length ? saved.map(function(s, i){
+    return '<div class="activity" style="padding:9px 0"><div class="activity-icon">★</div><div class="activity-info"><b>' + esc(s) + '</b><small>Saved learning path</small></div><button class="btn danger sm" onclick="DS.removeSaved(' + i + ')">×</button></div>';
+  }).join("") : "No saved paths yet.";
   if ($("savedCount")) $("savedCount").textContent = saved.length;
 }
 
-function renderNotes() {
-  $("notesList").innerHTML = Store.get("notes").length ? Store.get("notes").slice().reverse().map(n =>
-    '<div class="card" style="padding:12px;margin-top:8px;background:var(--surface-3)"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:12.5px">' + esc(n.title) + '</b><button class="btn danger sm" onclick="deleteRecord(\'notes\',\'' + n.id + '\')">×</button></div><p style="color:var(--muted);font-size:11.5px;white-space:pre-wrap;margin:6px 0 0;line-height:1.7">' + esc(n.body) + '</p></div>'
-  ).join("") : '<p style="color:var(--muted);font-size:11px">No notes yet.</p>';
+function renderNotes(){
+  var el = $("notesList");
+  if (!el) return;
+  var notes = Store.get("notes");
+  el.innerHTML = notes.length ? notes.slice().reverse().map(function(n){
+    return '<div class="card" style="padding:12px;margin-top:8px;background:var(--surface-3)"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:12.5px">' + esc(n.title) + '</b><button class="btn danger sm" onclick="DS.deleteRecord(\'notes\',\'' + n.id + '\')">×</button></div><p style="color:var(--muted);font-size:11.5px;white-space:pre-wrap;margin:6px 0 0;line-height:1.7">' + esc(n.body) + '</p></div>';
+  }).join("") : '<p style="color:var(--muted);font-size:11px">No notes yet.</p>';
 }
 
-function renderAnalytics() {
-  const mins = totalMinutes();
-  const avg = Store.get("trainings").length ? Math.round(mins / Store.get("trainings").length) : 0;
-  const ms = matchStats();
-  if ($("analyticsMinutes")) $("analyticsMinutes").textContent = mins;
-  if ($("averageSession")) $("averageSession").textContent = avg + "m";
-  if ($("analyticsWin")) $("analyticsWin").textContent = ms.rate === null ? "—" : ms.rate + "%";
-  if ($("savedCount")) $("savedCount").textContent = Store.get("saved").length;
-  if ($("matchSummary")) $("matchSummary").innerHTML =
+function renderAnalytics(){
+  var mins = totalMinutes();
+  var avg = Store.get("trainings").length ? Math.round(mins / Store.get("trainings").length) : 0;
+  var ms = matchStats();
+  var el;
+  if ((el = $("analyticsMinutes"))) el.textContent = mins;
+  if ((el = $("averageSession"))) el.textContent = avg + "m";
+  if ((el = $("analyticsWin"))) el.textContent = ms.rate === null ? "—" : ms.rate + "%";
+  if ((el = $("savedCount"))) el.textContent = Store.get("saved").length;
+  if ((el = $("matchSummary"))) el.innerHTML =
     '<div>Matches: <b>' + ms.total + '</b></div>' +
     '<div>Wins: <b class="positive">' + ms.wins + '</b></div>' +
     '<div>Losses: <b class="negative">' + ms.losses + '</b></div>' +
     '<div>Win rate: <b>' + (ms.rate === null ? "—" : ms.rate + "%") + '</b></div>';
   renderWeekChart("analyticsChart");
-  const streak = streakDays();
-  if ($("streakDisplay")) $("streakDisplay").innerHTML =
+  var streak = streakDays();
+  if ((el = $("streakDisplay"))) el.innerHTML =
     '<div>Current streak: <b style="color:var(--accent)">' + streak + ' day' + (streak !== 1 ? "s" : "") + '</b></div>' +
     '<div>Achievements unlocked: <b>' + Store.get("achievements").length + ' / ' + ACHIEVEMENTS.length + '</b></div>';
 }
 
-const ACHIEVEMENTS = [
-  { id: "first_session", icon: "🎯", title: "First Session", desc: "Log your first training session.", check: s => s.trainings.length >= 1 },
-  { id: "ten_sessions", icon: "🔥", title: "Consistent", desc: "Log 10 training sessions.", check: s => s.trainings.length >= 10 },
-  { id: "fifty_sessions", icon: "💎", title: "Dedicated", desc: "Log 50 training sessions.", check: s => s.trainings.length >= 50 },
-  { id: "first_match", icon: "⚑", title: "Competitor", desc: "Record your first match.", check: s => s.matches.length >= 1 },
-  { id: "first_win", icon: "🥇", title: "Victory", desc: "Win your first match.", check: s => s.matches.some(m => m.result === "WIN") },
-  { id: "ten_wins", icon: "🏅", title: "Winner", desc: "Win 10 matches.", check: s => s.matches.filter(m => m.result === "WIN").length >= 10 },
-  { id: "streak_7", icon: "⚡", title: "Week Streak", desc: "Train 7 days in a row.", check: () => streakDays() >= 7 },
-  { id: "streak_30", icon: "🌟", title: "Month Streak", desc: "Train 30 days in a row.", check: () => streakDays() >= 30 },
-  { id: "ai_user", icon: "🤖", title: "AI Explorer", desc: "Get your first AI recommendation.", check: s => s.notes.some(n => n.title.indexOf("AI Racket") !== -1) },
-  { id: "note_taker", icon: "📝", title: "Journalist", desc: "Write 5 personal notes.", check: s => s.notes.length >= 5 },
-  { id: "gear_head", icon: "🎽", title: "Gear Head", desc: "Add 3 equipment items.", check: s => s.gear.length >= 3 },
-  { id: "quiz_master", icon: "🧠", title: "Quiz Master", desc: "Complete the knowledge quiz.", check: s => s.quizCompleted === true }
+var ACHIEVEMENTS = [
+  { id: "first_session", icon: "🎯", title: "First Session", desc: "Log your first training session.", check: function(s){ return s.trainings.length >= 1; } },
+  { id: "ten_sessions", icon: "🔥", title: "Consistent", desc: "Log 10 training sessions.", check: function(s){ return s.trainings.length >= 10; } },
+  { id: "fifty_sessions", icon: "💎", title: "Dedicated", desc: "Log 50 training sessions.", check: function(s){ return s.trainings.length >= 50; } },
+  { id: "first_match", icon: "⚑", title: "Competitor", desc: "Record your first match.", check: function(s){ return s.matches.length >= 1; } },
+  { id: "first_win", icon: "🥇", title: "Victory", desc: "Win your first match.", check: function(s){ return s.matches.some(function(m){ return m.result === "WIN"; }); } },
+  { id: "ten_wins", icon: "🏅", title: "Winner", desc: "Win 10 matches.", check: function(s){ return s.matches.filter(function(m){ return m.result === "WIN"; }).length >= 10; } },
+  { id: "streak_7", icon: "⚡", title: "Week Streak", desc: "Train 7 days in a row.", check: function(){ return streakDays() >= 7; } },
+  { id: "streak_30", icon: "🌟", title: "Month Streak", desc: "Train 30 days in a row.", check: function(){ return streakDays() >= 30; } },
+  { id: "ai_user", icon: "🤖", title: "AI Explorer", desc: "Get your first AI recommendation.", check: function(s){ return s.notes.some(function(n){ return n.title.indexOf("AI Racket") !== -1; }); } },
+  { id: "note_taker", icon: "📝", title: "Journalist", desc: "Write 5 personal notes.", check: function(s){ return s.notes.length >= 5; } },
+  { id: "gear_head", icon: "🎽", title: "Gear Head", desc: "Add 3 equipment items.", check: function(s){ return s.gear.length >= 3; } },
+  { id: "quiz_master", icon: "🧠", title: "Quiz Master", desc: "Complete the knowledge quiz.", check: function(s){ return s.quizCompleted === true; } }
 ];
 
-function checkAchievements() {
-  const unlocked = Store.get("achievements").slice();
-  const state = Store.state;
-  const newUnlocks = [];
-  ACHIEVEMENTS.forEach(a => {
+function checkAchievements(){
+  var unlocked = Store.get("achievements").slice();
+  var state = Store.state;
+  var newUnlocks = [];
+  ACHIEVEMENTS.forEach(function(a){
     if (unlocked.indexOf(a.id) === -1 && a.check(state)) { unlocked.push(a.id); newUnlocks.push(a); }
   });
   if (newUnlocks.length) {
     Store.set("achievements", unlocked);
-    newUnlocks.forEach(a => toast("🏆 Achievement: " + a.title));
+    newUnlocks.forEach(function(a){ toast("🏆 Achievement: " + a.title); });
   }
 }
 
-function renderAchievements() {
-  const unlocked = Store.get("achievements");
-  $("achievementCount").textContent = unlocked.length + " / " + ACHIEVEMENTS.length;
-  $("achievementGrid").innerHTML = ACHIEVEMENTS.map(a => {
-    const done = unlocked.indexOf(a.id) !== -1;
+function renderAchievements(){
+  var el = $("achievementGrid");
+  if (!el) return;
+  var unlocked = Store.get("achievements");
+  if ($("achievementCount")) $("achievementCount").textContent = unlocked.length + " / " + ACHIEVEMENTS.length;
+  el.innerHTML = ACHIEVEMENTS.map(function(a){
+    var done = unlocked.indexOf(a.id) !== -1;
     return '<div class="card" style="padding:16px;' + (done ? "border-color:var(--accent);background:linear-gradient(135deg,rgba(200,245,105,.06),var(--surface-1))" : "opacity:.6") + '"><div style="font-size:36px;text-align:center;margin-bottom:10px">' + a.icon + '</div><h3 style="margin:0 0 5px;font-size:13px;text-align:center">' + a.title + '</h3><p style="color:var(--muted);font-size:11px;text-align:center;margin:0;line-height:1.6">' + a.desc + '</p><div style="text-align:center;margin-top:10px"><span class="pill ' + (done ? "" : "blue") + '">' + (done ? "✓ UNLOCKED" : "LOCKED") + '</span></div></div>';
   }).join("");
 }
 
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-function renderPlanner() {
-  const plan = Store.get("planner") || {};
-  $("plannerGrid").innerHTML = DAYS.map(d => {
-    const items = plan[d] || [];
+var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+function renderPlanner(){
+  var el = $("plannerGrid");
+  if (!el) return;
+  var plan = Store.get("planner") || {};
+  el.innerHTML = DAYS.map(function(d){
+    var items = plan[d] || [];
     return '<div class="card" style="padding:11px;min-height:150px"><div style="font-size:10.5px;font-weight:800;color:var(--accent);margin-bottom:8px;letter-spacing:.5px">' + d.toUpperCase() + '</div>' +
-      items.map((it, i) => '<div style="font-size:10px;padding:5px 7px;background:var(--surface-4);border-radius:var(--r-xs);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:4px"><span style="flex:1;overflow:hidden;text-overflow:ellipsis">' + esc(it) + '</span><button onclick="removePlannerItem(\'' + d + '\',' + i + ')" style="color:var(--danger);font-size:13px;line-height:1;padding:0 2px">×</button></div>').join("") +
-      '<button class="btn sm" style="width:100%;margin-top:5px;font-size:10px;padding:4px" onclick="addPlannerItem(\'' + d + '\')">+ Add</button></div>';
+      items.map(function(it, i){ return '<div style="font-size:10px;padding:5px 7px;background:var(--surface-4);border-radius:var(--r-xs);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:4px"><span style="flex:1;overflow:hidden;text-overflow:ellipsis">' + esc(it) + '</span><button onclick="DS.removePlannerItem(\'' + d + '\',' + i + ')" style="color:var(--danger);font-size:13px;line-height:1;padding:0 2px">×</button></div>'; }).join("") +
+      '<button class="btn sm" style="width:100%;margin-top:5px;font-size:10px;padding:4px" onclick="DS.addPlannerItem(\'' + d + '\')">+ Add</button></div>';
   }).join("");
   if ($("weeklyFocus")) $("weeklyFocus").value = Store.get("weeklyFocus") || "";
   if ($("weeklyFocusSaved")) $("weeklyFocusSaved").textContent = Store.get("weeklyFocus") ? "Current focus: " + Store.get("weeklyFocus") : "";
 }
 
-function renderGlossary(filter) {
-  filter = filter || "";
-  $("glossaryList").innerHTML = TERMS.filter(t => (t[0] + " " + t[1]).toLowerCase().indexOf(filter.toLowerCase()) !== -1).map(t =>
-    '<div class="activity" style="padding:8px 0;border-bottom:1px solid var(--border)"><div class="activity-icon">◈</div><div class="activity-info"><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></div></div>'
-  ).join("") || '<div class="empty">No matching terms.</div>';
-}
-
-const TERMS = [
+var TERMS = [
   ["Topspin", "Forward rotation that creates a dipping trajectory and forward bounce."],
   ["Backspin", "Backward rotation that slows the ball and keeps it low."],
   ["Sidespin", "Rotation around a vertical axis causing the ball to curve sideways."],
@@ -1536,14 +1419,23 @@ const TERMS = [
   ["Shakehand", "The most common grip, similar to a handshake."]
 ];
 
-let flashIndex = 0, flashBack = false;
-function renderFlash() {
-  $("flashTerm").textContent = TERMS[flashIndex][0];
-  $("flashDefinition").textContent = flashBack ? TERMS[flashIndex][1] : "Click to reveal definition.";
+function renderGlossary(filter){
+  filter = filter || "";
+  var el = $("glossaryList");
+  if (!el) return;
+  el.innerHTML = TERMS.filter(function(t){ return (t[0] + " " + t[1]).toLowerCase().indexOf(filter.toLowerCase()) !== -1; }).map(function(t){
+    return '<div class="activity" style="padding:8px 0;border-bottom:1px solid var(--border)"><div class="activity-icon">◈</div><div class="activity-info"><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></div></div>';
+  }).join("") || '<div class="empty">No matching terms.</div>';
 }
-function flipFlash() { flashBack = !flashBack; renderFlash(); }
 
-const QUESTIONS = [
+var flashIndex = 0, flashBack = false;
+function renderFlash(){
+  if ($("flashTerm")) $("flashTerm").textContent = TERMS[flashIndex][0];
+  if ($("flashDefinition")) $("flashDefinition").textContent = flashBack ? TERMS[flashIndex][1] : "Click to reveal definition.";
+}
+function flipFlash(){ flashBack = !flashBack; renderFlash(); }
+
+var QUESTIONS = [
   { q: "How many points are normally required to win a game?", o: ["7", "11", "15", "21"], a: 1, e: "A game is played to 11 points with 2-point margin." },
   { q: "How often does service normally change?", o: ["Every point", "Every 2 points", "Every 5 points", "Every 3 points"], a: 1, e: "Service changes every 2 points, except at 10–10." },
   { q: "What is topspin?", o: ["Forward rotation", "Backward rotation", "No rotation", "Sideways"], a: 0, e: "Topspin is forward rotation." },
@@ -1553,64 +1445,68 @@ const QUESTIONS = [
   { q: "In doubles, how is the serve made?", o: ["Anywhere", "Diagonally", "Center only", "To the left"], a: 1, e: "Doubles serves must be diagonal." }
 ];
 
-let qIndex = 0, qAnswered = false, qScore = 0;
-function renderQuiz() {
-  const q = QUESTIONS[qIndex];
+var qIndex = 0, qAnswered = false, qScore = 0;
+function renderQuiz(){
+  var q = QUESTIONS[qIndex];
   qAnswered = false;
-  $("quizProgress").textContent = "QUESTION " + (qIndex + 1) + " OF " + QUESTIONS.length + " · SCORE " + qScore;
-  $("quizQuestion").textContent = q.q;
-  $("quizFeedback").textContent = "";
-  $("nextQuestion").textContent = qIndex === QUESTIONS.length - 1 ? "Finish Quiz ✓" : "Next Question →";
-  $("quizOptions").innerHTML = q.o.map((o, i) => '<button class="quiz-option" data-answer="' + i + '">' + String.fromCharCode(65 + i) + '. ' + o + '</button>').join("");
-  document.querySelectorAll(".quiz-option").forEach(b => b.onclick = () => {
-    if (qAnswered) return;
-    qAnswered = true;
-    const chosen = Number(b.dataset.answer);
-    if (chosen === q.a) { qScore++; b.classList.add("correct"); $("quizFeedback").textContent = "Correct. " + q.e; }
-    else { b.classList.add("wrong"); document.querySelectorAll(".quiz-option")[q.a].classList.add("correct"); $("quizFeedback").textContent = "Not quite. " + q.e; }
+  if ($("quizProgress")) $("quizProgress").textContent = "QUESTION " + (qIndex + 1) + " OF " + QUESTIONS.length + " · SCORE " + qScore;
+  if ($("quizQuestion")) $("quizQuestion").textContent = q.q;
+  if ($("quizFeedback")) $("quizFeedback").textContent = "";
+  if ($("nextQuestion")) $("nextQuestion").textContent = qIndex === QUESTIONS.length - 1 ? "Finish Quiz ✓" : "Next Question →";
+  var opts = $("quizOptions");
+  if (!opts) return;
+  opts.innerHTML = q.o.map(function(o, i){ return '<button class="quiz-option" data-answer="' + i + '">' + String.fromCharCode(65 + i) + '. ' + o + '</button>'; }).join("");
+  opts.querySelectorAll(".quiz-option").forEach(function(b){
+    b.onclick = function(){
+      if (qAnswered) return;
+      qAnswered = true;
+      var chosen = Number(b.dataset.answer);
+      if (chosen === q.a) { qScore++; b.classList.add("correct"); if ($("quizFeedback")) $("quizFeedback").textContent = "Correct. " + q.e; }
+      else { b.classList.add("wrong"); opts.querySelectorAll(".quiz-option")[q.a].classList.add("correct"); if ($("quizFeedback")) $("quizFeedback").textContent = "Not quite. " + q.e; }
+    };
   });
 }
 
-function nextQuestionHandler() {
+function nextQuestionHandler(){
   if (!qAnswered) return toast("Choose an answer first.", "error");
   if (qIndex === QUESTIONS.length - 1) {
     Store.set("quizCompleted", true);
     checkAchievements();
-    openModal("Quiz Complete", '<div style="text-align:center;padding:20px"><div style="font-size:48px;margin-bottom:10px">' + (qScore >= 5 ? "🏆" : "🎯") + '</div><h2 style="margin:0;font-family:var(--font-display)">' + qScore + ' / ' + QUESTIONS.length + '</h2><p style="color:var(--muted);margin:10px 0 18px">' + (qScore >= 6 ? "Excellent!" : qScore >= 4 ? "Good work!" : "Keep practicing!") + '</p><button class="btn primary" onclick="closeModal();resetQuiz()">Restart</button></div>');
+    openModal("Quiz Complete", '<div style="text-align:center;padding:20px"><div style="font-size:48px;margin-bottom:10px">' + (qScore >= 5 ? "🏆" : "🎯") + '</div><h2 style="margin:0;font-family:var(--font-display)">' + qScore + ' / ' + QUESTIONS.length + '</h2><p style="color:var(--muted);margin:10px 0 18px">' + (qScore >= 6 ? "Excellent!" : qScore >= 4 ? "Good work!" : "Keep practicing!") + '</p><button class="btn primary" onclick="DS.resetQuiz();DS.closeModal()">Restart</button></div>');
     qIndex = 0; qScore = 0;
   } else qIndex++;
   renderQuiz();
 }
-function resetQuiz() { qIndex = 0; qScore = 0; renderQuiz(); }
+function resetQuiz(){ qIndex = 0; qScore = 0; renderQuiz(); }
 
 /* ============================================================
    TIMER
    ============================================================ */
-let timerSeconds = 300, timerInterval = null;
-function updateTimer() {
+var timerSeconds = 300, timerInterval = null;
+function updateTimer(){
   if ($("timerDisplay")) $("timerDisplay").textContent = String(Math.floor(timerSeconds / 60)).padStart(2, "0") + ":" + String(timerSeconds % 60).padStart(2, "0");
 }
-function timerStart() {
+function timerStart(){
   if (timerInterval) return;
   if (timerSeconds <= 0) timerSeconds = 300;
-  timerInterval = setInterval(() => {
+  timerInterval = setInterval(function(){
     timerSeconds--; updateTimer();
     if (timerSeconds <= 0) { clearInterval(timerInterval); timerInterval = null; toast("Interval complete! 🎉"); beep(); }
   }, 1000);
 }
-function timerPause() { clearInterval(timerInterval); timerInterval = null; }
-function timerReset() { clearInterval(timerInterval); timerInterval = null; timerSeconds = 300; updateTimer(); }
-function beep() {
+function timerPause(){ clearInterval(timerInterval); timerInterval = null; }
+function timerReset(){ clearInterval(timerInterval); timerInterval = null; timerSeconds = 300; updateTimer(); }
+function beep(){
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var osc = ctx.createOscillator(); var gain = ctx.createGain();
     osc.connect(gain); gain.connect(ctx.destination);
     osc.frequency.value = 880; gain.gain.value = 0.1;
-    osc.start(); setTimeout(() => osc.stop(), 250);
-  } catch (e) {}
+    osc.start(); setTimeout(function(){ osc.stop(); }, 250);
+  } catch(e){}
 }
 
-const DRILLS = [
+var DRILLS = [
   ["Forehand consistency", "Rally diagonally with controlled forehand strokes. Focus on a consistent contact point."],
   ["Backhand placement", "Practice backhand control aimed at different table areas."],
   ["Serve variation", "Alternate serves with different lengths and spins."],
@@ -1622,23 +1518,24 @@ const DRILLS = [
   ["Serve + third ball", "Serve, opponent returns, attack with third ball."],
   ["Pivot drill", "Backhand from middle then pivot for forehand."]
 ];
-function newDrill() {
-  const d = DRILLS[Math.floor(Math.random() * DRILLS.length)];
-  $("drillName").textContent = d[0];
-  $("drillDesc").textContent = d[1];
+function newDrill(){
+  var d = DRILLS[Math.floor(Math.random() * DRILLS.length)];
+  if ($("drillName")) $("drillName").textContent = d[0];
+  if ($("drillDesc")) $("drillDesc").textContent = d[1];
 }
 
 /* ============================================================
    AI OUTPUT
    ============================================================ */
-function renderRecommendation(rec, input) {
-  const productCard = (p, label) =>
-    '<div class="card" style="padding:13px;background:var(--surface-3);margin-top:9px;border-color:var(--border-2)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="pill ' + (p.cat === "blade" ? "" : "blue") + '">' + label + '</span><span class="pill gold">' + p.match + '% MATCH</span></div><b style="font-size:13.5px">' + esc(p.brand) + ' ' + esc(p.name) + '</b><div style="display:flex;gap:10px;margin-top:6px;font-size:10px;color:var(--muted);font-family:var(--font-mono)"><span>SPD ' + p.speed + '</span><span>CTL ' + p.control + '</span><span>SPN ' + p.spin + '</span></div><div style="margin-top:8px;color:var(--accent);font-weight:800;font-size:14px;font-family:var(--font-mono)">' + AIEngine.formatPrice(p) + '</div></div>';
-
-  const warnsHTML = rec.warnings.length ?
-    '<div style="background:var(--danger-soft);border:1px solid rgba(241,118,105,.4);border-radius:10px;padding:12px;margin-top:12px;font-size:11.5px;line-height:1.7"><b style="color:var(--danger);display:block;margin-bottom:4px">⚠️ Things to know</b>' + rec.warnings.map(w => '<div style="color:var(--text-2)">• ' + esc(w) + '</div>').join("") + '</div>' : "";
-
-  $("aiOutput").innerHTML =
+function renderRecommendation(rec, input){
+  var productCard = function(p, label){
+    return '<div class="card" style="padding:13px;background:var(--surface-3);margin-top:9px;border-color:var(--border-2)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="pill ' + (p.cat === "blade" ? "" : "blue") + '">' + label + '</span><span class="pill gold">' + p.match + '% MATCH</span></div><b style="font-size:13.5px">' + esc(p.brand) + ' ' + esc(p.name) + '</b><div style="display:flex;gap:10px;margin-top:6px;font-size:10px;color:var(--muted);font-family:var(--font-mono)"><span>SPD ' + p.speed + '</span><span>CTL ' + p.control + '</span><span>SPN ' + p.spin + '</span></div><div style="margin-top:8px;color:var(--accent);font-weight:800;font-size:14px;font-family:var(--font-mono)">' + AIEngine.formatPrice(p) + '</div></div>';
+  };
+  var warnsHTML = rec.warnings.length ?
+    '<div style="background:var(--danger-soft);border:1px solid rgba(241,118,105,.4);border-radius:10px;padding:12px;margin-top:12px;font-size:11.5px;line-height:1.7"><b style="color:var(--danger);display:block;margin-bottom:4px">⚠️ Things to know</b>' + rec.warnings.map(function(w){ return '<div style="color:var(--text-2)">• ' + esc(w) + '</div>'; }).join("") + '</div>' : "";
+  var el = $("aiOutput");
+  if (!el) return;
+  el.innerHTML =
     '<div style="display:flex;gap:10px;margin-bottom:14px"><div style="flex:1;background:linear-gradient(135deg,var(--surface-4),var(--surface-2));border:1px solid var(--border-2);border-radius:10px;padding:12px;text-align:center"><div style="font-size:9px;color:var(--muted);letter-spacing:1.2px;margin-bottom:3px;font-weight:700">OVERALL MATCH</div><div style="font-size:24px;font-weight:800;color:var(--accent);font-family:var(--font-display)">' + rec.overall + '%</div></div><div style="flex:1;background:linear-gradient(135deg,var(--surface-4),var(--surface-2));border:1px solid var(--border-2);border-radius:10px;padding:12px;text-align:center"><div style="font-size:9px;color:var(--muted);letter-spacing:1.2px;margin-bottom:3px;font-weight:700">CONFIDENCE</div><div style="font-size:24px;font-weight:800;color:var(--blue);font-family:var(--font-display)">' + rec.confidence + '%</div></div></div>' +
     '<div style="color:var(--text-2);font-size:12px;line-height:1.8;margin-bottom:12px">' + esc(rec.reason) + '</div>' +
     productCard(rec.blade, "BLADE") +
@@ -1648,66 +1545,72 @@ function renderRecommendation(rec, input) {
     '<div style="font-size:10.5px;color:var(--muted);margin:6px 0 0 4px">Blade + BH compatibility: <b style="color:var(--accent)">' + rec.compatBH + '%</b></div>' +
     warnsHTML +
     '<div style="margin-top:14px;padding:13px;background:linear-gradient(135deg,var(--surface-4),var(--surface-2));border-radius:10px;border:1px solid var(--border-3)"><div style="font-size:10px;color:var(--muted);margin-bottom:4px;letter-spacing:.8px;font-weight:700">TOTAL ESTIMATED PRICE</div><div style="font-size:20px;font-weight:800;color:var(--accent);font-family:var(--font-mono)">$' + rec.totalUSD + '</div></div>' +
-    '<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--accent);font-size:12px;font-weight:700">View alternatives →</summary><div style="margin-top:9px"><div style="font-size:11px;color:var(--muted);margin-bottom:5px">Alternative blades:</div>' + rec.alternatives.blades.map(b => '<div style="font-size:11px;padding:5px 0;border-bottom:1px solid var(--border)">• ' + esc(b.brand) + ' ' + esc(b.name) + ' — ' + b.match + '% · $' + b.priceUSD + '</div>').join("") + '<div style="font-size:11px;color:var(--muted);margin:9px 0 5px">Alternative rubbers:</div>' + rec.alternatives.rubbers.map(r => '<div style="font-size:11px;padding:5px 0;border-bottom:1px solid var(--border)">• ' + esc(r.brand) + ' ' + esc(r.name) + ' — ' + r.match + '% · $' + r.priceUSD + '</div>').join("") + '</div></details>' +
-    '<button class="btn" style="width:100%;margin-top:12px" onclick="saveRecommendation()">💾 Save Recommendation</button>';
+    '<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--accent);font-size:12px;font-weight:700">View alternatives →</summary><div style="margin-top:9px"><div style="font-size:11px;color:var(--muted);margin-bottom:5px">Alternative blades:</div>' + rec.alternatives.blades.map(function(b){ return '<div style="font-size:11px;padding:5px 0;border-bottom:1px solid var(--border)">• ' + esc(b.brand) + ' ' + esc(b.name) + ' — ' + b.match + '% · $' + b.priceUSD + '</div>'; }).join("") + '<div style="font-size:11px;color:var(--muted);margin:9px 0 5px">Alternative rubbers:</div>' + rec.alternatives.rubbers.map(function(r){ return '<div style="font-size:11px;padding:5px 0;border-bottom:1px solid var(--border)">• ' + esc(r.brand) + ' ' + esc(r.name) + ' — ' + r.match + '% · $' + r.priceUSD + '</div>'; }).join("") + '</div></details>' +
+    '<button class="btn" style="width:100%;margin-top:12px" onclick="DS.saveRecommendation()">💾 Save Recommendation</button>';
   window._lastRec = rec;
   window._lastInput = input;
 }
 
-async function generateRecommendation() {
-  const input = {
-    style: $("aiStyle").value, level: $("aiLevel").value, priority: $("aiPriority").value,
-    budget: $("aiBudget").value, hand: $("aiHand").value, grip: $("aiGrip").value
+async function generateRecommendation(){
+  var input = {
+    style: $("aiStyle").value,
+    level: $("aiLevel").value,
+    priority: $("aiPriority").value,
+    budget: $("aiBudget").value,
+    hand: $("aiHand").value,
+    grip: $("aiGrip").value
   };
-  $("aiOutput").innerHTML = '<div style="color:var(--muted);font-size:12px;text-align:center;padding:20px">🤖 Analyzing 50+ products across 8 dimensions...</div>';
-  const provider = Store.get("aiSettings").provider;
-  const apiKey = Store.get("aiSettings").apiKey;
-  const offline = AIEngine.recommend(input);
+  var out = $("aiOutput");
+  if (!out) return;
+  out.innerHTML = '<div style="color:var(--muted);font-size:12px;text-align:center;padding:20px">🤖 Analyzing 50+ products across 12 dimensions...</div>';
+  var provider = Store.get("aiSettings").provider;
+  var apiKey = Store.get("aiSettings").apiKey;
+  var offline = AIEngine.recommend(input);
   if (provider === "offline" || !apiKey) {
-    setTimeout(() => { renderRecommendation(offline, input); toast("Recommendation generated."); }, 500);
+    setTimeout(function(){ renderRecommendation(offline, input); toast("Recommendation generated."); }, 600);
     return;
   }
   try {
-    const prompt = "You are a table tennis equipment expert. Player profile: style=" + input.style + ", level=" + input.level + ", priority=" + input.priority + ", budget=" + input.budget + ", hand=" + input.hand + ", grip=" + input.grip + ". Offline engine recommends: blade=" + offline.blade.brand + " " + offline.blade.name + ", forehand=" + offline.forehand.brand + " " + offline.forehand.name + ", backhand=" + offline.backhand.brand + " " + offline.backhand.name + ". Give a 100-word explanation.";
-    let text = "";
+    var prompt = "You are a table tennis equipment expert. Player: style=" + input.style + ", level=" + input.level + ", priority=" + input.priority + ", budget=" + input.budget + ", hand=" + input.hand + ", grip=" + input.grip + ". Engine recommends: blade=" + offline.blade.brand + " " + offline.blade.name + " (" + offline.blade.match + "%), forehand=" + offline.forehand.brand + " " + offline.forehand.name + " (" + offline.forehand.match + "%), backhand=" + offline.backhand.brand + " " + offline.backhand.name + " (" + offline.backhand.match + "%). Explain in 110 words why this fits them. Be specific and encouraging.";
+    var text = "";
     if (provider === "openai") {
-      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      var res = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
-        body: JSON.stringify({ model: "gpt-4o-mini", messages: [{ role: "user", content: prompt }], max_tokens: 250 })
+        body: JSON.stringify({ model: "gpt-4o-mini", messages: [{ role: "user", content: prompt }], max_tokens: 280 })
       });
-      const json = await res.json();
+      var json = await res.json();
       text = (json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content) || "";
     } else if (provider === "gemini") {
-      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + apiKey, {
+      var res2 = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + apiKey, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
       });
-      const json = await res.json();
-      text = (json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text) || "";
+      var json2 = await res2.json();
+      text = (json2.candidates && json2.candidates[0] && json2.candidates[0].content && json2.candidates[0].content.parts && json2.candidates[0].content.parts[0] && json2.candidates[0].content.parts[0].text) || "";
     }
     renderRecommendation(offline, input);
     if (text) {
-      $("aiOutput").insertAdjacentHTML("afterbegin", '<div style="background:var(--blue-soft);border:1px solid rgba(127,179,244,.4);border-radius:10px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.7;color:var(--text-2)"><b style="color:var(--blue);display:block;margin-bottom:4px">🤖 AI Expert Explanation</b>' + esc(text) + '</div>');
+      out.insertAdjacentHTML("afterbegin", '<div style="background:var(--blue-soft);border:1px solid rgba(127,179,244,.4);border-radius:10px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.7;color:var(--text-2)"><b style="color:var(--blue);display:block;margin-bottom:4px">🤖 AI Expert Explanation</b>' + esc(text) + '</div>');
       toast("AI-enhanced recommendation ready.");
     }
-  } catch (e) {
+  } catch(e){
     renderRecommendation(offline, input);
     toast("Online AI failed. Using offline engine.", "error");
   }
 }
 
-function saveRecommendation() {
+function saveRecommendation(){
   if (!window._lastRec) return toast("Generate a recommendation first.", "error");
-  const note = { id: uid(), title: "AI Racket: " + window._lastRec.blade.name, body: window._lastRec.reason, date: new Date().toISOString() };
+  var note = { id: uid(), title: "AI Racket: " + window._lastRec.blade.name, body: window._lastRec.reason, date: new Date().toISOString() };
   Store.set("notes", Store.get("notes").concat([note]));
   toast("Recommendation saved to notes.");
   renderNotes(); checkAchievements();
 }
 
-function loadAISettings() {
-  const s = Store.get("aiSettings");
+function loadAISettings(){
+  var s = Store.get("aiSettings");
   if ($("aiProvider")) $("aiProvider").value = s.provider || "offline";
   if ($("aiApiKey")) $("aiApiKey").value = s.apiKey || "";
 }
@@ -1715,12 +1618,12 @@ function loadAISettings() {
 /* ============================================================
    CRUD HANDLERS
    ============================================================ */
-function saveTrainingHandler() {
-  const duration = Number($("trainDuration").value);
-  const intensity = Number($("trainIntensity").value);
+function saveTrainingHandler(){
+  var duration = Number($("trainDuration").value);
+  var intensity = Number($("trainIntensity").value);
   if (!duration || duration < 1 || duration > 600) return toast("Enter a valid duration.", "error");
   if (!intensity || intensity < 1 || intensity > 10) return toast("Intensity must be 1-10.", "error");
-  const list = Store.get("trainings").slice();
+  var list = Store.get("trainings").slice();
   list.push({ id: uid(), type: $("trainType").value, duration: duration, intensity: intensity, notes: $("trainNotes").value.trim(), date: new Date().toISOString() });
   Store.set("trainings", list);
   $("trainNotes").value = "";
@@ -1728,13 +1631,13 @@ function saveTrainingHandler() {
   renderDashboard(); renderTraining(); checkAchievements();
 }
 
-function saveMatchHandler() {
-  const opponent = $("matchOpponent").value.trim();
-  const a = Number($("myScore").value), b = Number($("oppScore").value);
+function saveMatchHandler(){
+  var opponent = $("matchOpponent").value.trim();
+  var a = Number($("myScore").value), b = Number($("oppScore").value);
   if (!opponent) return toast("Enter opponent name.", "error");
   if (a === b) return toast("A match cannot end in a tie.", "error");
   if (a < 0 || b < 0) return toast("Enter valid scores.", "error");
-  const list = Store.get("matches").slice();
+  var list = Store.get("matches").slice();
   list.push({ id: uid(), opponent: opponent, score: a + " - " + b, format: $("matchFormat").value, result: a > b ? "WIN" : "LOSS", notes: $("matchNotes").value.trim(), date: new Date().toISOString() });
   Store.set("matches", list);
   $("matchOpponent").value = ""; $("matchNotes").value = "";
@@ -1742,10 +1645,10 @@ function saveMatchHandler() {
   renderDashboard(); renderMatches(); checkAchievements();
 }
 
-function addGearHandler() {
-  const name = $("gearName").value.trim();
+function addGearHandler(){
+  var name = $("gearName").value.trim();
   if (!name) return toast("Enter equipment name.", "error");
-  const list = Store.get("gear").slice();
+  var list = Store.get("gear").slice();
   list.push({ id: uid(), name: name, category: $("gearCategory").value, model: $("gearModel").value.trim() });
   Store.set("gear", list);
   $("gearName").value = ""; $("gearModel").value = "";
@@ -1753,10 +1656,10 @@ function addGearHandler() {
   renderGear(); checkAchievements();
 }
 
-function saveTacticHandler() {
-  const notes = $("tacticNotes").value.trim();
+function saveTacticHandler(){
+  var notes = $("tacticNotes").value.trim();
   if (!notes) return toast("Write your tactical plan first.", "error");
-  const list = Store.get("tactics").slice();
+  var list = Store.get("tactics").slice();
   list.push({ id: uid(), scenario: $("tacticScenario").value, notes: notes });
   Store.set("tactics", list);
   $("tacticNotes").value = "";
@@ -1764,19 +1667,19 @@ function saveTacticHandler() {
   renderTactics();
 }
 
-function saveServeHandler() {
-  const list = Store.get("serves").slice();
+function saveServeHandler(){
+  var list = Store.get("serves").slice();
   list.push({ id: uid(), spin: $("serveSpin").value, place: $("servePlace").value, goal: $("serveGoal").value });
   Store.set("serves", list);
   toast("Serve pattern saved.");
   renderServes();
 }
 
-function saveNoteHandler() {
-  const title = $("noteTitle").value.trim();
-  const body = $("noteBody").value.trim();
+function saveNoteHandler(){
+  var title = $("noteTitle").value.trim();
+  var body = $("noteBody").value.trim();
   if (!title || !body) return toast("Enter title and note.", "error");
-  const list = Store.get("notes").slice();
+  var list = Store.get("notes").slice();
   list.push({ id: uid(), title: title, body: body, date: new Date().toISOString() });
   Store.set("notes", list);
   $("noteTitle").value = ""; $("noteBody").value = "";
@@ -1784,32 +1687,33 @@ function saveNoteHandler() {
   renderNotes(); checkAchievements();
 }
 
-function deleteRecord(type, id) {
+function deleteRecord(type, id){
   if (!confirm("Delete this record?")) return;
-  Store.set(type, Store.get(type).filter(x => x.id !== id));
+  Store.set(type, Store.get(type).filter(function(x){ return x.id !== id; }));
   toast("Record deleted.");
   fullRender();
 }
 
-function removeSaved(i) {
-  const saved = Store.get("saved").slice();
+function removeSaved(i){
+  var saved = Store.get("saved").slice();
   saved.splice(i, 1);
   Store.set("saved", saved);
   renderSaved();
 }
 
-function bookmarkLesson(name) {
-  const saved = Store.get("saved").slice();
+function bookmarkLesson(name){
+  var saved = Store.get("saved").slice();
   if (saved.indexOf(name) === -1) { saved.push(name); Store.set("saved", saved); toast("Path bookmarked."); renderSaved(); }
   else toast("Already saved.");
 }
 
-function openLesson(name) {
-  $("lessonContent").innerHTML =
-    '<div class="eyebrow">LEARNING PATH</div><h2 style="font-size:20px;margin:8px 0">' + esc(name) + '</h2><p style="color:var(--muted);font-size:12px;line-height:1.9">This learning path helps you understand the principles, practice fundamentals and apply concepts during real rallies.</p><h3 style="font-size:14px;margin-top:14px">Recommended study structure</h3><ol style="color:var(--muted);font-size:12px;line-height:2.2"><li>Understand the key concepts and terminology.</li><li>Observe the technique and identify its components.</li><li>Practice slowly with emphasis on consistency.</li><li>Increase variation and difficulty progressively.</li><li>Apply the skill in match-like situations.</li></ol><button class="btn primary" style="margin-top:8px" onclick="bookmarkLesson(\'' + esc(name).replace(/'/g, "\\'") + '\')">☆ Save This Path</button>';
+function openLesson(name){
+  var el = $("lessonContent");
+  if (!el) return;
+  el.innerHTML = '<div class="eyebrow">LEARNING PATH</div><h2 style="font-size:20px;margin:8px 0">' + esc(name) + '</h2><p style="color:var(--muted);font-size:12px;line-height:1.9">This learning path helps you understand the principles, practice fundamentals and apply concepts during real rallies.</p><h3 style="font-size:14px;margin-top:14px">Recommended study structure</h3><ol style="color:var(--muted);font-size:12px;line-height:2.2"><li>Understand the key concepts and terminology.</li><li>Observe the technique and identify its components.</li><li>Practice slowly with emphasis on consistency.</li><li>Increase variation and difficulty progressively.</li><li>Apply the skill in match-like situations.</li></ol><button class="btn primary" style="margin-top:8px" onclick="DS.bookmarkLesson(\'' + esc(name).replace(/'/g, "\\'") + '\')">☆ Save This Path</button>';
 }
 
-function saveProfileHandler() {
+function saveProfileHandler(){
   Store.set("profile", {
     name: $("profileName").value.trim() || "Athlete",
     level: $("profileLevel").value,
@@ -1820,40 +1724,40 @@ function saveProfileHandler() {
   renderDashboard();
 }
 
-function exportData() {
-  const blob = new Blob([JSON.stringify(Store.state, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob), a = document.createElement("a");
+function exportData(){
+  var blob = new Blob([JSON.stringify(Store.state, null, 2)], { type: "application/json" });
+  var url = URL.createObjectURL(blob), a = document.createElement("a");
   a.href = url; a.download = "danesh-spin-backup.json"; a.click();
   URL.revokeObjectURL(url);
   toast("Backup ready.");
 }
 
-async function importFileHandler(e) {
-  const file = e.target.files[0];
+async function importFileHandler(e){
+  var file = e.target.files[0];
   if (!file) return;
   try {
-    const imported = JSON.parse(await file.text());
+    var imported = JSON.parse(await file.text());
     if (!imported.profile || !Array.isArray(imported.trainings)) throw new Error("Invalid");
     Store.state = migrate(imported);
     await Store.save();
     fullRender();
     toast("Backup imported.");
-  } catch (err) { toast("Could not read file.", "error"); }
+  } catch(err){ toast("Could not read file.", "error"); }
   e.target.value = "";
 }
 
-function clearDataHandler() {
+function clearDataHandler(){
   if (!confirm("This will permanently clear all data. Continue?")) return;
-  Store.state = structuredClone(defaults);
+  Store.state = JSON.parse(JSON.stringify(defaults));
   Store.save();
   fullRender();
   toast("All data cleared.");
 }
 
-function notifyShopLaunch() {
-  const email = $("shopNotifyEmail").value.trim();
+function notifyShopLaunch(){
+  var email = $("shopNotifyEmail").value.trim();
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast("Please enter a valid email address.", "error");
-  const list = Store.get("shopNotifications").slice();
+  var list = Store.get("shopNotifications").slice();
   if (list.indexOf(email) !== -1) return toast("You're already on the list!", "error");
   list.push(email);
   Store.set("shopNotifications", list);
@@ -1861,167 +1765,205 @@ function notifyShopLaunch() {
   toast("🎉 You're on the launch list! We'll notify you.");
 }
 
-function renderShopState() {
-  const notes = Store.get("shopNotifications") || [];
+function renderShopState(){
+  var notes = Store.get("shopNotifications") || [];
   if (notes.length && $("shopNotifyEmail")) $("shopNotifyEmail").placeholder = "Already subscribed (" + notes.length + " email" + (notes.length > 1 ? "s" : "") + ")";
 }
 
-function addPlannerItem(day) {
-  const text = prompt("What will you train on " + day + "?");
+function addPlannerItem(day){
+  var text = prompt("What will you train on " + day + "?");
   if (!text) return;
-  const plan = Object.assign({}, Store.get("planner") || {});
+  var plan = Object.assign({}, Store.get("planner") || {});
   plan[day] = (plan[day] || []).concat([text.trim()]);
   Store.set("planner", plan);
   renderPlanner();
 }
-function removePlannerItem(day, idx) {
-  const plan = Object.assign({}, Store.get("planner") || {});
-  plan[day] = plan[day].filter((_, i) => i !== idx);
+function removePlannerItem(day, idx){
+  var plan = Object.assign({}, Store.get("planner") || {});
+  plan[day] = plan[day].filter(function(_, i){ return i !== idx; });
   Store.set("planner", plan);
   renderPlanner();
 }
-function saveWeeklyFocusHandler() {
+function saveWeeklyFocusHandler(){
   Store.set("weeklyFocus", $("weeklyFocus").value.trim());
-  $("weeklyFocusSaved").textContent = "Focus saved: " + $("weeklyFocus").value.trim();
+  if ($("weeklyFocusSaved")) $("weeklyFocusSaved").textContent = "Focus saved: " + $("weeklyFocus").value.trim();
   toast("Weekly focus saved.");
+}
+
+/* ============================================================
+   COURSES
+   ============================================================ */
+var COURSES = [
+  { name: "Fundamentals & Grip", icon: "🏓", cover: "cover-a", eyebrow: "FOUNDATION", desc: "Understand grip, stance, balance and ready position.", topics: 6, level: "BEGINNER" },
+  { name: "Stroke Development", icon: "↗", cover: "cover-b", eyebrow: "TECHNIQUE", desc: "Build reliable forehand and backhand techniques.", topics: 8, level: "ALL LEVELS" },
+  { name: "Spin Mechanics", icon: "⟳", cover: "cover-c", eyebrow: "ADVANCED", desc: "Learn how spin changes the flight and bounce.", topics: 7, level: "INTERMEDIATE" },
+  { name: "Serve & Receive", icon: "⌁", cover: "cover-d", eyebrow: "TACTICAL", desc: "Develop purposeful serves and confident returns.", topics: 9, level: "ALL LEVELS" },
+  { name: "Footwork & Positioning", icon: "↔", cover: "cover-e", eyebrow: "MOVEMENT", desc: "Improve movement efficiency and court coverage.", topics: 5, level: "INTERMEDIATE" },
+  { name: "Match Intelligence", icon: "◉", cover: "cover-f", eyebrow: "COMPETITION", desc: "Make smarter decisions under competitive pressure.", topics: 6, level: "ADVANCED" }
+];
+
+function renderCourses(){
+  var el = $("courseGrid");
+  if (!el) return;
+  el.innerHTML = COURSES.map(function(c){
+    return '<div class="card course-card"><div class="course-cover ' + c.cover + '">' + c.icon + '</div><span class="eyebrow">' + c.eyebrow + '</span><h3>' + c.name + '</h3><p>' + c.desc + '</p><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:11px"><span>' + c.topics + ' TOPICS</span><span>' + c.level + '</span></div><button class="btn" style="width:100%;margin-top:12px" onclick="DS.openLesson(\'' + c.name.replace(/'/g, "\\'") + '\')">Open Learning Path →</button></div>';
+  }).join("");
+}
+
+function fillProfile(){
+  var p = Store.get("profile");
+  if ($("profileName")) $("profileName").value = p.name || "";
+  if ($("profileLevel")) $("profileLevel").value = p.level || "Intermediate";
+  if ($("profileYears")) $("profileYears").value = p.years || 0;
+  if ($("profileGoal")) $("profileGoal").value = p.goal || "";
 }
 
 /* ============================================================
    COMMAND PALETTE
    ============================================================ */
-let cmdActiveIndex = 0, cmdCurrentResults = [];
+var cmdActiveIndex = 0, cmdCurrentResults = [];
 
-function searchAll(q) {
-  const results = [];
-  const pages = ["dashboard","academy","training","planner","analytics","matches","tactics","rules","aiadvisor","equipment","library","shop","achievements","profile"];
-  pages.forEach(p => { if (p.indexOf(q) !== -1) results.push({ label: p.charAt(0).toUpperCase() + p.slice(1), action: () => showPage(p), icon: "▦" }); });
-  PRODUCTS.forEach(pr => { if (pr.name.toLowerCase().indexOf(q) !== -1 || pr.brand.toLowerCase().indexOf(q) !== -1) results.push({ label: pr.name, sub: pr.brand + " · $" + pr.priceUSD, action: () => openProduct(pr.id), icon: pr.cat === "blade" ? "🏓" : "◉" }); });
-  Store.get("notes").forEach(n => { if (n.title.toLowerCase().indexOf(q) !== -1 || n.body.toLowerCase().indexOf(q) !== -1) results.push({ label: n.title, sub: n.body.slice(0, 40), action: () => showPage("library"), icon: "▤" }); });
-  TERMS.forEach(t => { if (t[0].toLowerCase().indexOf(q) !== -1) results.push({ label: t[0], sub: t[1].slice(0, 50), action: () => showPage("library"), icon: "◈" }); });
+function searchAll(q){
+  var results = [];
+  var pages = ["dashboard","academy","training","planner","analytics","matches","tactics","rules","aiadvisor","equipment","library","shop","achievements","profile"];
+  pages.forEach(function(p){ if (p.indexOf(q) !== -1) results.push({ label: p.charAt(0).toUpperCase() + p.slice(1), action: function(){ showPage(p); }, icon: "▦" }); });
+  PRODUCTS.forEach(function(pr){ if (pr.name.toLowerCase().indexOf(q) !== -1 || pr.brand.toLowerCase().indexOf(q) !== -1) results.push({ label: pr.name, sub: pr.brand + " · $" + pr.priceUSD, action: function(){ openProduct(pr.id); }, icon: pr.cat === "blade" ? "🏓" : "◉" }); });
+  Store.get("notes").forEach(function(n){ if (n.title.toLowerCase().indexOf(q) !== -1 || n.body.toLowerCase().indexOf(q) !== -1) results.push({ label: n.title, sub: n.body.slice(0, 40), action: function(){ showPage("library"); }, icon: "▤" }); });
+  TERMS.forEach(function(t){ if (t[0].toLowerCase().indexOf(q) !== -1) results.push({ label: t[0], sub: t[1].slice(0, 50), action: function(){ showPage("library"); }, icon: "◈" }); });
   return results.slice(0, 12);
 }
 
-function openCmdPalette() {
-  $("cmdOverlay").classList.add("open");
-  $("cmdInput").value = "";
-  $("cmdInput").focus();
+function openCmdPalette(){
+  var o = $("cmdOverlay"), i = $("cmdInput");
+  if (!o || !i) return;
+  o.classList.add("open");
+  i.value = "";
+  i.focus();
   renderCmdResults("");
 }
-function closeCmdPalette() { $("cmdOverlay").classList.remove("open"); }
+function closeCmdPalette(){ if ($("cmdOverlay")) $("cmdOverlay").classList.remove("open"); }
 
-function renderCmdResults(q) {
-  const query = q.toLowerCase().trim();
-  const commands = [
-    { label: "Overview", action: () => showPage("dashboard"), icon: "▦", sub: "Page" },
-    { label: "AI Racket Advisor", action: () => showPage("aiadvisor"), icon: "🤖", sub: "Page" },
-    { label: "Log Training Session", action: () => showPage("training"), icon: "◷", sub: "Action" },
-    { label: "Add Match", action: () => showPage("matches"), icon: "⚑", sub: "Action" },
-    { label: "Weekly Planner", action: () => showPage("planner"), icon: "▤", sub: "Page" },
-    { label: "Shop (Coming Soon)", action: () => showPage("shop"), icon: "🛍", sub: "Store" },
-    { label: "Achievements", action: () => showPage("achievements"), icon: "🏆", sub: "Page" },
-    { label: "Analytics", action: () => showPage("analytics"), icon: "▥", sub: "Page" },
-    { label: "Equipment Studio", action: () => showPage("equipment"), icon: "◈", sub: "Page" },
+function renderCmdResults(q){
+  var query = q.toLowerCase().trim();
+  var commands = [
+    { label: "Overview", action: function(){ showPage("dashboard"); }, icon: "▦", sub: "Page" },
+    { label: "AI Racket Advisor", action: function(){ showPage("aiadvisor"); }, icon: "🤖", sub: "Page" },
+    { label: "Log Training Session", action: function(){ showPage("training"); }, icon: "◷", sub: "Action" },
+    { label: "Add Match", action: function(){ showPage("matches"); }, icon: "⚑", sub: "Action" },
+    { label: "Weekly Planner", action: function(){ showPage("planner"); }, icon: "▤", sub: "Page" },
+    { label: "Shop (Coming Soon)", action: function(){ showPage("shop"); }, icon: "🛍", sub: "Store" },
+    { label: "Achievements", action: function(){ showPage("achievements"); }, icon: "🏆", sub: "Page" },
+    { label: "Analytics", action: function(){ showPage("analytics"); }, icon: "▥", sub: "Page" },
+    { label: "Equipment Studio", action: function(){ showPage("equipment"); }, icon: "◈", sub: "Page" },
     { label: "Export Backup", action: exportData, icon: "⇩", sub: "Action" },
     { label: "Toggle Theme", action: toggleTheme, icon: "◐", sub: "Action" },
-    { label: "Replay Intro", action: () => Intro.forceReplay(), icon: "🎬", sub: "Action" }
+    { label: "Replay Intro", action: function(){ Intro.forceReplay(); }, icon: "🎬", sub: "Action" }
   ];
-  let results = query ? searchAll(query) : commands;
-  if (query) results = commands.filter(c => c.label.toLowerCase().indexOf(query) !== -1).concat(results);
+  var results = query ? searchAll(query) : commands;
+  if (query) results = commands.filter(function(c){ return c.label.toLowerCase().indexOf(query) !== -1; }).concat(results);
   cmdCurrentResults = results.slice(0, 12);
   renderCmdResultList(cmdCurrentResults);
 }
 
-function renderCmdResultList(list) {
-  if (!list.length) { $("cmdResults").innerHTML = '<div class="empty">No results.</div>'; return; }
+function renderCmdResultList(list){
+  var el = $("cmdResults");
+  if (!el) return;
+  if (!list.length) { el.innerHTML = '<div class="empty">No results.</div>'; return; }
   cmdActiveIndex = 0;
-  $("cmdResults").innerHTML = list.map((r, i) =>
-    '<div class="cmd-item ' + (i === 0 ? "active" : "") + '" data-index="' + i + '"><span style="font-size:15px">' + (r.icon || "•") + '</span><span>' + esc(r.label) + '</span><small>' + esc(r.sub || "") + '</small></div>'
-  ).join("");
-  $("cmdResults").querySelectorAll(".cmd-item").forEach(el => {
-    el.onclick = () => {
-      const item = list[Number(el.dataset.index)];
-      if (item && item.action) item.action();
+  el.innerHTML = list.map(function(r, i){
+    return '<div class="cmd-item ' + (i === 0 ? "active" : "") + '" data-index="' + i + '"><span style="font-size:15px">' + (r.icon || "•") + '</span><span>' + esc(r.label) + '</span><small>' + esc(r.sub || "") + '</small></div>';
+  }).join("");
+  el.querySelectorAll(".cmd-item").forEach(function(item){
+    item.onclick = function(){
+      var idx = Number(item.dataset.index);
+      var picked = list[idx];
+      if (picked && picked.action) picked.action();
       closeCmdPalette();
     };
   });
 }
-function updateCmdActive() {
-  $("cmdResults").querySelectorAll(".cmd-item").forEach((el, i) => el.classList.toggle("active", i === cmdActiveIndex));
+function updateCmdActive(){
+  var el = $("cmdResults");
+  if (!el) return;
+  el.querySelectorAll(".cmd-item").forEach(function(item, i){ item.classList.toggle("active", i === cmdActiveIndex); });
 }
 
 /* ============================================================
    BIND EVENTS
    ============================================================ */
-function bindEvents() {
-  document.querySelectorAll(".nav[data-page]").forEach(n => n.addEventListener("click", () => showPage(n.dataset.page)));
-  if ($("menuBtn")) $("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
-  if ($("themeBtn")) $("themeBtn").onclick = toggleTheme;
-  if ($("quickTheme")) $("quickTheme").onclick = toggleTheme;
-  if ($("quickProfile")) $("quickProfile").onclick = () => showPage("profile");
-  if ($("saveTraining")) $("saveTraining").onclick = saveTrainingHandler;
-  if ($("saveMatch")) $("saveMatch").onclick = saveMatchHandler;
-  if ($("addGear")) $("addGear").onclick = addGearHandler;
-  if ($("catalogSearch")) $("catalogSearch").oninput = renderCatalog;
-  if ($("catalogFilter")) $("catalogFilter").onchange = renderCatalog;
-  if ($("generateRec")) $("generateRec").onclick = generateRecommendation;
-  if ($("saveAiSettings")) $("saveAiSettings").onclick = () => { Store.set("aiSettings", { provider: $("aiProvider").value, apiKey: $("aiApiKey").value.trim() }); toast("AI settings saved."); };
-  if ($("saveTactic")) $("saveTactic").onclick = saveTacticHandler;
-  if ($("saveServe")) $("saveServe").onclick = saveServeHandler;
-  if ($("saveNote")) $("saveNote").onclick = saveNoteHandler;
-  if ($("glossarySearch")) $("glossarySearch").oninput = e => renderGlossary(e.target.value);
-  if ($("flashcard")) $("flashcard").onclick = flipFlash;
-  if ($("flipFlash")) $("flipFlash").onclick = flipFlash;
-  if ($("nextFlash")) $("nextFlash").onclick = () => { flashIndex = (flashIndex + 1) % TERMS.length; flashBack = false; renderFlash(); };
-  if ($("prevFlash")) $("prevFlash").onclick = () => { flashIndex = (flashIndex - 1 + TERMS.length) % TERMS.length; flashBack = false; renderFlash(); };
-  if ($("nextQuestion")) $("nextQuestion").onclick = nextQuestionHandler;
-  if ($("timerStart")) $("timerStart").onclick = timerStart;
-  if ($("timerPause")) $("timerPause").onclick = timerPause;
-  if ($("timerReset")) $("timerReset").onclick = timerReset;
-  document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { clearInterval(timerInterval); timerInterval = null; timerSeconds = Number(b.dataset.min) * 60; updateTimer(); });
-  if ($("newDrill")) $("newDrill").onclick = newDrill;
-  if ($("saveWeeklyFocus")) $("saveWeeklyFocus").onclick = saveWeeklyFocusHandler;
-  if ($("saveProfile")) $("saveProfile").onclick = saveProfileHandler;
-  if ($("exportBtn")) $("exportBtn").onclick = exportData;
-  if ($("profileExport")) $("profileExport").onclick = exportData;
-  if ($("importBtn")) $("importBtn").onclick = () => $("importFile").click();
-  if ($("importFile")) $("importFile").onchange = importFileHandler;
-  if ($("clearData")) $("clearData").onclick = clearDataHandler;
-  if ($("modalClose")) $("modalClose").onclick = closeModal;
-  if ($("modalOverlay")) $("modalOverlay").onclick = e => { if (e.target.id === "modalOverlay") closeModal(); };
-  if ($("cmdInput")) {
-    $("cmdInput").oninput = e => renderCmdResults(e.target.value);
-    $("cmdInput").onkeydown = e => {
-      if (e.key === "ArrowDown") { e.preventDefault(); cmdActiveIndex = Math.min(cmdActiveIndex + 1, cmdCurrentResults.length - 1); updateCmdActive(); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); cmdActiveIndex = Math.max(cmdActiveIndex - 1, 0); updateCmdActive(); }
-      else if (e.key === "Enter") { e.preventDefault(); const item = cmdCurrentResults[cmdActiveIndex]; if (item && item.action) item.action(); closeCmdPalette(); }
-      else if (e.key === "Escape") closeCmdPalette();
-    };
-  }
-  if ($("cmdOverlay")) $("cmdOverlay").onclick = e => { if (e.target.id === "cmdOverlay") closeCmdPalette(); };
-  document.addEventListener("keydown", e => {
+function bind(id, event, handler){
+  var el = $(id);
+  if (el) el[event] = handler;
+}
+
+function bindEvents(){
+  document.querySelectorAll(".nav[data-page]").forEach(function(n){ n.addEventListener("click", function(){ showPage(n.dataset.page); }); });
+  bind("menuBtn", "onclick", function(){ $("sidebar").classList.toggle("open"); });
+  bind("themeBtn", "onclick", toggleTheme);
+  bind("quickTheme", "onclick", toggleTheme);
+  bind("quickProfile", "onclick", function(){ showPage("profile"); });
+  bind("saveTraining", "onclick", saveTrainingHandler);
+  bind("saveMatch", "onclick", saveMatchHandler);
+  bind("addGear", "onclick", addGearHandler);
+  bind("catalogSearch", "oninput", renderCatalog);
+  bind("catalogFilter", "onchange", renderCatalog);
+  bind("generateRec", "onclick", generateRecommendation);
+  bind("saveAiSettings", "onclick", function(){ Store.set("aiSettings", { provider: $("aiProvider").value, apiKey: $("aiApiKey").value.trim() }); toast("AI settings saved."); });
+  bind("saveTactic", "onclick", saveTacticHandler);
+  bind("saveServe", "onclick", saveServeHandler);
+  bind("saveNote", "onclick", saveNoteHandler);
+  bind("glossarySearch", "oninput", function(e){ renderGlossary(e.target.value); });
+  bind("flashcard", "onclick", flipFlash);
+  bind("flipFlash", "onclick", flipFlash);
+  bind("nextFlash", "onclick", function(){ flashIndex = (flashIndex + 1) % TERMS.length; flashBack = false; renderFlash(); });
+  bind("prevFlash", "onclick", function(){ flashIndex = (flashIndex - 1 + TERMS.length) % TERMS.length; flashBack = false; renderFlash(); });
+  bind("nextQuestion", "onclick", nextQuestionHandler);
+  bind("timerStart", "onclick", timerStart);
+  bind("timerPause", "onclick", timerPause);
+  bind("timerReset", "onclick", timerReset);
+  document.querySelectorAll("[data-min]").forEach(function(b){ b.onclick = function(){ clearInterval(timerInterval); timerInterval = null; timerSeconds = Number(b.dataset.min) * 60; updateTimer(); }; });
+  bind("newDrill", "onclick", newDrill);
+  bind("saveWeeklyFocus", "onclick", saveWeeklyFocusHandler);
+  bind("saveProfile", "onclick", saveProfileHandler);
+  bind("exportBtn", "onclick", exportData);
+  bind("profileExport", "onclick", exportData);
+  bind("importBtn", "onclick", function(){ var f = $("importFile"); if (f) f.click(); });
+  bind("importFile", "onchange", importFileHandler);
+  bind("clearData", "onclick", clearDataHandler);
+  bind("modalClose", "onclick", closeModal);
+  bind("modalOverlay", "onclick", function(e){ if (e.target.id === "modalOverlay") closeModal(); });
+  bind("cmdInput", "oninput", function(e){ renderCmdResults(e.target.value); });
+  bind("cmdInput", "onkeydown", function(e){
+    if (e.key === "ArrowDown") { e.preventDefault(); cmdActiveIndex = Math.min(cmdActiveIndex + 1, cmdCurrentResults.length - 1); updateCmdActive(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); cmdActiveIndex = Math.max(cmdActiveIndex - 1, 0); updateCmdActive(); }
+    else if (e.key === "Enter") { e.preventDefault(); var item = cmdCurrentResults[cmdActiveIndex]; if (item && item.action) item.action(); closeCmdPalette(); }
+    else if (e.key === "Escape") closeCmdPalette();
+  });
+  bind("cmdOverlay", "onclick", function(e){ if (e.target.id === "cmdOverlay") closeCmdPalette(); });
+  document.addEventListener("keydown", function(e){
     if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); openCmdPalette(); }
     if (e.key === "Escape") { closeCmdPalette(); closeModal(); }
   });
-  if ($("globalSearch")) $("globalSearch").oninput = e => {
-    const q = e.target.value.toLowerCase().trim();
+  bind("globalSearch", "oninput", function(e){
+    var q = e.target.value.toLowerCase().trim();
     if (!q) return;
-    const matches = searchAll(q);
+    var matches = searchAll(q);
     if (matches.length) { cmdCurrentResults = matches; $("cmdOverlay").classList.add("open"); renderCmdResultList(matches); }
-  };
-  if ($("shopNotifyEmail")) $("shopNotifyEmail").onkeydown = e => { if (e.key === "Enter") notifyShopLaunch(); };
-  document.querySelectorAll("#court button").forEach(b => b.onclick = () => {
-    document.querySelectorAll("#court button").forEach(x => x.classList.remove("selected"));
-    b.classList.add("selected");
-    $("zoneInfo").textContent = "Selected tactical zone: " + b.dataset.zone;
   });
-  if ($("introSkip")) $("introSkip").onclick = () => Intro.skip();
-  if ($("introEnter")) $("introEnter").onclick = () => Intro.finish();
+  bind("shopNotifyEmail", "onkeydown", function(e){ if (e.key === "Enter") notifyShopLaunch(); });
+  document.querySelectorAll("#court button").forEach(function(b){
+    b.onclick = function(){
+      document.querySelectorAll("#court button").forEach(function(x){ x.classList.remove("selected"); });
+      b.classList.add("selected");
+      if ($("zoneInfo")) $("zoneInfo").textContent = "Selected tactical zone: " + b.dataset.zone;
+    };
+  });
 }
 
 /* ============================================================
    FULL RENDER
    ============================================================ */
-function fullRender() {
+function fullRender(){
   renderDashboard();
   renderTraining();
   renderMatches();
@@ -2045,66 +1987,78 @@ function fullRender() {
   checkAchievements();
 }
 
-const COURSES = [
-  { name: "Fundamentals & Grip", icon: "🏓", cover: "cover-a", eyebrow: "FOUNDATION", desc: "Understand grip, stance, balance and ready position.", topics: 6, level: "BEGINNER" },
-  { name: "Stroke Development", icon: "↗", cover: "cover-b", eyebrow: "TECHNIQUE", desc: "Build reliable forehand and backhand techniques.", topics: 8, level: "ALL LEVELS" },
-  { name: "Spin Mechanics", icon: "⟳", cover: "cover-c", eyebrow: "ADVANCED", desc: "Learn how spin changes the flight and bounce.", topics: 7, level: "INTERMEDIATE" },
-  { name: "Serve & Receive", icon: "⌁", cover: "cover-d", eyebrow: "TACTICAL", desc: "Develop purposeful serves and confident returns.", topics: 9, level: "ALL LEVELS" },
-  { name: "Footwork & Positioning", icon: "↔", cover: "cover-e", eyebrow: "MOVEMENT", desc: "Improve movement efficiency and court coverage.", topics: 5, level: "INTERMEDIATE" },
-  { name: "Match Intelligence", icon: "◉", cover: "cover-f", eyebrow: "COMPETITION", desc: "Make smarter decisions under competitive pressure.", topics: 6, level: "ADVANCED" }
-];
-
-function renderCourses() {
-  $("courseGrid").innerHTML = COURSES.map(c =>
-    '<div class="card course-card"><div class="course-cover ' + c.cover + '">' + c.icon + '</div><span class="eyebrow">' + c.eyebrow + '</span><h3>' + c.name + '</h3><p>' + c.desc + '</p><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:11px"><span>' + c.topics + ' TOPICS</span><span>' + c.level + '</span></div><button class="btn" style="width:100%;margin-top:12px" onclick="openLesson(\'' + c.name.replace(/'/g, "\\'") + '\')">Open Learning Path →</button></div>'
-  ).join("");
-}
-
-function fillProfile() {
-  const p = Store.get("profile");
-  if ($("profileName")) $("profileName").value = p.name || "";
-  if ($("profileLevel")) $("profileLevel").value = p.level || "Intermediate";
-  if ($("profileYears")) $("profileYears").value = p.years || 0;
-  if ($("profileGoal")) $("profileGoal").value = p.goal || "";
-}
+/* ============================================================
+   PUBLIC API
+   ============================================================ */
+var DS = {
+  showPage: showPage,
+  toggleTheme: toggleTheme,
+  deleteRecord: deleteRecord,
+  openProduct: openProduct,
+  openLesson: openLesson,
+  bookmarkLesson: bookmarkLesson,
+  removeSaved: removeSaved,
+  saveRecommendation: saveRecommendation,
+  addPlannerItem: addPlannerItem,
+  removePlannerItem: removePlannerItem,
+  notifyShopLaunch: notifyShopLaunch,
+  closeModal: closeModal,
+  resetQuiz: resetQuiz
+};
 
 /* ============================================================
-   GLOBAL EXPOSE (for inline onclick handlers)
+   BOOT — guaranteed to run
    ============================================================ */
-window.showPage = showPage;
-window.toggleTheme = toggleTheme;
-window.deleteRecord = deleteRecord;
-window.openProduct = openProduct;
-window.openLesson = openLesson;
-window.bookmarkLesson = bookmarkLesson;
-window.removeSaved = removeSaved;
-window.saveRecommendation = saveRecommendation;
-window.addPlannerItem = addPlannerItem;
-window.removePlannerItem = removePlannerItem;
-window.notifyShopLaunch = notifyShopLaunch;
-window.closeModal = closeModal;
-window.resetQuiz = resetQuiz;
-
-/* ============================================================
-   BOOT
-   ============================================================ */
-async function bootApp() {
-  if (window._booted) return;
-  window._booted = true;
-  await Store.init();
+var booted = false;
+async function bootApp(){
+  if (booted) return;
+  booted = true;
+  try { await Store.init(); } catch(e){ console.error("Store init failed:", e); Store.state = JSON.parse(JSON.stringify(defaults)); }
   bindEvents();
-  if (localStorage.getItem("dsTheme") === "light") document.body.classList.add("light");
+  try {
+    if (localStorage.getItem("dsTheme") === "light") document.body.classList.add("light");
+  } catch(e){}
   fullRender();
   console.log("%cDANESH SPIN PRO v" + APP_VERSION + " ready", "color:#c8f569;font-weight:bold;font-size:13px");
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  if ($("introSkip")) $("introSkip").onclick = () => Intro.skip();
-  if ($("introEnter")) $("introEnter").onclick = () => Intro.finish();
+/* Expose DS globally BEFORE anything else runs */
+window.DS = DS;
+
+/* Attach intro controls */
+function attachIntroControls(){
+  var skip = $("introSkip");
+  var enter = $("introEnter");
+  if (skip) skip.onclick = function(){ Intro.skip(); };
+  if (enter) enter.onclick = function(){ Intro.finish(); };
+}
+
+/* Robust start — try multiple events */
+function start(){
+  attachIntroControls();
   Intro.play();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", start);
+} else {
+  /* DOM already loaded (script at end of body typically) */
+  start();
+}
+
+/* Safety net: if something failed, ensure app becomes visible within 1.5s */
+setTimeout(function(){
+  if (!booted) {
+    console.warn("Safety net: forcing boot");
+    try { bootApp(); } catch(e){ console.error(e); }
+    var intro = $("intro");
+    var app = $("app");
+    if (intro) { intro.classList.add("hidden"); intro.style.display = "none"; }
+    if (app) app.classList.add("ready");
+  }
+}, 1500);
 
 })();
 </script>
 </body>
-  </html>
+                                                                                                                                                                                                                                                                    </html>
